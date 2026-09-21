@@ -1,0 +1,32 @@
+{
+  "_id": "OdrMunicaoFlecha",
+  "_key": "!items!OdrMunicaoFlecha",
+  "name": "Flecha",
+  "type": "item",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "quantidade": 1,
+    "preco": 1,
+    "funcao": "municao",
+    "tipoMunicao": "flecha",
+    "potencia": 0,
+    "slotEspecial": "",
+    "capacidade": 0,
+    "descricao": "<p>Projétil do Arco. Ao ser adicionada à mochila, a quantidade é guardada na aljava e some do inventário.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.5.0",
+    "coreVersion": "14",
+    "createdTime": 1788749391798,
+    "modifiedTime": 1788749391798,
+    "lastModifiedBy": null
+  }
+}

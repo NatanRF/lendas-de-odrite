@@ -1,0 +1,32 @@
+{
+  "_id": "OdrMunicaoDardo0",
+  "_key": "!items!OdrMunicaoDardo0",
+  "name": "Dardo",
+  "type": "item",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "quantidade": 1,
+    "preco": 2,
+    "funcao": "municao",
+    "tipoMunicao": "dardo",
+    "potencia": 0,
+    "slotEspecial": "",
+    "capacidade": 0,
+    "descricao": "<p>Projétil das Bestas. Ao ser adicionado à mochila, a quantidade é guardada na aljava e some do inventário.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.5.0",
+    "coreVersion": "14",
+    "createdTime": 1788749391798,
+    "modifiedTime": 1788749391798,
+    "lastModifiedBy": null
+  }
+}

@@ -9,8 +9,9 @@
     "duracao": "rodada",
     "alcance": "4 metros",
     "descricao": "Solte um rugido poderoso. Os ataques de criaturas inimigas dentro do alcance contra você são considerados Muito Difíceis (-4) até o fim dessa rodada.",
-    "dano": 0,
-    "cura": 0
+    "dano": "0",
+    "cura": "0",
+    "animacao": "conjurar"
   },
   "effects": [],
   "folder": "xjwxZw3U7f99g88k",

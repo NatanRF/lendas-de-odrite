@@ -1,5 +1,6 @@
 import { aplicarDanoPendente, resolverDefesa } from "../helpers/combate.mjs";
 import { processarFimTurno, processarInicioTurno } from "../helpers/turno.mjs";
+import { resolverAura } from "../helpers/efeitos-magia.mjs";
 
 Hooks.on("createChatMessage", (mensagem) => {
   if (!game.user.isGM) return;
@@ -53,6 +54,25 @@ Hooks.on("combatRound", async (combat, updateData) => {
 });
 
 Hooks.on("renderChatMessageHTML", (mensagem, html) => {
+  // Lembrete de aura: só o mestre decide se houve adjacência, então só ele
+  // recebe e aciona o botão.
+  const aura = mensagem.getFlag("odrite", "auraPendente");
+  if (aura && !aura.resolvida) {
+    for (const botao of html.querySelectorAll('[data-action="aplicar-aura"]')) {
+      if (botao.dataset.wired) continue;
+      botao.dataset.wired = "true";
+
+      if (!game.user.isGM) {
+        botao.disabled = true;
+        continue;
+      }
+      botao.addEventListener("click", () => {
+        botao.disabled = true;
+        resolverAura(mensagem);
+      });
+    }
+  }
+
   const pendente = mensagem.getFlag("odrite", "defesaPendente");
   if (!pendente || pendente.resolvida) return;
 

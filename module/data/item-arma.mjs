@@ -1,4 +1,5 @@
 import { ODRITE } from "../config.mjs";
+import { campoFormula, migrarNumeroParaFormula } from "../helpers/formula.mjs";
 
 const { SchemaField, NumberField, StringField, BooleanField } = foundry.data.fields;
 
@@ -15,9 +16,14 @@ export default class OdriteArmaData extends foundry.abstract.TypeDataModel {
         choices: ODRITE.categoriasArma,
         initial: ODRITE.categoriasArma[0]
       }),
-      dano: new NumberField({ required: true, integer: true, min: 0, initial: 1 }),
+      dano: campoFormula("1"),
       propriedade: new StringField({ initial: "" }),
-      usaMunicao: new BooleanField({ initial: false }),
+      // Qual projétil a arma gasta ao disparar; vazio significa que não usa.
+      tipoMunicao: new StringField({
+        initial: "",
+        blank: true,
+        choices: ["", ...Object.keys(ODRITE.tiposMunicao)]
+      }),
       exigeRecarga: new BooleanField({ initial: false }),
       carregada: new BooleanField({ initial: true }),
       preco: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
@@ -35,8 +41,18 @@ export default class OdriteArmaData extends foundry.abstract.TypeDataModel {
     };
   }
 
+  /**
+   * Até a 0.5.0 o dano era um inteiro; agora é uma fórmula.
+   * @override
+   */
+  static migrateData(source) {
+    migrarNumeroParaFormula(source, "dano");
+    return super.migrateData(source);
+  }
+
   prepareDerivedData() {
     super.prepareDerivedData();
     this.atributo = ODRITE.atributoPorTipoAtaque[this.tipoAtaque] ?? "forca";
+    this.usaMunicao = !!this.tipoMunicao;
   }
 }

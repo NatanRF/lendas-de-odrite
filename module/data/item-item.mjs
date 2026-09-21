@@ -1,3 +1,5 @@
+import { ODRITE } from "../config.mjs";
+
 const { NumberField, StringField, HTMLField } = foundry.data.fields;
 
 export default class OdriteItemData extends foundry.abstract.TypeDataModel {
@@ -13,10 +15,24 @@ export default class OdriteItemData extends foundry.abstract.TypeDataModel {
       }),
       capacidade: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
 
-      // Kits consumidos por mecânicas específicas. "potencia" é a Vitalidade
-      // adicional que um Kit Medicinal concede num Descanso Completo.
-      funcao: new StringField({ initial: "", blank: true, choices: ["", "kitMedicinal", "kitReparo"] }),
-      potencia: new NumberField({ required: true, integer: true, min: 0, initial: 0 })
+      // Itens com mecânica própria. "potencia" é o número que a função usa:
+      // Vitalidade adicional de um Kit Medicinal no Descanso, ou quanto um
+      // elixir restaura/remove ao ser consumido.
+      funcao: new StringField({
+        required: true,
+        initial: "",
+        blank: true,
+        choices: ["", "kitMedicinal", "kitReparo", "municao", ...Object.keys(ODRITE.consumiveis)]
+      }),
+      potencia: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+
+      // Projétil que a pilha representa. Ao entrar na mochila, a quantidade é
+      // transferida para o estoque do personagem e o item se esgota.
+      tipoMunicao: new StringField({
+        initial: "",
+        blank: true,
+        choices: ["", ...Object.keys(ODRITE.tiposMunicao)]
+      })
     };
   }
 }

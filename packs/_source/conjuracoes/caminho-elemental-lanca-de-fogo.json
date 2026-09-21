@@ -9,8 +9,9 @@
     "duracao": "instantaneo",
     "alcance": "20 Metros",
     "descricao": "Você arremessa uma lança de fogo contra um inimigo. O alvo sofre d4 de dano de fogo.",
-    "dano": 0,
-    "cura": 0
+    "dano": "d4",
+    "cura": "0",
+    "animacao": "fogo"
   },
   "effects": [],
   "folder": "8iWl7uUQo2rNqpJO",

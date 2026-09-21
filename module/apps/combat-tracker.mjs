@@ -73,8 +73,7 @@ Hooks.on("combatRound", async (combat) => {
     "flags.odrite.usosAtacar": 0,
     "flags.odrite.usosConjurar": 0,
     "flags.odrite.isentoProximoAtacar": false,
-    // Ressonância 9 vale só na rodada em que foi concedida; a Ressonância 2
-    // (conjurarSemFadiga) dura até o fim do combate e não é limpa aqui.
+    // Ressonância 9 vale só na rodada em que foi concedida.
     "flags.odrite.conjuracaoLivre": false,
     // Ações livres se renovam a cada rodada. Atribuir {} faria merge com as
     // chaves antigas, então a flag precisa ser apagada com o prefixo "-=".

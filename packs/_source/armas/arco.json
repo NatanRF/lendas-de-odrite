@@ -7,9 +7,8 @@
   "system": {
     "tipoAtaque": "distancia",
     "categoria": "Arcos",
-    "dano": 2,
+    "dano": "2",
     "propriedade": "Atrasar",
-    "usaMunicao": true,
     "preco": 10,
     "forcaMinima": 0,
     "alcance": "Até 30 metros",
@@ -17,7 +16,8 @@
     "durabilidade": {
       "value": 4,
       "max": 4
-    }
+    },
+    "tipoMunicao": "flecha"
   },
   "effects": [],
   "folder": null,

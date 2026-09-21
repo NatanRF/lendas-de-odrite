@@ -9,8 +9,9 @@
     "duracao": "instantaneo",
     "alcance": "Toque",
     "descricao": "Você pode restaurar os d4 Pontos de Vitalidade do alvo.",
-    "dano": 0,
-    "cura": 0
+    "dano": "0",
+    "cura": "d4",
+    "animacao": "cura"
   },
   "effects": [],
   "folder": "hz3tLW8bVOOaofQX",

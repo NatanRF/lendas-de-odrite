@@ -9,8 +9,9 @@
     "duracao": "instantaneo",
     "alcance": "Adjacente",
     "descricao": "Uma onda surge de suas mãos, atingindo todas as criaturas em uma area de 4x4m imediatamente a sua frente. Cada alvo será empurrado 6 metros e sofrerá 2 de dano.",
-    "dano": 2,
-    "cura": 0
+    "dano": "2",
+    "cura": "0",
+    "animacao": "agua"
   },
   "effects": [],
   "folder": "8iWl7uUQo2rNqpJO",

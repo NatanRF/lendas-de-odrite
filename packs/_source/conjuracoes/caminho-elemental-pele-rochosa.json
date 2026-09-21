@@ -9,8 +9,9 @@
     "duracao": "manutencao",
     "alcance": "Pessoal",
     "descricao": "Você invoca uma barreira de pedra ao seu redor. Reduza todo dano sofrido em 1.",
-    "dano": 0,
-    "cura": 0
+    "dano": "0",
+    "cura": "0",
+    "animacao": "barreira"
   },
   "effects": [],
   "folder": "8iWl7uUQo2rNqpJO",

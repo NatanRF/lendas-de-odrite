@@ -9,8 +9,9 @@
     "duracao": "instantaneo",
     "alcance": "Toque",
     "descricao": "Você invoca a energia vital da natureza para curar uma criatura. Restaure 3 pontos de vitalidade.",
-    "dano": 0,
-    "cura": 3
+    "dano": "0",
+    "cura": "3",
+    "animacao": "natureza"
   },
   "effects": [],
   "folder": "IRn6yKpkqRN8IQj8",

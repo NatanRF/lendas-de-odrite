@@ -9,8 +9,9 @@
     "duracao": "rodada",
     "alcance": "6 Metros",
     "descricao": "Você invoca um urro de uma fera ancestral. Todas as criaturas inimigas em alcance não podem se aproximar de você voluntariamente até o fim dessa rodada.",
-    "dano": 0,
-    "cura": 0
+    "dano": "0",
+    "cura": "0",
+    "animacao": "conjurar"
   },
   "effects": [],
   "folder": "IRn6yKpkqRN8IQj8",

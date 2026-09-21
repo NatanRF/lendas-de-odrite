@@ -54,7 +54,8 @@ for (const arma of ARMAS) {
     system: {
       tipoAtaque: arma.tipoAtaque,
       categoria: arma.categoria,
-      dano: arma.dano,
+      // O campo é uma fórmula: o número da tabela vira o texto equivalente.
+      dano: String(arma.dano),
       propriedade: arma.propriedade,
       preco: arma.preco,
       forcaMinima: arma.forcaMinima,

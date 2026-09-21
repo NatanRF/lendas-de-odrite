@@ -15,10 +15,16 @@ import {
 import { resolverConjuracao } from "../helpers/conjuracao.mjs";
 import {
   aplicarCondicao,
+  aplicarCondicaoNomeada,
   acertoAutomaticoContra,
-  modificadoresContraAlvo
+  condicaoNomeada,
+  modificadoresContraAlvo,
+  removerCondicaoNomeada
 } from "../helpers/condicoes.mjs";
 import { MACULA_MAXIMA, modificadoresMacula } from "../helpers/macula.mjs";
+import { rolarValor } from "../helpers/formula.mjs";
+import { aplicarBonusDeDano } from "../helpers/efeitos-magia.mjs";
+import { animarAtaque } from "../helpers/animacao.mjs";
 
 export default class OdriteActor extends Actor {
   /** @override */
@@ -146,7 +152,9 @@ export default class OdriteActor extends Actor {
   _modificadoresBase(chave, { incluirPenalidadeArmadura = true } = {}) {
     const modificadores = [];
     const fadiga = this.system.fadiga?.penalidade ?? 0;
-    if (fadiga) modificadores.push({ label: game.i18n.localize("ODRITE.Fadiga"), valor: fadiga });
+    // Rótulo explícito: "Fadiga: -4" no card era lido como "recebeu 4 Pontos
+    // de Fadiga", que é outra coisa e aparece na linha de baixo.
+    if (fadiga) modificadores.push({ label: game.i18n.localize("ODRITE.PenalidadeFadiga"), valor: fadiga });
 
     modificadores.push(...modificadoresMacula(this, chave));
 
@@ -161,6 +169,66 @@ export default class OdriteActor extends Actor {
     }
 
     return modificadores;
+  }
+
+  /**
+   * Clique num ícone do HUD de token.
+   *
+   * O Foundry mexeria direto num ActiveEffect, que este sistema não lê. O
+   * clique é redirecionado para a condição de verdade — o Item embutido — e o
+   * ícone aparece sozinho, pela sincronia em apps/status.mjs.
+   * @override
+   */
+  async toggleStatusEffect(statusId, opcoes = {}) {
+    // Morto e inconsciente saem do estado do personagem, não de um botão.
+    if (ODRITE.statusSomenteExibicao.includes(statusId)) {
+      ui.notifications.info(game.i18n.localize("ODRITE.Condicao.StatusDerivado"));
+      return false;
+    }
+
+    // Um id fora da lista faz o Foundry lançar exceção, e isso abortaria a
+    // resolução do ataque no meio — com o dano já aplicado. Avisar no console
+    // e seguir é melhor que derrubar o combate por um ícone.
+    if (!ODRITE.condicoesNomeadas[statusId]) {
+      if (!CONFIG.statusEffects.some((s) => s.id === statusId)) {
+        console.warn(`Lendas de Odrite | Estado desconhecido ignorado: ${statusId}`);
+        return false;
+      }
+      return super.toggleStatusEffect(statusId, opcoes);
+    }
+
+    const ativa = !!condicaoNomeada(this, statusId);
+    const ligar = opcoes.active ?? !ativa;
+    if (ligar === ativa) return ativa;
+
+    if (ligar) await aplicarCondicaoNomeada(this, statusId);
+    else await removerCondicaoNomeada(this, statusId);
+    return ligar;
+  }
+
+  /**
+   * Maestria com Armas: bônus no valor alvo do teste de acerto quando a arma
+   * pertence a uma das categorias dominadas.
+   *
+   * A lista mora na própria habilidade, não no ator: a maestria só existe
+   * enquanto o personagem tiver a habilidade, e perder a habilidade tira o
+   * bônus junto. Cada habilidade que conceda maestria entra como sua própria
+   * linha no card, para o jogador ver de onde veio.
+   * @param {Item} item Arma usada no ataque.
+   * @returns {{label: string, valor: number}[]}
+   */
+  _modificadoresMaestria(item) {
+    if (item?.type !== "arma") return [];
+    const categoria = item.system.categoria;
+    if (!categoria) return [];
+
+    return this.items
+      .filter((h) =>
+        h.type === "habilidade" &&
+        h.system.bonusAcertoValor &&
+        h.system.bonusAcertoCategorias?.includes(categoria)
+      )
+      .map((h) => ({ label: h.name, valor: h.system.bonusAcertoValor }));
   }
 
   /**
@@ -199,8 +267,11 @@ export default class OdriteActor extends Actor {
     const item = this.items.get(itemId);
     if (!item || item.type !== "arma") return ui.notifications.error("Arma não encontrada.");
 
-    if (item.system.usaMunicao && this.system.recursos.municao.value <= 0) {
-      return ui.notifications.warn(game.i18n.localize("ODRITE.Aviso.SemMunicao"));
+    const tipoMunicao = item.system.tipoMunicao;
+    if (tipoMunicao && (this.system.recursos.municao[tipoMunicao] ?? 0) <= 0) {
+      return ui.notifications.warn(game.i18n.format("ODRITE.Aviso.SemMunicao", {
+        municao: game.i18n.localize(ODRITE.tiposMunicao[tipoMunicao])
+      }));
     }
 
     if (item.system.exigeRecarga && !item.system.carregada) {
@@ -216,8 +287,10 @@ export default class OdriteActor extends Actor {
 
     if (!semManobra) await registrarUsoManobra(this, "atacar", item.system.categoria);
 
-    if (item.system.usaMunicao) {
-      await this.update({ "system.recursos.municao.value": this.system.recursos.municao.value - 1 });
+    if (tipoMunicao) {
+      await this.update({
+        [`system.recursos.municao.${tipoMunicao}`]: this.system.recursos.municao[tipoMunicao] - 1
+      });
     }
 
     if (item.system.exigeRecarga) {
@@ -241,8 +314,16 @@ export default class OdriteActor extends Actor {
     const atributo = this.system.atributos?.[atributoChave];
     const label = game.i18n.localize(ODRITE.atributos[atributoChave] ?? atributoChave);
     const ehArma = item.type === "arma";
-    const dano = item.system.dano;
     const tipoAtaque = item.system.tipoAtaque;
+
+    // O dano é uma fórmula, então só é resolvido quando o golpe realmente
+    // conecta: numa errada não faz sentido rolar (e anunciar) um dano que
+    // ninguém vai sofrer. O mesmo vale para os bônus de conjuração ativos —
+    // um bônus de uso único não pode ser gasto num ataque que errou.
+    const rolarDano = async () =>
+      await rolarValor(item.system.dano, this, {
+        rotulo: game.i18n.format("ODRITE.Formula.DanoDe", { nome: item.name })
+      }) + await aplicarBonusDeDano(this, tipoAtaque);
 
     // Ataque adjacente contra alvo Imobilizado acerta sem teste de Acerto —
     // sem rolagem não há Acerto/Falha Absoluta nem Dado de Treinamento.
@@ -251,13 +332,15 @@ export default class OdriteActor extends Actor {
         content: `<p>${game.i18n.format("ODRITE.Condicao.AcertoAutomatico", { atacante: this.name, alvo: alvo.name })}</p>`,
         speaker: ChatMessage.getSpeaker({ actor: this })
       });
-      return processarAcerto({ atacante: this, alvo, dano, tipoAtaque });
+      await animarAtaque(this, item, alvo);
+      return processarAcerto({ atacante: this, alvo, dano: await rolarDano(), tipoAtaque });
     }
 
     // Ataque com arma não sofre a penalidade de armadura, mas sofre Fadiga e
     // Mácula como qualquer outro teste.
     const modificadores = this._modificadoresBase(atributoChave, { incluirPenalidadeArmadura: !ehArma });
 
+    modificadores.push(...this._modificadoresMaestria(item));
     modificadores.push(...modificadoresContraAlvo(alvo, tipoAtaque));
 
     const resultado = await rolarTesteRollUnder({
@@ -276,12 +359,16 @@ export default class OdriteActor extends Actor {
       actor: this
     });
 
+    // `acertou` já cobre o Acerto Absoluto, então um ponto só basta — e fica
+    // antes dos desfechos para o golpe aparecer junto da rolagem.
+    if (resultado.acertou) await animarAtaque(this, item, alvo);
+
     if (resultado.acertoAbsoluto && resultado.resultadoSecundario === 1) {
       return processarAcertoFatal({ atacante: this, alvo });
     }
     if (resultado.acertoAbsoluto) {
       if (ehArma) await concederIsencaoProximoAtaque(this);
-      return processarAcertoAbsoluto({ atacante: this, alvo, item, dano, tipoAtaque });
+      return processarAcertoAbsoluto({ atacante: this, alvo, item, dano: await rolarDano(), tipoAtaque });
     }
     if (resultado.falhaAbsoluta) {
       return processarFalhaAbsoluta(this);
@@ -300,7 +387,7 @@ export default class OdriteActor extends Actor {
         atacante: this,
         alvo,
         item,
-        dano,
+        dano: await rolarDano(),
         tipoAtaque,
         aplicarPropriedadeArma: escolha === "propriedade",
         negarDefesa: escolha === "negarDefesa"
@@ -308,7 +395,7 @@ export default class OdriteActor extends Actor {
     }
 
     if (resultado.acertou) {
-      await processarAcerto({ atacante: this, alvo, dano, tipoAtaque });
+      await processarAcerto({ atacante: this, alvo, dano: await rolarDano(), tipoAtaque });
     }
   }
 

@@ -1,7 +1,7 @@
 {
   "_id": "3xwvoVfkTndO2jfl",
   "_key": "!items!3xwvoVfkTndO2jfl",
-  "name": "Provocar Combate",
+  "name": "Atrair Combate",
   "type": "magia",
   "img": "icons/svg/combat.svg",
   "system": {
@@ -9,8 +9,9 @@
     "duracao": "instantaneo",
     "alcance": "10 Metros",
     "descricao": "Você incita um alvo. No próximo turno ele será obrigado a desferir seus ataques contra você. Se não for possível lhe atacar, o alvo não pode usar uma manobra de combate para atacar outro personagem.",
-    "dano": 0,
-    "cura": 0
+    "dano": "0",
+    "cura": "0",
+    "animacao": "sagrado"
   },
   "effects": [],
   "folder": "xjwxZw3U7f99g88k",

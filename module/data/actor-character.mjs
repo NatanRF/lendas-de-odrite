@@ -78,11 +78,38 @@ export default class OdriteCharacterData extends foundry.abstract.TypeDataModel 
 
       recursos: new SchemaField({
         drakeons: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
-        municao: new SchemaField({
-          value: new NumberField({ required: true, integer: true, min: 0, initial: 0 })
-        })
+        // Um estoque por projétil: o Arco gasta Flechas, as Bestas gastam
+        // Dardos. Os dois dividem a capacidade da aljava.
+        municao: new SchemaField(
+          Object.fromEntries(
+            Object.keys(ODRITE.tiposMunicao).map((tipo) => [
+              tipo,
+              new NumberField({ required: true, integer: true, min: 0, initial: 0 })
+            ])
+          )
+        )
       })
     };
+  }
+
+  /**
+   * Compatibilidade com dados gravados por versões anteriores.
+   *
+   * Roda durante a limpeza dos dados, que é o único momento em que os campos
+   * antigos ainda existem: qualquer hook do sistema só é chamado depois que o
+   * Foundry já descartou o que não está no schema.
+   * @override
+   */
+  static migrateData(source) {
+    // Até a 0.5.0 a munição era um contador único. Na prática só o Arco a
+    // consumia, então o valor antigo vira Flechas.
+    const municao = source?.recursos?.municao;
+    if (municao && Number.isFinite(municao.value)) {
+      municao.flecha = (municao.flecha ?? 0) + municao.value;
+      delete municao.value;
+    }
+
+    return super.migrateData(source);
   }
 
   prepareDerivedData() {
@@ -131,10 +158,21 @@ export default class OdriteCharacterData extends foundry.abstract.TypeDataModel 
       .reduce((total, item) => total + (item.system.quantidade ?? 0), 0);
     this.sobrecarregado = this.cargaAtual > this.capacidadeCarga;
 
+    // A aljava limita o total carregado, somando todos os tipos de projétil.
+    // Se o total passar da capacidade (por perder uma aljava, por exemplo), o
+    // excesso é cortado do último tipo em diante, mantendo o resultado
+    // previsível em vez de fatiar proporcionalmente.
     this.recursos.municao.max = itens
       .filter((item) => item.type === "item" && item.system.slotEspecial === "aljava")
       .reduce((total, item) => total + (item.system.capacidade ?? 0), 0);
-    this.recursos.municao.value = Math.min(this.recursos.municao.value, this.recursos.municao.max);
+
+    const tipos = Object.keys(ODRITE.tiposMunicao);
+    let restante = this.recursos.municao.max;
+    for (const tipo of tipos) {
+      this.recursos.municao[tipo] = Math.min(this.recursos.municao[tipo], Math.max(0, restante));
+      restante -= this.recursos.municao[tipo];
+    }
+    this.recursos.municao.total = tipos.reduce((soma, tipo) => soma + this.recursos.municao[tipo], 0);
 
     this.deslocamentoEfetivo = this.mutilacoes?.includes("peDecepado")
       ? Math.floor(this.detalhes.deslocamento / 2)

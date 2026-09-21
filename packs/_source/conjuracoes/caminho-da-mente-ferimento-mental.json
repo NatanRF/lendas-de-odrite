@@ -9,8 +9,11 @@
     "duracao": "instantaneo",
     "alcance": "6 metros",
     "descricao": "Uma onda de energia invade a mente de uma criatura. O alvo deve ser bem sucedido em um teste de Mente. Em caso de falha, o alvo perde d4 pontos de vitalidade.",
-    "dano": 0,
-    "cura": 0
+    "dano": "d4",
+    "cura": "0",
+    "efeito": "resistido",
+    "atributoResistencia": "mente",
+    "animacao": "maldicao"
   },
   "effects": [],
   "folder": "Haf764WEalUR6Ird",

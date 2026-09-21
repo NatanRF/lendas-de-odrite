@@ -36,7 +36,27 @@ export default class OdriteItemSheet extends HandlebarsApplicationMixin(ItemShee
       chave,
       label: game.i18n.localize(label)
     }));
+    context.tiposMunicao = Object.entries(ODRITE.tiposMunicao).map(([chave, label]) => ({
+      chave,
+      label: game.i18n.localize(label)
+    }));
     context.acoesLivres = Object.entries(ODRITE.acoesLivres).map(([chave, label]) => ({
+      chave,
+      label: game.i18n.localize(label)
+    }));
+    context.animacoes = Object.entries(ODRITE.animacoesConjuracao).map(([chave, preset]) => ({
+      chave,
+      label: game.i18n.localize(preset.rotulo)
+    }));
+    context.consumiveis = Object.entries(ODRITE.consumiveis).map(([chave, label]) => ({
+      chave,
+      label: game.i18n.localize(label)
+    }));
+    context.efeitosConjuracao = Object.entries(ODRITE.efeitosConjuracao).map(([chave, label]) => ({
+      chave,
+      label: game.i18n.localize(label)
+    }));
+    context.tiposAtaque = Object.entries(ODRITE.tiposAtaque).map(([chave, label]) => ({
       chave,
       label: game.i18n.localize(label)
     }));

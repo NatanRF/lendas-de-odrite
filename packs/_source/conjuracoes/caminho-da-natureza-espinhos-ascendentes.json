@@ -9,8 +9,9 @@
     "duracao": "instantaneo",
     "alcance": "10 Metros",
     "descricao": "Você faz espinhos crescerem do solo em uma área de 8x8 metros. Criaturas que se moverem na área sofrem 1 de dano a cada 2 metros percorridos na área.",
-    "dano": 0,
-    "cura": 0
+    "dano": "0",
+    "cura": "0",
+    "animacao": "natureza"
   },
   "effects": [],
   "folder": "IRn6yKpkqRN8IQj8",

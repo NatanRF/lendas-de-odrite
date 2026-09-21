@@ -24,7 +24,7 @@
   </div>
   <div class="campo">
     <label>{{localize "ODRITE.Dano"}}</label>
-    <input type="number" name="system.dano" value="{{system.dano}}">
+    <input type="text" name="system.dano" value="{{system.dano}}" placeholder="{{localize "ODRITE.Formula.Exemplo"}}">
   </div>
   <div class="campo">
     <label>{{localize "ODRITE.Propriedade"}}</label>
@@ -32,7 +32,12 @@
   </div>
   <div class="campo">
     <label>{{localize "ODRITE.UsaMunicao"}}</label>
-    <input type="checkbox" name="system.usaMunicao" {{#if system.usaMunicao}}checked{{/if}}>
+    <select name="system.tipoMunicao">
+      <option value="" {{#if (eq system.tipoMunicao "")}}selected{{/if}}>{{localize "ODRITE.Municao.Nenhuma"}}</option>
+      {{#each tiposMunicao as |mun|}}
+      <option value="{{mun.chave}}" {{#if (eq ../system.tipoMunicao mun.chave)}}selected{{/if}}>{{mun.label}}</option>
+      {{/each}}
+    </select>
   </div>
   <div class="campo">
     <label>{{localize "ODRITE.ExigeRecarga"}}</label>
@@ -141,12 +146,50 @@
   </div>
   <div class="campo">
     <label>{{localize "ODRITE.Dano"}}</label>
-    <input type="number" name="system.dano" value="{{system.dano}}">
+    <input type="text" name="system.dano" value="{{system.dano}}" placeholder="{{localize "ODRITE.Formula.Exemplo"}}">
   </div>
   <div class="campo">
     <label>{{localize "ODRITE.Magia.Cura"}}</label>
-    <input type="number" name="system.cura" value="{{system.cura}}" min="0">
+    <input type="text" name="system.cura" value="{{system.cura}}" placeholder="{{localize "ODRITE.Formula.Exemplo"}}">
   </div>
+  <div class="campo">
+    <label>{{localize "ODRITE.Animacao.Titulo"}}</label>
+    <select name="system.animacao">
+      <option value="" {{#unless system.animacao}}selected{{/unless}}>{{localize "ODRITE.Animacao.Nenhuma"}}</option>
+      {{#each animacoes as |anim|}}
+      <option value="{{anim.chave}}" {{#if (eq ../system.animacao anim.chave)}}selected{{/if}}>{{anim.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="campo">
+    <label>{{localize "ODRITE.Conjuracao.Efeito.Titulo"}}</label>
+    <select name="system.efeito">
+      {{#each efeitosConjuracao as |efeito|}}
+      <option value="{{efeito.chave}}" {{#if (eq ../system.efeito efeito.chave)}}selected{{/if}}>{{efeito.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  {{#if (eq system.efeito "resistido")}}
+  <div class="campo">
+    <label>{{localize "ODRITE.Efeito.AtributoResistencia"}}</label>
+    <select name="system.atributoResistencia">
+      {{#each atributosChaves as |atr|}}
+      <option value="{{atr.chave}}" {{#if (eq ../system.atributoResistencia atr.chave)}}selected{{/if}}>{{atr.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  {{/if}}
+  {{#if (eq system.efeito "bonusDano")}}
+  <div class="campo">
+    <label>{{localize "ODRITE.Efeito.BonusTipoAtaque"}}</label>
+    <select name="system.bonusTipoAtaque">
+      <option value="" {{#unless system.bonusTipoAtaque}}selected{{/unless}}>{{localize "ODRITE.Efeito.BonusQualquerAtaque"}}</option>
+      {{#each tiposAtaque as |tipo|}}
+      <option value="{{tipo.chave}}" {{#if (eq ../system.bonusTipoAtaque tipo.chave)}}selected{{/if}}>{{tipo.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  {{/if}}
   <div class="campo">
     <label>{{localize "ODRITE.Condicao.Concede"}}</label>
     <input type="checkbox" name="system.concedeCondicao" {{#if system.concedeCondicao}}checked{{/if}}>
@@ -250,6 +293,23 @@
     </select>
   </div>
   <div class="campo">
+    <label>{{localize "ODRITE.Maestria.Bonus"}}</label>
+    <input type="number" name="system.bonusAcertoValor" value="{{system.bonusAcertoValor}}">
+  </div>
+  {{#if system.bonusAcertoValor}}
+  <div class="campo campo-largo">
+    <label>{{localize "ODRITE.Maestria.Categorias"}}</label>
+    {{!-- multi-checkbox é o elemento nativo do Foundry para grupos de seleção:
+          um <input> por categoria com o mesmo name devolveria um slot por
+          caixa, com null nas desmarcadas. --}}
+    <multi-checkbox name="system.bonusAcertoCategorias" class="lista-checkboxes">
+      {{#each categoriasArma as |cat|}}
+      <option value="{{cat}}" {{#if (includes ../system.bonusAcertoCategorias cat)}}selected{{/if}}>{{cat}}</option>
+      {{/each}}
+    </multi-checkbox>
+  </div>
+  {{/if}}
+  <div class="campo">
     <label>{{localize "ODRITE.AcaoLivre.Concede"}}</label>
     <input type="checkbox" name="system.concedeAcaoLivre" {{#if system.concedeAcaoLivre}}checked{{/if}}>
   </div>
@@ -348,9 +408,23 @@
       <option value="" {{#if (eq system.funcao "")}}selected{{/if}}>{{localize "ODRITE.Kit.Nenhuma"}}</option>
       <option value="kitMedicinal" {{#if (eq system.funcao "kitMedicinal")}}selected{{/if}}>{{localize "ODRITE.Kit.Medicinal"}}</option>
       <option value="kitReparo" {{#if (eq system.funcao "kitReparo")}}selected{{/if}}>{{localize "ODRITE.Kit.Reparo"}}</option>
+      <option value="municao" {{#if (eq system.funcao "municao")}}selected{{/if}}>{{localize "ODRITE.Municao.Titulo"}}</option>
+      {{#each consumiveis as |c|}}
+      <option value="{{c.chave}}" {{#if (eq ../system.funcao c.chave)}}selected{{/if}}>{{c.label}}</option>
+      {{/each}}
     </select>
   </div>
-  {{#if (eq system.funcao "kitMedicinal")}}
+  {{#if (eq system.funcao "municao")}}
+  <div class="campo">
+    <label>{{localize "ODRITE.Municao.Tipo"}}</label>
+    <select name="system.tipoMunicao">
+      {{#each tiposMunicao as |mun|}}
+      <option value="{{mun.chave}}" {{#if (eq ../system.tipoMunicao mun.chave)}}selected{{/if}}>{{mun.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  {{/if}}
+  {{#if (or (eq system.funcao "kitMedicinal") (eq system.funcao "elixirVitalidade") (eq system.funcao "elixirVigor"))}}
   <div class="campo">
     <label>{{localize "ODRITE.Kit.Potencia"}}</label>
     <input type="number" name="system.potencia" value="{{system.potencia}}" min="0">
@@ -382,7 +456,7 @@
   {{/if}}
   <div class="campo">
     <label>{{localize "ODRITE.Dano"}}</label>
-    <input type="number" name="system.dano" value="{{system.dano}}">
+    <input type="text" name="system.dano" value="{{system.dano}}" placeholder="{{localize "ODRITE.Formula.Exemplo"}}">
   </div>
   <div class="campo">
     <label>{{localize "ODRITE.Custo"}}</label>

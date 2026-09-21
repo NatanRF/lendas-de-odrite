@@ -7,7 +7,9 @@
   "system": {
     "quantidade": 1,
     "preco": 300,
-    "descricao": ""
+    "descricao": "Ao ser consumido, restaura 10 Pontos de Vitalidade.",
+    "funcao": "elixirVitalidade",
+    "potencia": 10
   },
   "effects": [],
   "folder": null,

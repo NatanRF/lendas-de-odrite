@@ -43,6 +43,44 @@
     "Durabilidade": "Durabilidade",
     "Penalidade": "Penalidade",
     "PenalidadeArmadura": "Penalidade de Armadura",
+    "PenalidadeFadiga": "Penalidade de Fadiga",
+    "Animacao": {
+      "Titulo": "Animação",
+      "Nenhuma": "Nenhuma",
+      "Fogo": "Fogo (projétil)",
+      "Gelo": "Gelo (projétil)",
+      "Vento": "Vento (rajada)",
+      "Redemoinho": "Redemoinho (no alvo)",
+      "Agua": "Água (no alvo)",
+      "Raio": "Raio (projétil)",
+      "Sagrado": "Sagrado (projétil)",
+      "Maldicao": "Maldição (projétil)",
+      "Cura": "Cura (no alvo)",
+      "Natureza": "Natureza (no alvo)",
+      "Mente": "Mente (no alvo)",
+      "Barreira": "Barreira (no alvo)",
+      "Escuridao": "Escuridão (no alvo)",
+      "Conjurar": "Conjurar (no conjurador)"
+    },
+    "Consumivel": {
+      "ElixirVitalidade": "Elixir de Vitalidade",
+      "ElixirVigor": "Elixir de Vigor",
+      "Antidoto": "Antídoto",
+      "Usar": "Usar",
+      "Esgotado": "{item} acabou.",
+      "SemVeneno": "{nome} não está Envenenado; o antídoto não foi gasto.",
+      "UsouVitalidade": "{nome} consome {item} e recupera {valor} Pontos de Vitalidade ({atual}/{teto}).",
+      "UsouVigor": "{nome} consome {item} e remove {valor} Pontos de Fadiga (agora {atual}).",
+      "UsouAntidoto": "{nome} consome {item} e se livra do veneno."
+    },
+    "Migracao": {
+      "SemCompendio": "Compêndio {pack} não encontrado; esse tipo não foi migrado.",
+      "Concluida": "Itens sincronizados com o compêndio: {itens} em {atores} fichas."
+    },
+    "Maestria": {
+      "Bonus": "Bônus de Maestria no Acerto",
+      "Categorias": "Categorias Dominadas"
+    },
     "NivelTreinamento": "Nível de Treinamento",
     "DadoTreinamento": "Dado de Treinamento",
     "Arma": "Arma",
@@ -57,7 +95,7 @@
     "Mochila": "Mochila",
     "Carga": "Carga",
     "Sobrecarregado": "Sobrecarregado",
-    "UsaMunicao": "Usa Munição",
+    "UsaMunicao": "Projétil consumido",
     "ExigeRecarga": "Exige Recarga",
     "Capacidade": "Capacidade",
     "Aljava": "Aljava",
@@ -149,7 +187,7 @@
       "MaximoArmas": "O personagem já está portando o máximo de 2 armas.",
       "SelecioneAlvo": "Selecione um alvo antes de atacar.",
       "SemRecursoEstancar": "Não há manobras (ou manobras + Kit Medicinal) suficientes para estancar o sangramento agora.",
-      "SemMunicao": "Não há munição disponível para usar esta arma.",
+      "SemMunicao": "Não há {municao} disponíveis para usar esta arma.",
       "ArmaDescarregada": "{arma} precisa ser recarregada antes de atacar novamente.",
       "ArmaJaCarregada": "Essa arma já está carregada.",
       "SemManobraRecarregar": "Não há manobras de combate disponíveis para recarregar.",
@@ -158,7 +196,8 @@
       "ConjurarBloqueado": "O eco da última conjuração impede {nome} de conjurar nesta rodada.",
       "CaminhoBloqueado": "As conjurações do Caminho {caminho} estão bloqueadas.",
       "Surpreendido": "{nome} foi surpreendido e não pode usar Manobras de Combate nesta rodada.",
-      "EmboscadaSemLados": "Selecione os tokens que emboscam e marque os alvos da emboscada."
+      "EmboscadaSemLados": "Selecione os tokens que emboscam e marque os alvos da emboscada.",
+      "AljavaCheia": "A aljava está cheia; não cabe mais munição."
     },
     "Defesa": {
       "Titulo": "Ataque!",
@@ -260,14 +299,45 @@
       "ManutencaoTitulo": "Manutenção de Conjurações",
       "ManutencaoPrompt": "{nome} precisa testar Conjuração para manter cada efeito ativo:",
       "TesteManutencao": "Manutenção: {magia}",
+      "Efeito": {
+        "Titulo": "Efeito",
+        "Direto": "Dano/cura direto no alvo",
+        "Resistido": "Alvo testa atributo para escapar",
+        "BonusDano": "Bônus de dano aos ataques do conjurador",
+        "AuraTurno": "Aura: dano a quem inicia o turno adjacente",
+        "Represalia": "Anula dano corpo a corpo e devolve"
+      },
       "RodadaAtiva": "Rodada",
       "RodadaAtivada": "{nome} ativa {magia}; o efeito dura até o fim desta rodada.",
       "RodadaEncerrada": "Os efeitos de duração Rodada de {nome} se encerram: {magias}.",
-      "CuraAplicada": "{alvo} recupera {cura} Pontos de Vitalidade ({atual}/{teto})."
+      "CuraAplicada": "{alvo} recupera {cura} Pontos de Vitalidade ({atual}/{teto}).",
+      "MenteFalhaPacto": "{nome} não resiste: perde {perda} Pontos de Vitalidade e a Mácula avança."
+    },
+    "Efeito": {
+      "AtributoResistencia": "Atributo do Teste",
+      "BonusTipoAtaque": "Soma a Ataques de",
+      "BonusQualquerAtaque": "Qualquer tipo",
+      "TesteResistencia": "Resistir a {magia}",
+      "Resistiu": "{alvo} resiste a {magia} e não sofre nada.",
+      "BonusPendente": "{nome} prepara {magia}: o bônus se aplica ao próximo ataque.",
+      "BonusDanoRotulo": "Bônus de {magia}",
+      "RepresaliaRotulo": "Anulado por {magia}",
+      "RepresaliaAplicada": "{magia} anula {anulado} de dano em {alvo} e devolve a {atacante}.",
+      "AuraRotulo": "Aura de {magia}",
+      "AuraPergunta": "{vitima} iniciou o turno adjacente a {conjurador}?",
+      "AuraAplicar": "Aplicar dano",
+      "AuraAplicada": "{magia} atinge {vitima}: {dano} de dano."
+    },
+    "Formula": {
+      "Invalida": "não é uma fórmula de dados válida",
+      "Exemplo": "ex: 3 ou d6+1",
+      "Resultado": "{rotulo}: {formula} = {total}",
+      "DanoDe": "Dano de {nome}",
+      "CuraDe": "Cura de {nome}"
     },
     "Ressonancia": {
       "1": "Você tem um sucesso garantido, sem necessidade de rolagem, em seu próximo teste de Conjuração.",
-      "2": "Até o fim deste combate, usar a manobra Conjurar não custa Ponto de Fadiga ao ser repetida na mesma rodada.",
+      "2": "Remove d4 Pontos de Fadiga.",
       "3": "O efeito numérico da conjuração, dano ou cura, é dobrado.",
       "4": "A conjuração se repete automaticamente no início do seu próximo turno, no mesmo alvo, sem novo teste.",
       "5": "A conjuração também afeta um segundo alvo no alcance.",
@@ -311,6 +381,7 @@
         "Envenenado": "Envenenado",
         "Imobilizado": "Imobilizado"
       },
+      "StatusDerivado": "Morto e Inconsciente vêm da Vitalidade do personagem; use a ficha para alterá-los.",
       "NomeadaAplicada": "{alvo} fica com a condição {condicao}.",
       "SangramentoAgravado": "O sangramento de {alvo} se agrava: agora perde {valor} pontos de Vitalidade por turno.",
       "AlvoCaido": "Alvo Caído (Muito Fácil)",
@@ -421,6 +492,9 @@
     "Morte": {
       "Tag": "Morto",
       "InconscienteTag": "Inconsciente",
+      "Reviver": "Reviver",
+      "ReviverPergunta": "Reviver {nome}? A Vitalidade volta a no mínimo 1 e as sequelas permanentes (Ferimentos e Mutilações) são apagadas. Os Pontos de Mácula não podem ser removidos e permanecem.",
+      "Revivido": "{nome} volta a viver. As sequelas permanentes foram apagadas; a Mácula permanece.",
       "RolagemTitulo": "Rolagem de Morte",
       "RolagemSucesso": "{nome} recobra a consciência com 1 Ponto de Vitalidade.",
       "RolagemBloqueada": "{nome} estabilizaria, mas o Limiar de Exaustão o mantém inconsciente.",
@@ -549,6 +623,7 @@
       "bloquear": "Bloquear",
       "mitigar": "Mitigar",
       "recarregar": "Recarregar",
+      "consumir": "Usar Consumíveis",
       "movimentar": "Movimentar"
     },
     "Kit": {
@@ -585,6 +660,14 @@
         "5": "O hospedeiro é consumido e se transforma em uma Maldição."
       },
       "PipTitulo": "{nivel}: {efeito}"
+    },
+    "Municao": {
+      "Titulo": "Munição",
+      "Tipo": "Tipo de projétil",
+      "Nenhuma": "— (não usa munição)",
+      "Flecha": "Flechas",
+      "Dardo": "Dardos",
+      "Guardada": "{nome} guarda {quantidade} {municao} na aljava."
     }
   },
   "TYPES": {

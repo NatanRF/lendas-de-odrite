@@ -7,9 +7,8 @@
   "system": {
     "tipoAtaque": "distancia",
     "categoria": "Bestas",
-    "dano": 6,
+    "dano": "6",
     "propriedade": "Sangrar",
-    "usaMunicao": true,
     "exigeRecarga": true,
     "carregada": true,
     "preco": 200,
@@ -19,7 +18,8 @@
     "durabilidade": {
       "value": 8,
       "max": 8
-    }
+    },
+    "tipoMunicao": "dardo"
   },
   "effects": [],
   "folder": null,

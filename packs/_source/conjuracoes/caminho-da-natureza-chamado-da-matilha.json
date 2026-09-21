@@ -9,8 +9,10 @@
     "duracao": "manutencao",
     "alcance": "Pessoal",
     "descricao": "Você invoca espíritos de lobos que atacam qualquer alvo que inicie seu turno adjacente a você. O alvo sofre d4 de dano automaticamente.",
-    "dano": 0,
-    "cura": 0
+    "dano": "d4",
+    "cura": "0",
+    "efeito": "auraTurno",
+    "animacao": "natureza"
   },
   "effects": [],
   "folder": "IRn6yKpkqRN8IQj8",

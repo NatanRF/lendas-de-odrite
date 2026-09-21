@@ -21,6 +21,9 @@ import "./apps/quick-actions.mjs";
 import "./apps/combate.mjs";
 import "./apps/conjuracao.mjs";
 import "./apps/condicoes.mjs";
+import "./apps/municao.mjs";
+import "./apps/migracao-conteudo.mjs";
+import "./apps/status.mjs";
 
 Hooks.once("init", () => {
   console.log("Lendas de Odrite | Inicializando sistema");
@@ -30,7 +33,13 @@ Hooks.once("init", () => {
   game.odrite = { ODRITE, emboscarSelecao };
   CONFIG.ODRITE = ODRITE;
 
+
   CONFIG.Actor.documentClass = OdriteActor;
+
+  // Troca os 34 estados padrão do Foundry pelos do sistema. "morto" também
+  // passa a marcar o combatente como derrotado no rastreador.
+  CONFIG.statusEffects = ODRITE.statusEffects;
+  CONFIG.specialStatusEffects.DEFEATED = "morto";
 
   CONFIG.Combat.initiative = {
     formula: "@atributos.agilidade.value",

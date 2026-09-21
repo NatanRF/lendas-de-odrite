@@ -9,8 +9,9 @@
     "duracao": "instantaneo",
     "alcance": "6 metros",
     "descricao": "O alvo deve ser bem sucedido em um teste de Mente. Em caso de falha, o alvo não pode usar nenhuma de suas habilidades até o fim da próxima rodada.",
-    "dano": 0,
-    "cura": 0
+    "dano": "0",
+    "cura": "0",
+    "animacao": "mente"
   },
   "effects": [],
   "folder": "Haf764WEalUR6Ird",

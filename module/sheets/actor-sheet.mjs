@@ -8,8 +8,10 @@ import {
   recarregarArma
 } from "../helpers/combate.mjs";
 import { condicaoNomeada } from "../helpers/condicoes.mjs";
+import { ehConsumivel, usarConsumivel } from "../helpers/consumiveis.mjs";
 import { MACULA_MAXIMA } from "../helpers/macula.mjs";
 import { abrirDescansoCompleto, abrirFadigaDeViagem } from "../helpers/descanso.mjs";
+import { reviver } from "../helpers/turno.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -45,10 +47,12 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
       estancarSangramento: OdriteCharacterSheet.#estancarSangramento,
       levantarSe: OdriteCharacterSheet.#levantarSe,
       libertarSe: OdriteCharacterSheet.#libertarSe,
+      reviver: OdriteCharacterSheet.#reviver,
       limparEco: OdriteCharacterSheet.#limparEco,
       descansar: OdriteCharacterSheet.#descansar,
       fadigaViagem: OdriteCharacterSheet.#fadigaViagem,
-      recarregarArma: OdriteCharacterSheet.#recarregarArma
+      recarregarArma: OdriteCharacterSheet.#recarregarArma,
+      usarConsumivel: OdriteCharacterSheet.#usarConsumivel
     }
   };
 
@@ -66,6 +70,11 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
     context.racas = ODRITE.racas;
     context.classes = ODRITE.classes;
     context.devocoes = Object.keys(ODRITE.devocoes);
+    context.tiposMunicao = Object.entries(ODRITE.tiposMunicao).map(([chave, label]) => ({
+      chave,
+      label: game.i18n.localize(label),
+      valor: this.actor.system.recursos.municao[chave] ?? 0
+    }));
     context.fontesArcanas = ODRITE.fontesArcanas;
     context.caminhosConjuracao = ODRITE.caminhosConjuracao;
     context.listaAtributos = Object.entries(ODRITE.atributos).map(([chave, label]) => ({
@@ -109,7 +118,11 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
     context.escudos = this.actor.items.filter((i) => i.type === "escudo");
     context.magias = this.actor.items.filter((i) => i.type === "magia");
     context.habilidades = this.actor.items.filter((i) => i.type === "habilidade");
-    context.mochila = this.actor.items.filter((i) => i.type === "item" && !i.system.slotEspecial);
+    // `consumivel` decide se a linha da mochila ganha o botão de usar. É uma
+    // projeção em vez de uma propriedade no Item para não sujar o documento.
+    context.mochila = this.actor.items
+      .filter((i) => i.type === "item" && !i.system.slotEspecial)
+      .map((item) => ({ id: item.id, name: item.name, system: item.system, consumivel: ehConsumivel(item) }));
     context.aljavas = this.actor.items.filter((i) => i.type === "item" && i.system.slotEspecial === "aljava");
     context.cantis = this.actor.items.filter((i) => i.type === "item" && i.system.slotEspecial === "cantil");
     context.algibeiras = this.actor.items.filter((i) => i.type === "item" && i.system.slotEspecial === "algibeira");
@@ -135,6 +148,8 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
     const sangrando = condicaoNomeada(this.actor, "sangrando");
     context.sangrando = sangrando ? { intensidade: sangrando.system.intensidade } : null;
     context.caido = !!condicaoNomeada(this.actor, "caido");
+    // Reverter a morte é ação de mestre, então o botão só existe para ele.
+    context.ehMestre = game.user.isGM;
     context.imobilizado = !!condicaoNomeada(this.actor, "imobilizado");
 
     const conjuracoesAtivas = this.actor.getFlag("odrite", "conjuracoesAtivas") ?? [];
@@ -307,5 +322,22 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
   static #recarregarArma(event, target) {
     const item = this.actor.items.get(target.closest("[data-item-id]").dataset.itemId);
     if (item) return recarregarArma(this.actor, item);
+  }
+
+  static async #reviver(event, target) {
+    if (!game.user.isGM) return;
+
+    // Apaga sequelas permanentes, então confirma antes.
+    const confirmado = await foundry.applications.api.DialogV2.confirm({
+      window: { title: game.i18n.localize("ODRITE.Morte.Reviver") },
+      content: `<p>${game.i18n.format("ODRITE.Morte.ReviverPergunta", { nome: this.actor.name })}</p>`,
+      modal: true
+    });
+    if (confirmado) return reviver(this.actor);
+  }
+
+  static #usarConsumivel(event, target) {
+    const item = this.actor.items.get(target.closest("[data-item-id]").dataset.itemId);
+    if (item) return usarConsumivel(this.actor, item);
   }
 }

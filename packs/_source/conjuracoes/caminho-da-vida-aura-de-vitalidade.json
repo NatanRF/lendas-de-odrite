@@ -9,8 +9,9 @@
     "duracao": "manutencao",
     "alcance": "Pessoal",
     "descricao": "Seu corpo é envolto por uma aura de vitalidade. Um aliado que iniciar o turno adjacente a você recupera 1 Ponto de Vitalidade.",
-    "dano": 0,
-    "cura": 0
+    "dano": "0",
+    "cura": "0",
+    "animacao": "cura"
   },
   "effects": [],
   "folder": "hz3tLW8bVOOaofQX",

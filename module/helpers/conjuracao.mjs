@@ -1,8 +1,11 @@
 import { ODRITE } from "../config.mjs";
 import { rolarTesteRollUnder } from "./dice.mjs";
-import { obterAlvo, registrarUsoManobra, processarAcerto, podeUsarManobra } from "./combate.mjs";
+import { obterAlvo, registrarUsoManobra, processarAcerto, podeUsarManobra, aplicarDanoDireto } from "./combate.mjs";
 import { aplicarCondicao, aplicarCondicaoNomeada } from "./condicoes.mjs";
 import { ganharPontoMacula } from "./macula.mjs";
+import { rolarValor } from "./formula.mjs";
+import { registrarBonusPendente } from "./efeitos-magia.mjs";
+import { animarConjuracao } from "./animacao.mjs";
 
 const REFAZER_TEMPLATE = "systems/odrite/templates/chat/refazer-prompt.hbs";
 const MANUTENCAO_TEMPLATE = "systems/odrite/templates/chat/manutencao-prompt.hbs";
@@ -29,7 +32,10 @@ async function atualizarVitalidade(actor, dano) {
  */
 const RESSONANCIA = {
   1: "sucessoGarantido",
-  2: "semFadigaConjurar",
+  // Antes isentava a Fadiga por repetir Conjurar; essa isenção passou a valer
+  // para todo mundo. Sendo o segundo melhor resultado da tabela, devolve mais
+  // Fadiga que a entrada 10.
+  2: "removeFadigaD4",
   3: "dobrarEfeito",
   4: "repetirProximoTurno",
   5: "segundoAlvo",
@@ -51,9 +57,6 @@ async function rolarRessonancia(actor) {
     case "sucessoGarantido":
       await actor.setFlag("odrite", "conjuracaoSucessoGarantido", true);
       break;
-    case "semFadigaConjurar":
-      if (combatant) await combatant.setFlag("odrite", "conjurarSemFadiga", true);
-      break;
     case "dobrarEfeito":
       dobrarEfeito = true;
       break;
@@ -64,6 +67,14 @@ async function rolarRessonancia(actor) {
         "system.vitalidade.value": Math.min(teto, actor.system.vitalidade.value + cura.total)
       });
       detalhe = ` (${cura.total})`;
+      break;
+    }
+    case "removeFadigaD4": {
+      const alivio = await new Roll("1d4").evaluate();
+      await actor.update({
+        "system.fadiga.value": Math.max(0, actor.system.fadiga.value - alivio.total)
+      });
+      detalhe = ` (${alivio.total})`;
       break;
     }
     case "facilProximo":
@@ -574,27 +585,72 @@ async function processarFalhaCriticaPacto(actor) {
     actor
   });
 
-  // Sucesso: a Maldição cobra d6 de Vitalidade, mas o controle é mantido.
-  if (resultado.sucesso) {
-    const perda = await new Roll("1d6").evaluate();
-    await atualizarVitalidade(actor, perda.total);
-    return ChatMessage.create({
-      content: `<p>${game.i18n.format("ODRITE.Conjuracao.MenteSucessoPacto", { nome: actor.name, perda: perda.total })}</p>`,
-      speaker: ChatMessage.getSpeaker({ actor })
-    });
-  }
+  // A Maldição cobra d6 de Vitalidade nos dois desfechos do Teste de Mente.
+  const perda = await new Roll("1d6").evaluate();
+  await atualizarVitalidade(actor, perda.total);
 
-  // Falha: a Mácula avança mais um passo. A transformação em Maldição não é
-  // mais imediata — acontece ao acumular o quinto Ponto de Mácula, tratado
-  // pelo _preUpdate do ator.
+  await ChatMessage.create({
+    content: `<p>${game.i18n.format(
+      resultado.sucesso ? "ODRITE.Conjuracao.MenteSucessoPacto" : "ODRITE.Conjuracao.MenteFalhaPacto",
+      { nome: actor.name, perda: perda.total }
+    )}</p>`,
+    speaker: ChatMessage.getSpeaker({ actor })
+  });
+
+  if (resultado.sucesso) return;
+
+  // Falha: além da perda, a Mácula avança mais um passo. A transformação em
+  // Maldição não é imediata — acontece ao acumular o quinto Ponto de Mácula,
+  // tratado pelo _preUpdate do ator.
   return ganharPontoMacula(actor, game.i18n.localize("ODRITE.Macula.MotivoPacto"));
 }
 
-async function finalizarConjuracaoSucesso(
+/**
+ * Teste do alvo contra uma conjuração de efeito "resistido". O sucesso anula
+ * completamente o efeito — esse teste É a defesa, então o alvo não ganha
+ * também uma Manobra Defensiva depois de falhar nele.
+ * @returns {Promise<boolean>} true se o alvo escapou.
+ */
+async function alvoResisteAoEfeito(item, alvo) {
+  const chave = item.system.atributoResistencia || "resistencia";
+  const atributo = alvo?.system.atributos?.[chave];
+  if (!atributo) return false;
+
+  const resultado = await rolarTesteRollUnder({
+    titulo: game.i18n.format("ODRITE.Efeito.TesteResistencia", { magia: item.name }),
+    alvo: atributo.value,
+    atributoLabel: game.i18n.localize(ODRITE.atributos[chave] ?? chave),
+    modificadores: alvo._modificadoresBase?.(chave) ?? [],
+    tipoTeste: "atributo",
+    atributoChave: chave,
+    actor: alvo
+  });
+
+  if (resultado.sucesso) {
+    await ChatMessage.create({
+      content: `<p>${game.i18n.format("ODRITE.Efeito.Resistiu", { alvo: alvo.name, magia: item.name })}</p>`,
+      speaker: ChatMessage.getSpeaker({ actor: alvo })
+    });
+  }
+  return resultado.sucesso;
+}
+
+/**
+ * Aplica o valor numérico da conjuração no alvo, no momento do lançamento.
+ * Só os efeitos "direto" e "resistido" chegam aqui: os demais guardam a
+ * fórmula para rolar mais tarde, no ataque ou no turno em que forem cobrados.
+ */
+async function aplicarEfeitoImediato(
   actor, item, alvo, { dobrarEfeito = false, inverterEfeito = false } = {}
 ) {
-  let dano = item.system.dano ?? 0;
-  let cura = item.system.cura ?? 0;
+  // Dano e cura são fórmulas; resolvidas aqui, uma única vez. Todos os
+  // ajustes abaixo — Vimera, Pacto, Ressonância, Ecos — operam sobre o número.
+  let dano = await rolarValor(item.system.dano, actor, {
+    rotulo: game.i18n.format("ODRITE.Formula.DanoDe", { nome: item.name })
+  });
+  let cura = await rolarValor(item.system.cura, actor, {
+    rotulo: game.i18n.format("ODRITE.Formula.CuraDe", { nome: item.name })
+  });
 
   // Devoção a Vimera: toda conjuração de cura restaura 1 ponto a mais.
   if (cura > 0 && actor.system.beneficioDevocao === "curaAdicional") {
@@ -632,7 +688,40 @@ async function finalizarConjuracaoSucesso(
   }
 
   if (cura > 0) await curarAlvo(actor, alvo, cura);
-  if (dano > 0) await processarAcerto({ atacante: actor, alvo, dano, tipoAtaque: "distancia" });
+  if (dano <= 0) return;
+
+  // No efeito resistido o dano é perda direta de Vitalidade: o teste do alvo
+  // já foi a chance de defesa.
+  return item.system.efeito === "resistido"
+    ? aplicarDanoDireto(alvo, dano)
+    : processarAcerto({ atacante: actor, alvo, dano, tipoAtaque: "distancia" });
+}
+
+async function finalizarConjuracaoSucesso(actor, item, alvo, opcoes = {}) {
+  const efeito = item.system.efeito ?? "direto";
+
+  // A animação vem antes dos números para o vídeo acompanhar a ação, mas
+  // depois dos Ecos: o preset já sabe se o efeito foi invertido.
+  await animarConjuracao(actor, item, alvo, opcoes);
+
+  if (efeito === "direto") {
+    await aplicarEfeitoImediato(actor, item, alvo, opcoes);
+  } else if (efeito === "resistido") {
+    if (!(await alvoResisteAoEfeito(item, alvo))) {
+      await aplicarEfeitoImediato(actor, item, alvo, opcoes);
+    }
+  } else if (efeito === "bonusDano" && item.system.duracao === "instantaneo") {
+    // Sem Duração, "bônus de dano" significa uma vez só: fica pendente até o
+    // próximo ataque em vez de virar um efeito ativo.
+    await registrarBonusPendente(actor, item);
+    await ChatMessage.create({
+      content: `<p>${game.i18n.format("ODRITE.Efeito.BonusPendente", { nome: actor.name, magia: item.name })}</p>`,
+      speaker: ChatMessage.getSpeaker({ actor })
+    });
+  }
+  // Os demais efeitos (bônus com Duração, aura e represália) não fazem nada
+  // ao serem lançados: quem os liga é o registro de Duração logo abaixo, e a
+  // fórmula só é rolada quando o efeito for cobrado.
 
   if (item.system.duracao === "manutencao") {
     await ativarManutencao(actor, item);

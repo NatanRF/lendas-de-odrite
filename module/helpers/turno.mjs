@@ -1,6 +1,7 @@
 import { ODRITE } from "../config.mjs";
 import { rolarTesteRollUnder } from "./dice.mjs";
 import { condicaoNomeada } from "./condicoes.mjs";
+import { postarPromptAuras } from "./efeitos-magia.mjs";
 
 /**
  * Rolagem de Morte: d6 no início de cada turno enquanto o personagem estiver
@@ -38,6 +39,38 @@ export async function rolagemDeMorte(actor) {
 }
 
 /**
+ * Desfaz a morte de um personagem, para reaproveitar a ficha numa aventura
+ * nova. Operação de mestre: reverter a própria morte não é decisão do jogador.
+ *
+ * Limpa as sequelas permanentes junto — Ferimentos, Mutilações e as reduções
+ * de teto que elas acumularam — porque manter a lista sem zerar os
+ * acumuladores deixaria penalidades fantasmas sem nada na ficha explicando.
+ *
+ * A Mácula NÃO é tocada: o livro diz que nenhum rito, elixir ou conjuração a
+ * remove, e ressuscitar não é exceção.
+ * @param {Actor} actor
+ */
+export async function reviver(actor) {
+  if (!actor?.system?.morto) return;
+
+  await actor.update({
+    "system.morto": false,
+    // Sem isso o personagem volta inconsciente e cai direto numa Rolagem de
+    // Morte no turno seguinte.
+    "system.vitalidade.value": Math.max(1, actor.system.vitalidade.value),
+    "system.ferimentosPermanentes": [],
+    "system.mutilacoes": [],
+    "system.fadiga.reducaoLimite": 0,
+    "system.vitalidade.reducaoMaxima": 0
+  });
+
+  return ChatMessage.create({
+    content: `<p>${game.i18n.format("ODRITE.Morte.Revivido", { nome: actor.name })}</p>`,
+    speaker: ChatMessage.getSpeaker({ actor })
+  });
+}
+
+/**
  * Limiar de Exaustão: com 10 ou mais Pontos de Fadiga o personagem perde
  * 1 Ponto de Vitalidade no início de cada turno até se recuperar ou cair
  * inconsciente.
@@ -61,7 +94,13 @@ async function drenarExaustao(actor) {
  */
 export async function processarInicioTurno(combatant) {
   const actor = combatant?.actor;
-  if (!actor || actor.type !== "character" || actor.system.morto) return;
+  if (!actor) return;
+
+  // Auras valem contra qualquer um que comece o turno perto do conjurador,
+  // inimigo inclusive, e independem do estado de quem está começando.
+  if (combatant.combat) await postarPromptAuras(combatant.combat, combatant);
+
+  if (actor.type !== "character" || actor.system.morto) return;
 
   if (actor.system.vitalidade.value <= 0) return rolagemDeMorte(actor);
   if (actor.system.fadiga.drenaVitalidade) return drenarExaustao(actor);

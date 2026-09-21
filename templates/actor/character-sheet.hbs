@@ -49,6 +49,9 @@
     {{#if system.morto}}
     <div class="aviso-morte">
       <span class="tag falha">{{localize "ODRITE.Morte.Tag"}}</span>
+      {{#if ehMestre}}
+      <button type="button" data-action="reviver">{{localize "ODRITE.Morte.Reviver"}}</button>
+      {{/if}}
     </div>
     {{else if system.inconsciente}}
     <div class="aviso-morte">
@@ -163,12 +166,12 @@
       <div class="cartao cartao-recursos">
         <h3>{{localize "ODRITE.Recursos.Titulo"}}</h3>
         <label>{{localize "ODRITE.Recursos.Drakeons"}} <input type="number" name="system.recursos.drakeons" value="{{system.recursos.drakeons}}"></label>
-        <label>{{localize "ODRITE.Recursos.Municao"}}
-          <span class="par par-municao">
-            <input type="number" name="system.recursos.municao.value" value="{{system.recursos.municao.value}}" min="0" max="{{system.recursos.municao.max}}">
-            <span>/ {{system.recursos.municao.max}}</span>
-          </span>
-        </label>
+        {{#each tiposMunicao as |mun|}}
+        <label>{{mun.label}} <input type="number" name="system.recursos.municao.{{mun.chave}}" value="{{mun.valor}}" min="0"></label>
+        {{/each}}
+        <p class="municao-total">
+          {{localize "ODRITE.Recursos.Municao"}}: {{system.recursos.municao.total}} / {{system.recursos.municao.max}}
+        </p>
       </div>
     </div>
 
@@ -405,6 +408,9 @@
       <div class="linha-item" data-item-id="{{objeto.id}}">
         <span>{{objeto.name}}</span>
         <span>x{{objeto.system.quantidade}}</span>
+        {{#if objeto.consumivel}}
+        <button type="button" class="botao-usar" data-action="usarConsumivel">{{localize "ODRITE.Consumivel.Usar"}}</button>
+        {{/if}}
         <a data-action="itemEdit" title="{{localize 'ODRITE.Editar'}}">✎</a>
         <a data-action="itemDelete" title="{{localize 'ODRITE.Remover'}}">✕</a>
       </div>

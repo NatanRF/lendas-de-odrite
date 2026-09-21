@@ -568,6 +568,25 @@
   box-shadow: 0 0 10px rgba(212, 175, 106, 0.5);
 }
 
+/* Botão de consumir na mochila: mais discreto que os de rolagem, porque a
+   lista pode ter vários e eles não devem competir com o nome do item. */
+.odrite .botao-usar {
+  margin-left: auto;
+  flex: 0 0 auto;
+  background: var(--odrite-panel);
+  color: var(--odrite-gold);
+  border: 1px solid var(--odrite-border);
+  border-radius: 4px;
+  padding: 2px 9px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.odrite .botao-usar:hover {
+  border-color: var(--odrite-border-strong);
+  box-shadow: 0 0 8px rgba(212, 175, 106, 0.35);
+}
+
 .odrite .criar-item {
   background: transparent;
   border: 1px dashed var(--odrite-border);
@@ -853,6 +872,32 @@ textarea[name="system.descricao"] {
 
 .odrite .campo-descricao {
   align-items: flex-start;
+}
+
+/* Grupo de caixas de seleção (ex: categorias de arma da Maestria): o rótulo
+   fica no topo porque a grade ocupa várias linhas. */
+.odrite .campo-largo {
+  align-items: flex-start;
+}
+
+.odrite .lista-checkboxes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 4px 10px;
+}
+
+/* multi-checkbox monta um <label><input type="checkbox"> por opção. */
+.odrite .lista-checkboxes label {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.82rem;
+  color: var(--odrite-text);
 }
 
 .odrite .campo-descricao textarea {
@@ -1419,6 +1464,24 @@ textarea[name="system.descricao"] {
   text-transform: uppercase;
 }
 
+/* Reviver fica encostado à direita do banner, longe do clique acidental. */
+.odrite .aviso-morte button {
+  margin-left: auto;
+  flex: 0 0 auto;
+  background: var(--odrite-panel);
+  color: var(--odrite-gold);
+  border: 1px solid var(--odrite-border);
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.odrite .aviso-morte button:hover {
+  border-color: var(--odrite-border-strong);
+  box-shadow: 0 0 8px rgba(212, 175, 106, 0.35);
+}
+
 .odrite .tag-manutencao {
   background: var(--odrite-success);
   color: #0d1f0e;
@@ -1930,4 +1993,13 @@ textarea[name="system.descricao"] {
   border-color: #a35ba3;
   background: rgba(140, 50, 140, 0.4);
   color: #e6c4e6;
+}
+
+/* Total de munição carregada contra a capacidade das aljavas */
+.odrite .municao-total {
+  margin: 6px 0 0;
+  font-size: 0.7rem;
+  color: var(--odrite-text-dim);
+  border-top: 1px solid rgba(200, 162, 74, 0.2);
+  padding-top: 5px;
 }

@@ -9,8 +9,11 @@
     "duracao": "instantaneo",
     "alcance": "Pessoal",
     "descricao": "Você pode envolver um projetil com energia natural. Ao atingir um inimigo, causa 1d4 de dano adicional.",
-    "dano": 0,
-    "cura": 0
+    "dano": "1d4",
+    "cura": "0",
+    "efeito": "bonusDano",
+    "bonusTipoAtaque": "distancia",
+    "animacao": "natureza"
   },
   "effects": [],
   "folder": "IRn6yKpkqRN8IQj8",

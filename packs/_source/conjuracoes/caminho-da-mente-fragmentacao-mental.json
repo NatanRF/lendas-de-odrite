@@ -7,10 +7,11 @@
   "system": {
     "caminho": "Caminho da Mente",
     "duracao": "instantaneo",
-    "alcance": "3 metros",
+    "alcance": "4 metros",
     "descricao": "O alvo deve ser bem sucedido em um teste de Mente. Em caso de falha, todo o dano causado pelo alvo é reduzido em 2 até o final dessa rodada.",
-    "dano": 0,
-    "cura": 0
+    "dano": "0",
+    "cura": "0",
+    "animacao": "maldicao"
   },
   "effects": [],
   "folder": "Haf764WEalUR6Ird",

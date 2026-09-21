@@ -1,6 +1,6 @@
 import { ODRITE } from "../config.mjs";
 
-const { StringField, NumberField, BooleanField, HTMLField } = foundry.data.fields;
+const { StringField, NumberField, BooleanField, HTMLField, ArrayField } = foundry.data.fields;
 
 export default class OdriteHabilidadeData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
@@ -23,6 +23,13 @@ export default class OdriteHabilidadeData extends foundry.abstract.TypeDataModel
         initial: "lista"
       }),
       descricao: new HTMLField(),
+
+      // Maestria com Armas: bônus no valor alvo dos testes de acerto feitos
+      // com armas das categorias escolhidas. O valor fica configurável para
+      // atender outra habilidade que conceda um bônus diferente de +1; zero
+      // significa que a habilidade não concede maestria nenhuma.
+      bonusAcertoValor: new NumberField({ required: true, integer: true, initial: 0 }),
+      bonusAcertoCategorias: new ArrayField(new StringField({ choices: ODRITE.categoriasArma })),
 
       concedeCondicao: new BooleanField({ initial: false }),
       condicaoNome: new StringField({ initial: "" }),

@@ -9,8 +9,9 @@
     "duracao": "instantaneo",
     "alcance": "Toque",
     "descricao": "Toque em uma criatura para remover um efeito de veneno.",
-    "dano": 0,
-    "cura": 0
+    "dano": "0",
+    "cura": "0",
+    "animacao": "cura"
   },
   "effects": [],
   "folder": "hz3tLW8bVOOaofQX",

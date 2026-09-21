@@ -7,7 +7,7 @@
   "system": {
     "tipoAtaque": "corpoACorpo",
     "categoria": "Maças",
-    "dano": 6,
+    "dano": "6",
     "propriedade": "Derrubar",
     "preco": 90,
     "forcaMinima": 12,

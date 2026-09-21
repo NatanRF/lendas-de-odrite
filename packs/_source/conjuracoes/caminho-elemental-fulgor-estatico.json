@@ -9,8 +9,9 @@
     "duracao": "instantaneo",
     "alcance": "Pessoal",
     "descricao": "Você descarrega energia elétrica em todas as criaturas adjacentes. Cada uma sofre 2 de dano e perde 1 manobra de combate nessa rodada.",
-    "dano": 2,
-    "cura": 0
+    "dano": "2",
+    "cura": "0",
+    "animacao": "raio"
   },
   "effects": [],
   "folder": "8iWl7uUQo2rNqpJO",

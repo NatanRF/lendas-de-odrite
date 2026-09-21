@@ -7,9 +7,8 @@
   "system": {
     "tipoAtaque": "distancia",
     "categoria": "Bestas",
-    "dano": 4,
+    "dano": "4",
     "propriedade": "Atrasar",
-    "usaMunicao": true,
     "exigeRecarga": true,
     "carregada": true,
     "preco": 120,
@@ -19,7 +18,8 @@
     "durabilidade": {
       "value": 6,
       "max": 6
-    }
+    },
+    "tipoMunicao": "dardo"
   },
   "effects": [],
   "folder": null,

@@ -7,7 +7,7 @@
   "system": {
     "tipoAtaque": "corpoACorpo",
     "categoria": "Espadas",
-    "dano": 6,
+    "dano": "6",
     "propriedade": "Sangrar",
     "preco": 150,
     "forcaMinima": 10,

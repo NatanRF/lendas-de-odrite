@@ -7,8 +7,10 @@ import {
   temCondicao
 } from "./condicoes.mjs";
 import { ganharPontoMacula } from "./macula.mjs";
+import { calcularRepresalia } from "./efeitos-magia.mjs";
 
 const CATEGORIAS_ARMAS_LEVES = ["Adagas", "Bastões", "Arcos", "Bestas"];
+const MANOBRAS_SEM_FADIGA_REPETICAO = ["conjurar", "consumir"];
 const DEFESA_TEMPLATE = "systems/odrite/templates/chat/defesa-prompt.hbs";
 
 const MUTILACOES = ["traumaColuna", "maoDecepada", "bracoDecepado", "peDecepado"];
@@ -158,11 +160,12 @@ export async function registrarUsoManobra(atacante, tipo, categoriaArma) {
   const manobrasUsadas = combatant.getFlag("odrite", "manobrasUsadas") ?? 0;
   const updates = livre ? {} : { "flags.odrite.manobrasUsadas": manobrasUsadas + 1 };
 
-  // Armas leves nunca cansam por repetição; a Ressonância 2 dá o mesmo
-  // benefício ao Conjurar até o fim do combate.
+  // Conjurar nunca cansa por repetição (a conjuração já cobra seu preço pelas
+  // penalidades próprias) e Usar Consumíveis também não, por regra explícita.
+  // Armas leves têm a mesma isenção por serem leves.
   const semFadigaRepeticao =
-    (tipo === "atacar" && CATEGORIAS_ARMAS_LEVES.includes(categoriaArma)) ||
-    (tipo === "conjurar" && !!combatant.getFlag("odrite", "conjurarSemFadiga"));
+    MANOBRAS_SEM_FADIGA_REPETICAO.includes(tipo) ||
+    (tipo === "atacar" && CATEGORIAS_ARMAS_LEVES.includes(categoriaArma));
 
   if (!semFadigaRepeticao) {
     const chaveContador = tipo === "atacar" ? "usosAtacar" : "usosConjurar";
@@ -459,9 +462,16 @@ export async function processarAcerto({
   aplicarPropriedadeArma = false,
   negarDefesa = false
 }) {
-  const danoFinal = aplicarPropriedadeArma && item
+  const comPropriedade = aplicarPropriedadeArma && item
     ? await aplicarPropriedade({ atacante, alvo, item, dano, tipoAtaque })
     : dano;
+
+  // A represália (Barreira Defletora) anula parte do golpe antes de qualquer
+  // outra coisa, então o prompt de defesa já mostra o dano reduzido. O que foi
+  // anulado volta como dano puro: não abre defesa nem outra represália.
+  const anulado = await calcularRepresalia({ atacante, alvo, dano: comPropriedade, tipoAtaque });
+  if (anulado > 0) await aplicarDanoDireto(atacante, anulado);
+  const danoFinal = comPropriedade - anulado;
 
   const direcaoReativa =
     (atacante.type === "inimigo" && alvo.type === "character") ||
@@ -560,10 +570,7 @@ async function aplicarMutilar() {
 }
 
 async function aplicarDerrubar({ alvo }) {
-  // O ícone nativo "prone" é só o indicador visual no token; a mecânica
-  // (levantar custa 1 Manobra, ataques corpo a corpo ganham +4) vem da
-  // Condição Caído.
-  await alvo.toggleStatusEffect("prone", { active: true });
+  // Só a Condição: o ícone no token é derivado dela por apps/status.mjs.
   await aplicarCondicaoNomeada(alvo, "caido");
   return { danoExtra: 0 };
 }
@@ -838,7 +845,6 @@ export async function levantarSe(actor) {
   if (!(await consumirManobras(actor, 1))) return;
 
   await removerCondicaoNomeada(actor, "caido");
-  await actor.toggleStatusEffect("prone", { active: false });
 
   return ChatMessage.create({
     content: `<p>${game.i18n.format("ODRITE.Condicao.Levantou", { nome: actor.name })}</p>`,

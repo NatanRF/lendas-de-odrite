@@ -9,8 +9,9 @@
     "duracao": "instantaneo",
     "alcance": "6 Metros",
     "descricao": "Ataque com um chicote feito de água em alta pressão. Cause 1d4 de dano e puxe o alvo 4 metros em sua direção.",
-    "dano": 0,
-    "cura": 0
+    "dano": "1d4",
+    "cura": "0",
+    "animacao": "agua"
   },
   "effects": [],
   "folder": "8iWl7uUQo2rNqpJO",
