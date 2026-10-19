@@ -1,0 +1,247 @@
+{
+  "_id": "K1UHh52VhNE0UH2F",
+  "_key": "!actors!K1UHh52VhNE0UH2F",
+  "name": "Varnithrax",
+  "type": "inimigo",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "vitalidade": {
+      "value": 12,
+      "max": 12
+    },
+    "deslocamento": 12,
+    "manobrasPorRodada": 3,
+    "dadoTreinamento": 12,
+    "atributos": {
+      "forca": {
+        "value": 10
+      },
+      "agilidade": {
+        "value": 14
+      },
+      "resistencia": {
+        "value": 7
+      },
+      "mente": {
+        "value": 4
+      },
+      "influencia": {
+        "value": 2
+      },
+      "sentidos": {
+        "value": 12
+      },
+      "conjuracao": {
+        "value": 4
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Varnithrax",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg"
+    }
+  },
+  "items": [
+    {
+      "_id": "jlQxUIYxJogy6CvW",
+      "name": "Mordida/Garras",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "4",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!K1UHh52VhNE0UH2F.jlQxUIYxJogy6CvW"
+    },
+    {
+      "_id": "cD1Y4mqJXcnw1Ykl",
+      "name": "Investida",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "4",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "Move até o Deslocamento máximo em direção ao alvo e ataca ao encerrar o movimento adjacente a ele.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!K1UHh52VhNE0UH2F.cD1Y4mqJXcnw1Ykl"
+    },
+    {
+      "_id": "2bYxcvAJu1TUXPIu",
+      "name": "Garras Corrosivas",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "5",
+        "custo": 1,
+        "propriedade": "Quebrar",
+        "descricao": "",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!K1UHh52VhNE0UH2F.2bYxcvAJu1TUXPIu"
+    },
+    {
+      "_id": "umz9I7mqLRlrmWse",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!K1UHh52VhNE0UH2F.umz9I7mqLRlrmWse"
+    },
+    {
+      "_id": "vFA3iZLw3aDbh75F",
+      "name": "Emboscada na Névoa",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Quando escondido pela névoa, os ataques do Varnithrax são considerados Fáceis (+2). Ao atacar um inimigo dentro da névoa, causa 1 ponto de dano adicional.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!K1UHh52VhNE0UH2F.vFA3iZLw3aDbh75F"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Novato"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

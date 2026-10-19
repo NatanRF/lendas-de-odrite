@@ -1,0 +1,455 @@
+{
+  "_id": "gumJHEgFg8hyXJPK",
+  "_key": "!actors!gumJHEgFg8hyXJPK",
+  "name": "Filho da Maldição, Abridor de Portais",
+  "type": "inimigo",
+  "img": "systems/odrite/assets/bestiario/abridor.webp",
+  "system": {
+    "vitalidade": {
+      "value": 30,
+      "max": 30
+    },
+    "deslocamento": 10,
+    "manobrasPorRodada": 5,
+    "dadoTreinamento": 6,
+    "atributos": {
+      "forca": {
+        "value": 12
+      },
+      "agilidade": {
+        "value": 10
+      },
+      "resistencia": {
+        "value": 14
+      },
+      "mente": {
+        "value": 14
+      },
+      "influencia": {
+        "value": 14
+      },
+      "sentidos": {
+        "value": 12
+      },
+      "conjuracao": {
+        "value": 16
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Filho da Maldição, Abridor de Portais",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/odrite/assets/bestiario/abridor-token.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "4jnoE24SFNNgndiK",
+      "name": "Cajado de ossos",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "6",
+        "custo": 1,
+        "propriedade": "Debilitar",
+        "descricao": "Alcance: adjacente. Duas mãos.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 8,
+          "max": 8
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.4jnoE24SFNNgndiK"
+    },
+    {
+      "_id": "meSPrlokDtaq9gak",
+      "name": "Lança da fenda",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "distancia",
+        "dano": "8",
+        "custo": 1,
+        "propriedade": "Amaldiçoar",
+        "descricao": "Alcance: 15 metros. Uma lasca do outro plano atravessa o ar e some dentro do alvo. Dano de conjuração: não pode ser Bloqueado nem Mitigado.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": true,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.meSPrlokDtaq9gak"
+    },
+    {
+      "_id": "vPya2mXBR4sL95X9",
+      "name": "Rasgar o véu",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "distancia",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Abre uma fenda de 2 metros num ponto à vista até 15 metros. Toda criatura que começar seu turno adjacente à fenda deve ser bem sucedida em um teste de Mente ou receber 1 Ponto de Mácula. A fenda dura até o fim do combate ou até o Abridor cair.<br><em>Custo: 1MC</em>",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.vPya2mXBR4sL95X9"
+    },
+    {
+      "_id": "mQmitLv9HTWtUbcA",
+      "name": "Chamado através",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Uma vez por combate. Pela fenda aberta atravessa 1 criatura do Plano Amaldiçoado, à escolha do mestre, que age a partir da rodada seguinte.<br><em>Custo: 1MC — exige uma fenda aberta</em>",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.mQmitLv9HTWtUbcA"
+    },
+    {
+      "_id": "d5q1bN6ZZaD5cbj8",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.d5q1bN6ZZaD5cbj8"
+    },
+    {
+      "_id": "tPXzmBF9R40Rshoc",
+      "name": "Aparar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: na falha sofre o dano inteiro; no sucesso anula o dano e a arma perde d4 de Durabilidade. Se não quebrar, contra-ataca sem gastar Manobra. Só contra ataque corpo a corpo.",
+        "sorteio": 0,
+        "tipoDefesa": "aparar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.tPXzmBF9R40Rshoc"
+    },
+    {
+      "_id": "jKjwhKY16PWbzRWM",
+      "name": "Placas rituais",
+      "type": "armadura",
+      "img": "icons/svg/statue.svg",
+      "system": {
+        "tipo": "Placas rituais",
+        "preco": 0,
+        "forcaMinima": 0,
+        "penalidade": 2,
+        "durabilidade": {
+          "value": 8,
+          "max": 8
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.jKjwhKY16PWbzRWM"
+    },
+    {
+      "_id": "MKeOHKStYLNVrNnv",
+      "name": "Marca completa",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "O corpo do Abridor é mais maldição que carne. A irradiação de uma Lanterna de Essência não o fere, mas enquanto estiver na área iluminada ele não pode usar Rasgar o véu nem Chamado através.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.MKeOHKStYLNVrNnv"
+    },
+    {
+      "_id": "OgnFPVO4X5daOqqs",
+      "name": "Conduzir o rito",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Enquanto o Abridor estiver consciente, qualquer Filho da Maldição a até 10 metros dele repete um teste falhado uma vez por combate.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.OgnFPVO4X5daOqqs"
+    },
+    {
+      "_id": "RvSX6L57D0AJHMua",
+      "name": "Colher a alma",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Quando um Filho da Maldição cai a 0 Pontos de Vitalidade a até 10 metros, o Abridor recupera 4 Pontos de Vitalidade.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.RvSX6L57D0AJHMua"
+    },
+    {
+      "_id": "HkQpwaOfUzz8tkQi",
+      "name": "O que já atravessou",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Ao ser reduzido a 0 Pontos de Vitalidade, a fenda aberta não se fecha. Ela permanece até o fim da cena, e quem terminar o turno adjacente a ela continua fazendo o teste de Mente.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.HkQpwaOfUzz8tkQi"
+    },
+    {
+      "_id": "elVrcRZ7snnBCqDe",
+      "name": "Como ele luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "O Abridor desafia um grupo de 40 de experiência acompanhado de um Celebrante e três ou quatro Marcados. Sozinho ele é um conjurador frágil de corpo a corpo; o que o torna um chefe é a célula inteira em volta.<br><br>A primeira Manobra do combate é sempre Rasgar o véu, e a fenda deve ser colocada onde o grupo vai querer estar, não longe deles. O combate inteiro gira em torno de disputar aquele espaço.<br><br>Ele não persegue. Mantém distância, usa Lança da fenda e deixa os Marcados segurarem a linha. Quando eles caem, Colher a alma devolve Vitalidade, então o grupo que limpa os capangas primeiro está alimentando o chefe.<br><br>A Lanterna de Essência é a resposta que o grupo precisa descobrir. Ela não machuca o Abridor, mas desliga a fenda — e sem a fenda ele é só um homem velho com um cajado.<br><br>O que já atravessou existe para que matá-lo não seja o fim limpo. A fenda continua lá depois que o corpo cai, e alguém vai ter que decidir o que fazer com ela."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!gumJHEgFg8hyXJPK.elVrcRZ7snnBCqDe"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Mestre"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

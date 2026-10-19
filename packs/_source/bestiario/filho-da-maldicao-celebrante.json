@@ -1,0 +1,392 @@
+{
+  "_id": "ARNzomLXLnOLyD1R",
+  "_key": "!actors!ARNzomLXLnOLyD1R",
+  "name": "Filho da Maldição, Celebrante",
+  "type": "inimigo",
+  "img": "systems/odrite/assets/bestiario/celebrante.webp",
+  "system": {
+    "vitalidade": {
+      "value": 20,
+      "max": 20
+    },
+    "deslocamento": 10,
+    "manobrasPorRodada": 5,
+    "dadoTreinamento": 8,
+    "atributos": {
+      "forca": {
+        "value": 10
+      },
+      "agilidade": {
+        "value": 10
+      },
+      "resistencia": {
+        "value": 12
+      },
+      "mente": {
+        "value": 12
+      },
+      "influencia": {
+        "value": 12
+      },
+      "sentidos": {
+        "value": 10
+      },
+      "conjuracao": {
+        "value": 14
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Filho da Maldição, Celebrante",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/odrite/assets/bestiario/celebrante-token.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "sxgIRyPSbdyoHh0a",
+      "name": "Foice cerimonial",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "5",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "Alcance: adjacente. Duas mãos.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 6,
+          "max": 6
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!ARNzomLXLnOLyD1R.sxgIRyPSbdyoHh0a"
+    },
+    {
+      "_id": "jTAVS5W80FUokj9B",
+      "name": "Toque da Mácula",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "distancia",
+        "dano": "4",
+        "custo": 1,
+        "propriedade": "Amaldiçoar",
+        "descricao": "Alcance: 10 metros. Um fio de escuridão sai da palma aberta e encosta no alvo. Dano de conjuração: não pode ser Bloqueado nem Mitigado.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": true,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!ARNzomLXLnOLyD1R.jTAVS5W80FUokj9B"
+    },
+    {
+      "_id": "tjXb74U4Osqri3Na",
+      "name": "Litania do Fim",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "O Celebrante entoa o nome do que está do outro lado. Até o fim da rodada, todos os Filhos da Maldição à vista tratam seus ataques como Fáceis (+2).<br><em>Custo: 1MC</em>",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!ARNzomLXLnOLyD1R.tjXb74U4Osqri3Na"
+    },
+    {
+      "_id": "NdeKoEXgIP2XTgP4",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!ARNzomLXLnOLyD1R.NdeKoEXgIP2XTgP4"
+    },
+    {
+      "_id": "xN5zdMOhaWZB24jG",
+      "name": "Aparar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: na falha sofre o dano inteiro; no sucesso anula o dano e a arma perde d4 de Durabilidade. Se não quebrar, contra-ataca sem gastar Manobra. Só contra ataque corpo a corpo.",
+        "sorteio": 0,
+        "tipoDefesa": "aparar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!ARNzomLXLnOLyD1R.xN5zdMOhaWZB24jG"
+    },
+    {
+      "_id": "SMCXwLoQEh71xgTe",
+      "name": "Mantos rituais",
+      "type": "armadura",
+      "img": "icons/svg/statue.svg",
+      "system": {
+        "tipo": "Mantos rituais",
+        "preco": 0,
+        "forcaMinima": 0,
+        "penalidade": 0,
+        "durabilidade": {
+          "value": 6,
+          "max": 6
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!ARNzomLXLnOLyD1R.SMCXwLoQEh71xgTe"
+    },
+    {
+      "_id": "NjGs3jtwOd0TJOlT",
+      "name": "Conduzir o rito",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Enquanto o Celebrante estiver consciente, qualquer Filho da Maldição a até 10 metros dele repete um teste falhado uma vez por combate.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!ARNzomLXLnOLyD1R.NjGs3jtwOd0TJOlT"
+    },
+    {
+      "_id": "PYJLgXHgFxXWQyGo",
+      "name": "Colher a alma",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Quando um Filho da Maldição cai a 0 Pontos de Vitalidade a até 10 metros, o Celebrante recupera 3 Pontos de Vitalidade e sua próxima conjuração é considerada Fácil (+2).<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!ARNzomLXLnOLyD1R.PYJLgXHgFxXWQyGo"
+    },
+    {
+      "_id": "znAbwo0d2EPQnTnm",
+      "name": "Não há recuo",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Um Filho da Maldição não foge, não se rende e não negocia.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!ARNzomLXLnOLyD1R.znAbwo0d2EPQnTnm"
+    },
+    {
+      "_id": "6iYxphliyezdWCA3",
+      "name": "Como ele luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "O Celebrante nunca aparece sozinho. Dois ou três Marcados ao lado dele desafiam um grupo de 30 de experiência, e a graça está em Colher a alma: matar os capangas alimenta o chefe. O grupo descobre isso na segunda vez que acontece, e aí precisa escolher entre limpar o campo e perder tempo, ou ir direto no Celebrante cercado.<br><br>Ele fica atrás e usa Toque da Mácula, que não pode ser bloqueado nem mitigado. Quem tem escudo e armadura descobre que não serve de nada aqui, e precisa Esquivar ou fechar distância.<br><br>Litania do Fim deve ser usada na rodada em que os Marcados estiverem todos em alcance, não na primeira oportunidade."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!ARNzomLXLnOLyD1R.6iYxphliyezdWCA3"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Campeão"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

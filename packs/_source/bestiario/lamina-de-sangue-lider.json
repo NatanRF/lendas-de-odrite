@@ -1,0 +1,354 @@
+{
+  "_id": "sEykfFUbXCX1PwSR",
+  "_key": "!actors!sEykfFUbXCX1PwSR",
+  "name": "Lâmina de Sangue, líder",
+  "type": "inimigo",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "vitalidade": {
+      "value": 10,
+      "max": 10
+    },
+    "deslocamento": 10,
+    "manobrasPorRodada": 3,
+    "dadoTreinamento": 8,
+    "atributos": {
+      "forca": {
+        "value": 12
+      },
+      "agilidade": {
+        "value": 10
+      },
+      "resistencia": {
+        "value": 10
+      },
+      "mente": {
+        "value": 8
+      },
+      "influencia": {
+        "value": 8
+      },
+      "sentidos": {
+        "value": 10
+      },
+      "conjuracao": {
+        "value": 2
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Lâmina de Sangue, líder",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg"
+    }
+  },
+  "items": [
+    {
+      "_id": "4sDiIMocv5vQVGPq",
+      "name": "Espada",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "4",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "Alcance: adjacente.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 6,
+          "max": 6
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!sEykfFUbXCX1PwSR.4sDiIMocv5vQVGPq"
+    },
+    {
+      "_id": "foNJCTyhFKw2gDAP",
+      "name": "Corte de tendão",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "O deslocamento do alvo é reduzido à metade até o fim do combate.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!sEykfFUbXCX1PwSR.foNJCTyhFKw2gDAP"
+    },
+    {
+      "_id": "5k9QWt3wTrR1mOtr",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!sEykfFUbXCX1PwSR.5k9QWt3wTrR1mOtr"
+    },
+    {
+      "_id": "8ugTlfREkY5mK46H",
+      "name": "Aparar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: na falha sofre o dano inteiro; no sucesso anula o dano e a arma perde d4 de Durabilidade. Se não quebrar, contra-ataca sem gastar Manobra. Só contra ataque corpo a corpo.",
+        "sorteio": 0,
+        "tipoDefesa": "aparar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!sEykfFUbXCX1PwSR.8ugTlfREkY5mK46H"
+    },
+    {
+      "_id": "feo9anULchYkYqVu",
+      "name": "Armadura Leve",
+      "type": "armadura",
+      "img": "icons/svg/statue.svg",
+      "system": {
+        "tipo": "Armadura Leve",
+        "preco": 0,
+        "forcaMinima": 0,
+        "penalidade": 0,
+        "durabilidade": {
+          "value": 5,
+          "max": 5
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!sEykfFUbXCX1PwSR.feo9anULchYkYqVu"
+    },
+    {
+      "_id": "9zdGNSJPNW7Q1mU6",
+      "name": "Sangria",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Os ataques desta Lâmina contra um alvo que já esteja Sangrando são considerados Fáceis (+2) e causam 1 ponto de dano adicional.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!sEykfFUbXCX1PwSR.9zdGNSJPNW7Q1mU6"
+    },
+    {
+      "_id": "GXi7Fb4H6Fs5nLVX",
+      "name": "Golpe em dupla",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Se outro membro da Lâmina de Sangue estiver adjacente ao mesmo alvo, este ataque é considerado Fácil (+2).<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!sEykfFUbXCX1PwSR.GXi7Fb4H6Fs5nLVX"
+    },
+    {
+      "_id": "fpkMLncxiDjqhs5r",
+      "name": "Leitura de guarda",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Se o alvo usou alguma Manobra Defensiva na rodada anterior, o ataque desta Lâmina contra ele é considerado Fácil (+2).<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!sEykfFUbXCX1PwSR.fpkMLncxiDjqhs5r"
+    },
+    {
+      "_id": "YpjSzWQCv6ziGzsz",
+      "name": "Como ele luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Corte de tendão abre quase todo combate, porque ninguém foge de um cerco com o Deslocamento pela metade, e o bando depende de cercar.<br><br>Leitura de guarda existe para que a defesa não seja resposta automática. Um personagem que aparou na rodada passada é justamente quem ele vai atacar agora."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!sEykfFUbXCX1PwSR.YpjSzWQCv6ziGzsz"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Veterano"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

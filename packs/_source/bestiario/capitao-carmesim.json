@@ -1,0 +1,354 @@
+{
+  "_id": "QwZq7pQu9rfexEMp",
+  "_key": "!actors!QwZq7pQu9rfexEMp",
+  "name": "Capitão Carmesim",
+  "type": "inimigo",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "vitalidade": {
+      "value": 18,
+      "max": 18
+    },
+    "deslocamento": 10,
+    "manobrasPorRodada": 5,
+    "dadoTreinamento": 8,
+    "atributos": {
+      "forca": {
+        "value": 12
+      },
+      "agilidade": {
+        "value": 10
+      },
+      "resistencia": {
+        "value": 12
+      },
+      "mente": {
+        "value": 10
+      },
+      "influencia": {
+        "value": 12
+      },
+      "sentidos": {
+        "value": 10
+      },
+      "conjuracao": {
+        "value": 2
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Capitão Carmesim",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg"
+    }
+  },
+  "items": [
+    {
+      "_id": "JloeQvPyCE3asu38",
+      "name": "Espada Longa",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "6",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "Alcance: adjacente. Duas mãos.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 8,
+          "max": 8
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!QwZq7pQu9rfexEMp.JloeQvPyCE3asu38"
+    },
+    {
+      "_id": "ll9mR0IpePXLGTwo",
+      "name": "Ordem de corte",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Aponta um alvo à vista e o nomeia em voz alta. Até o fim da rodada, todos os membros da célula que atacarem esse alvo tratam o ataque como Fácil (+2).",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!QwZq7pQu9rfexEMp.ll9mR0IpePXLGTwo"
+    },
+    {
+      "_id": "ywK9CBXVehyceoS6",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!QwZq7pQu9rfexEMp.ywK9CBXVehyceoS6"
+    },
+    {
+      "_id": "PaDvFP3PpxkWHWVN",
+      "name": "Aparar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: na falha sofre o dano inteiro; no sucesso anula o dano e a arma perde d4 de Durabilidade. Se não quebrar, contra-ataca sem gastar Manobra. Só contra ataque corpo a corpo.",
+        "sorteio": 0,
+        "tipoDefesa": "aparar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!QwZq7pQu9rfexEMp.PaDvFP3PpxkWHWVN"
+    },
+    {
+      "_id": "fD3oVjZbrfFWqo6W",
+      "name": "Armadura Média",
+      "type": "armadura",
+      "img": "icons/svg/statue.svg",
+      "system": {
+        "tipo": "Armadura Média",
+        "preco": 0,
+        "forcaMinima": 0,
+        "penalidade": 2,
+        "durabilidade": {
+          "value": 8,
+          "max": 8
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!QwZq7pQu9rfexEMp.fD3oVjZbrfFWqo6W"
+    },
+    {
+      "_id": "v1FhbWyQYB1vH19c",
+      "name": "Disciplina carmesim",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Enquanto o Capitão estiver de pé e consciente, nenhum membro da célula recua, foge ou aceita negociar, por pior que a luta esteja.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!QwZq7pQu9rfexEMp.v1FhbWyQYB1vH19c"
+    },
+    {
+      "_id": "GQ5yxegPvlRZLboD",
+      "name": "Sangria",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Os ataques do Capitão contra um alvo que já esteja Sangrando são considerados Muito Fáceis (+4) e causam 1 ponto de dano adicional.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!QwZq7pQu9rfexEMp.GQ5yxegPvlRZLboD"
+    },
+    {
+      "_id": "ZDil0bHswJ0Uil7Z",
+      "name": "Primeiro corte",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Uma vez por combate, ao acertar um ataque, aplica a propriedade Sangrar automaticamente, sem necessidade de rolar o dado de treinamento.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!QwZq7pQu9rfexEMp.ZDil0bHswJ0Uil7Z"
+    },
+    {
+      "_id": "bfnYo9rWm5c25jij",
+      "name": "Como ele luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "A primeira rodada é quase sempre Primeiro corte no personagem que parecer mais frágil, seguido de Ordem de corte no mesmo alvo.<br><br>Ele apara sempre que pode, porque o contra-ataque de Aparar não gasta Manobra. O mestre deve usá-la até a Espada Longa ficar perto de quebrar.<br><br>Ele não foge e não se rende. Um capitão que perde a célula e volta vivo responde às outras células, e ele sabe como isso termina."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!QwZq7pQu9rfexEMp.bfnYo9rWm5c25jij"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Campeão"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

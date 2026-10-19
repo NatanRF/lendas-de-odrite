@@ -1,0 +1,480 @@
+{
+  "_id": "8tsiU9oWdG7nECjg",
+  "_key": "!actors!8tsiU9oWdG7nECjg",
+  "name": "Drashkar, a Chama que Lembra",
+  "type": "inimigo",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "vitalidade": {
+      "value": 32,
+      "max": 32
+    },
+    "deslocamento": 8,
+    "manobrasPorRodada": 5,
+    "dadoTreinamento": 6,
+    "atributos": {
+      "forca": {
+        "value": 16
+      },
+      "agilidade": {
+        "value": 14
+      },
+      "resistencia": {
+        "value": 18
+      },
+      "mente": {
+        "value": 14
+      },
+      "influencia": {
+        "value": 12
+      },
+      "sentidos": {
+        "value": 16
+      },
+      "conjuracao": {
+        "value": 16
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Drashkar, a Chama que Lembra",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg"
+    }
+  },
+  "items": [
+    {
+      "_id": "5qwajrru8sGHMwS9",
+      "name": "Sopro de cinzas",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "20",
+        "custo": 1,
+        "propriedade": "Amaldiçoar",
+        "descricao": "<strong>Resultado 1 do d4 de ataque.</strong> Só pode ser usado em terra. Atinge tudo em uma linha reta de 8 metros à frente, com 2 metros de largura, e <strong>não exige Teste de Acerto</strong> — o sistema ainda rola um; trate o acerto como automático. Cada alvo na linha pode responder com uma Manobra Defensiva.<br><br>Se o resultado 1 sair enquanto Drashkar estiver voando, ela pousa e nada mais acontece nesta Manobra.<br><br>Se ela já estiver em terra, inspira. As cinzas ao redor param de subir e se recolhem na direção dela, e todas as criaturas na linha percebem isso. O Sopro acontece na primeira Manobra do turno seguinte, automaticamente, sem nova rolagem no d4.<br><br>Enquanto o Sopro estiver carregado, o resultado 1 é tratado como resultado 2.",
+        "sorteio": 1,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.5qwajrru8sGHMwS9"
+    },
+    {
+      "_id": "m68FO4ISWAn4fv9i",
+      "name": "Garras",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "14",
+        "custo": 1,
+        "propriedade": "Mutilar",
+        "descricao": "<strong>Resultado 2 do d4 de ataque.</strong>",
+        "sorteio": 2,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.m68FO4ISWAn4fv9i"
+    },
+    {
+      "_id": "KD5DcpkxIoxlGlq2",
+      "name": "Voo rasante",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "10",
+        "custo": 1,
+        "propriedade": "Mutilar",
+        "descricao": "<strong>Resultado 3 do d4 de ataque.</strong> Move até o Deslocamento de voo (14 metros) e ataca ao encerrar o movimento, sem provocar Golpe Oportuno.",
+        "sorteio": 3,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.KD5DcpkxIoxlGlq2"
+    },
+    {
+      "_id": "OXYqUG1z15uiGsWQ",
+      "name": "Golpe de asa",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "7",
+        "custo": 1,
+        "propriedade": "Derrubar",
+        "descricao": "<strong>Resultado 4 do d4 de ataque.</strong> Empurra o alvo 4 metros para longe.",
+        "sorteio": 4,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.OXYqUG1z15uiGsWQ"
+    },
+    {
+      "_id": "Bs71ZYhWfZNzqrAL",
+      "name": "Alçar voo",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Voltar ao ar é uma Manobra Movimentar e provoca Golpe Oportuno. Sair sem provocar exige Desvencilhar antes, ou seja, duas Manobras.<br><em>Custo: 1MC</em>",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.Bs71ZYhWfZNzqrAL"
+    },
+    {
+      "_id": "JoFvZLzF34sLLOjE",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.JoFvZLzF34sLLOjE"
+    },
+    {
+      "_id": "mzFLmeYqliDdISip",
+      "name": "Couraça de brasa",
+      "type": "armadura",
+      "img": "icons/svg/statue.svg",
+      "system": {
+        "tipo": "Couraça de brasa",
+        "preco": 0,
+        "forcaMinima": 0,
+        "penalidade": 0,
+        "durabilidade": {
+          "value": 10,
+          "max": 10
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.mzFLmeYqliDdISip"
+    },
+    {
+      "_id": "48xjgmi83PnRDvIx",
+      "name": "Como ela ataca",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Drashkar não escolhe como ataca. Sempre que gastar uma Manobra para atacar, role 1d4 e aplique o resultado. Cada ataque custa 1MC.<br><br>1 — Sopro de cinzas (dano 20, Amaldiçoar)<br>2 — Garras (dano 14, Mutilar)<br>3 — Voo rasante (dano 10, Mutilar)<br>4 — Golpe de asa (dano 7, Derrubar)"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.48xjgmi83PnRDvIx"
+    },
+    {
+      "_id": "p9Cxkl7PZ7n5LjiZ",
+      "name": "Voo",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Deslocamento de 8 metros em terra e 14 metros voando.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.p9Cxkl7PZ7n5LjiZ"
+    },
+    {
+      "_id": "f5YwJPPolhPxTT9W",
+      "name": "Manto de brasas",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Qualquer criatura que acerte Drashkar com um ataque corpo a corpo sofre 2 pontos de dano.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.f5YwJPPolhPxTT9W"
+    },
+    {
+      "_id": "tx772lAks5UWXbMa",
+      "name": "Maldição Maior",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "A irradiação de uma Lanterna de Essência não causa dano a Drashkar. Porém, enquanto estiver dentro da área iluminada, todos os seus testes são considerados Difíceis (-2) e ela não pode aplicar a Propriedade de seus ataques.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.tx772lAks5UWXbMa"
+    },
+    {
+      "_id": "BfhR9Hs2VBAcPy8s",
+      "name": "Reacende",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Uma vez por combate, ao ser reduzida a 0 Pontos de Vitalidade, Drashkar volta a arder com metade dos Pontos de Vitalidade. Ao fazer isso perde a habilidade Manto de brasas e a Couraça de brasa é destruída.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.BfhR9Hs2VBAcPy8s"
+    },
+    {
+      "_id": "FAH8hFWDWNMA7rCO",
+      "name": "Como ela luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "O mestre não escolhe os ataques dela, o d4 escolhe. Isso tira do mestre a decisão de quando usar o golpe mais forte e acelera o turno, porque não há deliberação.<br><br>Ela divide as cinco Manobras entre atacar e aguentar. Três ataques e duas defesas é o padrão.<br><br>Ela evita o chão, e o próprio golpe mais forte a obriga a descer. No ar ela é difícil de alcançar. Em terra ela é cercável e custa duas Manobras para escapar, e é onde o Sopro acontece. Um grupo que a force a pousar está ganhando, exceto quando ela pousa porque quis.<br><br>A inspiração deve ser descrita sempre. O fogo dela encolhe, o ar é puxado para dentro daquela boca e a temperatura cai. A mesa precisa entender, sem ser avisada pela regra, que sair da linha é a única coisa que importa naquele momento.<br><br>Ela não negocia e não recua. Não por coragem. O que fala através do fogo não tem para onde voltar.<br><br>Quando Reacende, o fogo apaga e o que sobra é a carcaça escura, ainda de pé. Ela deixa de queimar quem a toca e deixa de poder Mitigar. A segunda metade do combate é mais rápida e mais desesperada para os dois lados."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8tsiU9oWdG7nECjg.FAH8hFWDWNMA7rCO"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Campeão"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

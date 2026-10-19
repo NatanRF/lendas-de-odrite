@@ -1,0 +1,278 @@
+{
+  "_id": "qhr4bZiEQ6JhpSjd",
+  "_key": "!actors!qhr4bZiEQ6JhpSjd",
+  "name": "Lâmina de Sangue, membro",
+  "type": "inimigo",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "vitalidade": {
+      "value": 6,
+      "max": 6
+    },
+    "deslocamento": 10,
+    "manobrasPorRodada": 3,
+    "dadoTreinamento": 10,
+    "atributos": {
+      "forca": {
+        "value": 10
+      },
+      "agilidade": {
+        "value": 8
+      },
+      "resistencia": {
+        "value": 8
+      },
+      "mente": {
+        "value": 6
+      },
+      "influencia": {
+        "value": 6
+      },
+      "sentidos": {
+        "value": 8
+      },
+      "conjuracao": {
+        "value": 2
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Lâmina de Sangue, membro",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg"
+    }
+  },
+  "items": [
+    {
+      "_id": "x0YdgdDPzgOFtosX",
+      "name": "Adaga",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "2",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "Alcance: adjacente ou até 10 metros.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 4,
+          "max": 4
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!qhr4bZiEQ6JhpSjd.x0YdgdDPzgOFtosX"
+    },
+    {
+      "_id": "LXHK1KsxZTjVSgKQ",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!qhr4bZiEQ6JhpSjd.LXHK1KsxZTjVSgKQ"
+    },
+    {
+      "_id": "Gr4irMlLYFRA4GwE",
+      "name": "Armadura Leve",
+      "type": "armadura",
+      "img": "icons/svg/statue.svg",
+      "system": {
+        "tipo": "Armadura Leve",
+        "preco": 0,
+        "forcaMinima": 0,
+        "penalidade": 0,
+        "durabilidade": {
+          "value": 5,
+          "max": 5
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!qhr4bZiEQ6JhpSjd.Gr4irMlLYFRA4GwE"
+    },
+    {
+      "_id": "OBGDRqbQsBoxNwV3",
+      "name": "Sangria",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Os ataques deste membro contra um alvo que já esteja Sangrando são considerados Fáceis (+2) e causam 1 ponto de dano adicional.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!qhr4bZiEQ6JhpSjd.OBGDRqbQsBoxNwV3"
+    },
+    {
+      "_id": "A4Rjth3JycrKe3S9",
+      "name": "Golpe em dupla",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Se outro membro da Lâmina de Sangue estiver adjacente ao mesmo alvo, este ataque é considerado Fácil (+2).<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!qhr4bZiEQ6JhpSjd.A4Rjth3JycrKe3S9"
+    },
+    {
+      "_id": "jzIrzI9xz8tNigzX",
+      "name": "Rasgar e recuar",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Ataca e em seguida se afasta até 4 metros sem provocar Golpe Oportuno.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!qhr4bZiEQ6JhpSjd.jzIrzI9xz8tNigzX"
+    },
+    {
+      "_id": "l7EOhpCxRXzC1CSl",
+      "name": "Como ele luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Um bando de Lâminas de Sangue não distribui ataques. Assim que alguém começa a sangrar, todos passam a atacar essa pessoa, porque é onde Sangria funciona."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!qhr4bZiEQ6JhpSjd.l7EOhpCxRXzC1CSl"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Novato"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

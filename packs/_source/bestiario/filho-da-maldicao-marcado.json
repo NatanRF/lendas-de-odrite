@@ -1,0 +1,316 @@
+{
+  "_id": "BY1gHCBcvGn3Hu0Q",
+  "_key": "!actors!BY1gHCBcvGn3Hu0Q",
+  "name": "Filho da Maldição, Marcado",
+  "type": "inimigo",
+  "img": "systems/odrite/assets/bestiario/marcado.webp",
+  "system": {
+    "vitalidade": {
+      "value": 12,
+      "max": 12
+    },
+    "deslocamento": 10,
+    "manobrasPorRodada": 3,
+    "dadoTreinamento": 8,
+    "atributos": {
+      "forca": {
+        "value": 10
+      },
+      "agilidade": {
+        "value": 10
+      },
+      "resistencia": {
+        "value": 12
+      },
+      "mente": {
+        "value": 8
+      },
+      "influencia": {
+        "value": 6
+      },
+      "sentidos": {
+        "value": 8
+      },
+      "conjuracao": {
+        "value": 8
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Filho da Maldição, Marcado",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/odrite/assets/bestiario/marcado-token.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "wlTTZlvFuASguBxV",
+      "name": "Adaga ritual",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "3",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "Alcance: adjacente. A lâmina é usada tanto nos sacrifícios quanto nas próprias cicatrizes.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 4,
+          "max": 4
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!BY1gHCBcvGn3Hu0Q.wlTTZlvFuASguBxV"
+    },
+    {
+      "_id": "AvsbQhXKkaq5l1C1",
+      "name": "Oferecer a dor",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "O Marcado abre um corte novo em si mesmo e perde 2 Pontos de Vitalidade. Até o fim da rodada, seus ataques são considerados Fáceis (+2).<br><em>Custo: 1MC</em>",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!BY1gHCBcvGn3Hu0Q.AvsbQhXKkaq5l1C1"
+    },
+    {
+      "_id": "PyQEKa8MO8soJZT8",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!BY1gHCBcvGn3Hu0Q.PyQEKa8MO8soJZT8"
+    },
+    {
+      "_id": "7h6fvQH0Vo0ebtMY",
+      "name": "Vestes endurecidas",
+      "type": "armadura",
+      "img": "icons/svg/statue.svg",
+      "system": {
+        "tipo": "Vestes endurecidas",
+        "preco": 0,
+        "forcaMinima": 0,
+        "penalidade": 0,
+        "durabilidade": {
+          "value": 4,
+          "max": 4
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!BY1gHCBcvGn3Hu0Q.7h6fvQH0Vo0ebtMY"
+    },
+    {
+      "_id": "wuqkccFcObBfDO0o",
+      "name": "Cicatrizes votivas",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Cada marca é uma oferta aceita. Enquanto estiver com metade ou menos de seus Pontos de Vitalidade, os ataques do Marcado aplicam a propriedade Amaldiçoar.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!BY1gHCBcvGn3Hu0Q.wuqkccFcObBfDO0o"
+    },
+    {
+      "_id": "Zcqf0SryLUjsV9A4",
+      "name": "Não há recuo",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Um Filho da Maldição não foge, não se rende e não negocia. Morrer no rito é o resultado esperado, não o fracasso.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!BY1gHCBcvGn3Hu0Q.Zcqf0SryLUjsV9A4"
+    },
+    {
+      "_id": "hB5z0I7zkX5HA4WD",
+      "name": "O coro",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Para cada outro Filho da Maldição consciente a até 6 metros, este Marcado recebe +1 no Valor Alvo dos seus testes de Acerto, até no máximo +3.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!BY1gHCBcvGn3Hu0Q.hB5z0I7zkX5HA4WD"
+    },
+    {
+      "_id": "Qn6dBOzvgiEJgSxv",
+      "name": "Como ele luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "O Marcado é inimigo de bando, não de duelo. Use de três a cinco contra um grupo de 20 de experiência, e deixe que O coro faça o trabalho: separados eles erram muito, juntos eles acertam demais. O grupo que entender isso vai tentar quebrar a formação, e é essa a luta.<br><br>Oferecer a dor é a decisão que torna o Marcado desagradável. Ele gasta a própria Vitalidade para acertar, o que significa que machucá-lo não o deixa mais cauteloso, deixa mais perigoso.<br><br>Cicatrizes votivas muda a conta na segunda metade do combate. Um Marcado ferido passa a entregar Pontos de Mácula, e Mácula não sai com descanso. O grupo precisa decidir se termina o ferido primeiro ou se aceita a marca."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!BY1gHCBcvGn3Hu0Q.Qn6dBOzvgiEJgSxv"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Veterano"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

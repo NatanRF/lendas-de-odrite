@@ -1,0 +1,498 @@
+{
+  "_id": "k7eInIXh6eQBOlXR",
+  "_key": "!actors!k7eInIXh6eQBOlXR",
+  "name": "Morvhask, o Que Não Dorme",
+  "type": "inimigo",
+  "img": "systems/odrite/assets/bestiario/morvhask.webp",
+  "system": {
+    "vitalidade": {
+      "value": 70,
+      "max": 70
+    },
+    "deslocamento": 12,
+    "manobrasPorRodada": 5,
+    "dadoTreinamento": 4,
+    "atributos": {
+      "forca": {
+        "value": 18
+      },
+      "agilidade": {
+        "value": 16
+      },
+      "resistencia": {
+        "value": 18
+      },
+      "mente": {
+        "value": 18
+      },
+      "influencia": {
+        "value": 10
+      },
+      "sentidos": {
+        "value": 18
+      },
+      "conjuracao": {
+        "value": 14
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Morvhask, o Que Não Dorme",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/odrite/assets/bestiario/morvhask-token.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "3V8fuxVN2IkDXTKv",
+      "name": "Convergência",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "Amaldiçoar",
+        "descricao": "<strong>Resultado 1 do d4 de ataque.</strong> Os quatro olhos voltam-se de uma vez para um único alvo. <strong>Não exige Teste de Acerto e não causa dano</strong> — o sistema ainda rola o acerto e anuncia dano 0; o que vale é o teste do alvo. O alvo deve ser bem sucedido em um teste de Mente ou sofre o efeito dos quatro olhos até o fim da rodada seguinte e recebe 1 Ponto de Mácula.",
+        "sorteio": 1,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.3V8fuxVN2IkDXTKv"
+    },
+    {
+      "_id": "48FxVauP0btOGx5D",
+      "name": "Chifres",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "16",
+        "custo": 1,
+        "propriedade": "Mutilar",
+        "descricao": "<strong>Resultado 2 do d4 de ataque.</strong> Baixa a cabeça e investe.",
+        "sorteio": 2,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.48FxVauP0btOGx5D"
+    },
+    {
+      "_id": "LQgQwBQxftN07sM5",
+      "name": "Braço-lança",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "12",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "<strong>Resultado 3 do d4 de ataque.</strong> Estende um braço até 10 metros e puxa o alvo para adjacente a si.",
+        "sorteio": 3,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.LQgQwBQxftN07sM5"
+    },
+    {
+      "_id": "uUatdJIyIJ1QXiit",
+      "name": "Garras",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "8",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "<strong>Resultado 4 do d4 de ataque.</strong> Dois braços sobre o mesmo alvo.<br><br>Garras ósseas, Durabilidade 12: os braços alongados terminam em lâminas de osso e são o que permite a Manobra Aparar.",
+        "sorteio": 4,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 12,
+          "max": 12
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.uUatdJIyIJ1QXiit"
+    },
+    {
+      "_id": "FqZbhcVkVkXPvcPd",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.FqZbhcVkVkXPvcPd"
+    },
+    {
+      "_id": "33reI807hXPCFnwp",
+      "name": "Aparar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: na falha sofre o dano inteiro; no sucesso anula o dano e a arma perde d4 de Durabilidade. Se não quebrar, contra-ataca sem gastar Manobra. Só contra ataque corpo a corpo.",
+        "sorteio": 0,
+        "tipoDefesa": "aparar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.33reI807hXPCFnwp"
+    },
+    {
+      "_id": "asF6JHUwFwEyKgKU",
+      "name": "Os Quatro Olhos",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "No início do combate, Morvhask fixa cada um de seus quatro olhos em uma criatura à vista. Pode colocar mais de um olho na mesma criatura.<br><br>Cada olho permanece onde está até que Morvhask gaste 1MC para refixar quantos olhos quiser, ou até que o alvo quebre a linha de visão.<br><br><strong>O que pesa</strong> — as Manobras de Combate por rodada do alvo caem de 3 para 2.<br><strong>O que duvida</strong> — todos os testes do alvo são considerados Difíceis (-2).<br><strong>O que vigia</strong> — ao final de cada rodada, o alvo recebe 1 Ponto de Fadiga.<br><strong>O que abre</strong> — ao final de cada rodada, o alvo deve ser bem sucedido em um teste de Mente ou receber 1 Ponto de Mácula.<br><em>Custo: Nenhum para fixar no início; 1MC para refixar</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.asF6JHUwFwEyKgKU"
+    },
+    {
+      "_id": "P8COwvqdVTuME0ZF",
+      "name": "Desviar o olhar (reação dos personagens)",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "No início do seu turno, você pode declarar que não está olhando para Morvhask. A declaração vale até o início do seu próximo turno.<br><br>Enquanto não estiver olhando, você ignora o efeito de todos os olhos sobre você. Em troca, seus Testes de Acerto contra Morvhask são Muito Difíceis (-4) e Esquivar dos ataques dela é Difícil (-2)."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.P8COwvqdVTuME0ZF"
+    },
+    {
+      "_id": "A1JllZJixaNdlnUU",
+      "name": "Sacudir o olhar (reação dos personagens)",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Você pode gastar 1MC e ser bem sucedido em um teste de Mente para expulsar um olho fixado em você. Aquele olho fica apagado até que Morvhask o refixe."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.A1JllZJixaNdlnUU"
+    },
+    {
+      "_id": "j3MmN25ZCerEYIwa",
+      "name": "Escalada",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Deslocamento de 12 metros, e escala paredes e tetos sem custo adicional.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.j3MmN25ZCerEYIwa"
+    },
+    {
+      "_id": "Dl2395S67BxyLSpL",
+      "name": "Maldição Antiga",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "A irradiação de uma Lanterna de Essência não tem efeito algum sobre Morvhask. Não causa dano, não impõe dificuldade e não impede suas Propriedades.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.Dl2395S67BxyLSpL"
+    },
+    {
+      "_id": "qKQQQti9rgYkK82d",
+      "name": "Não dorme",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Morvhask não pode ser surpreendida e não sofre o efeito de Emboscada.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.qKQQQti9rgYkK82d"
+    },
+    {
+      "_id": "YYYjN5kAn8N3YXbh",
+      "name": "Olhar que não se quebra",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Ao ser reduzida à metade ou menos de seus Pontos de Vitalidade, refixar os olhos deixa de custar Manobra. A partir daí ela refixa todos os quatro no início de cada rodada, de graça.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.YYYjN5kAn8N3YXbh"
+    },
+    {
+      "_id": "0JLscKcHovpnTRbs",
+      "name": "Como ela luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Ela distribui os olhos e não concentra. Um olho em cada personagem é o início padrão, e é o que torna a luta insuportável de um jeito difuso. Concentrar dois ou três olhos em alguém é decisão para quando aquele personagem for claramente a peça que sustenta o grupo.<br><br>O olho que pesa vai no que mais ataca e o olho que duvida vai no conjurador. São as duas colocações que mais doem.<br><br>Ela refixa quando alguém desvia o olhar. Gastar 1MC para mover um olho de quem está de costas para quem está olhando é quase sempre a melhor Manobra que ela tem. Isso ensina à mesa que desviar não é solução permanente, é alívio temporário.<br><br>Ela não persegue, ela chama. O Braço-lança existe para trazer as pessoas de volta ao alcance dos olhos. O combate deve ser conduzido como se o grupo estivesse entrando em algo, e não enfrentando algo.<br><br>Ela não emite som. Nada do que ela faz tem ruído, nem o movimento nem os ataques. O silêncio é a descrição mais útil que o mestre tem nessa luta.<br><br>Descreva os olhos por quem eles estão olhando, e não por eles mesmos. Em vez de dizer que ela tem quatro olhos vermelhos, diga a cada jogador que um deles está nele, e que continua nele enquanto a cena avança.<br><br>Quando ela chega à metade, pare de pedir a Manobra. Os olhos simplesmente passam a trocar de alvo toda rodada, e ninguém mais consegue se esconder desviando."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!k7eInIXh6eQBOlXR.0JLscKcHovpnTRbs"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Herói"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}
