@@ -7,7 +7,7 @@
       "name": "Natanael"
     }
   ],
-  "version": "0.6.0",
+  "version": "0.7.0",
   "compatibility": {
     "minimum": 13,
     "verified": "14"
@@ -124,6 +124,17 @@
       "system": "odrite",
       "ownership": {
         "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bestiario",
+      "label": "Bestiário",
+      "path": "packs/bestiario",
+      "type": "Actor",
+      "system": "odrite",
+      "ownership": {
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       }
     }
