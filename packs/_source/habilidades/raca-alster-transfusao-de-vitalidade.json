@@ -7,7 +7,7 @@
   "system": {
     "tipo": "passiva",
     "origem": "raca",
-    "raca": "Elster",
+    "raca": "Alster",
     "classe": "",
     "categoria": "basica",
     "descricao": "Uma vez por dia pode tocar numa criatura e transferir qualquer quantidade de seus próprios pontos de Vitalidade para o alvo até chegar a 0, quando cai inconsciente."

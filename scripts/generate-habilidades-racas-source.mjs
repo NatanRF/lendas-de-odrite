@@ -48,7 +48,7 @@ const HABILIDADES_POR_RACA = {
     { nome: "Resiliência Draenir", tipo: "passiva", descricao: "Uma vez por combate, se o personagem cairia para 0 pontos de Vitalidade, o jogador pode rolar um teste de Resistência. Se for bem sucedido, permanece com 1 ponto de vitalidade." },
     { nome: "Armadura Natural", tipo: "passiva", descricao: "Devido as suas escamas resistentes, ataques realizados contra o personagem são considerados Difíceis (-2)." }
   ],
-  Elster: [
+  Alster: [
     { nome: "Surto Reativo", tipo: "ativa", descricao: "Uma vez por combate, durante uma rodada, você não recebe Pontos de Fadiga devido ao uso de Manobras de Combate." },
     { nome: "Transfusão de Vitalidade", tipo: "passiva", descricao: "Uma vez por dia pode tocar numa criatura e transferir qualquer quantidade de seus próprios pontos de Vitalidade para o alvo até chegar a 0, quando cai inconsciente." }
   ]
