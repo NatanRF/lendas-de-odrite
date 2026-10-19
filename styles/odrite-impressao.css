@@ -1,0 +1,405 @@
+/*
+ * Folha de impressão das fichas de Lendas de Odrite.
+ *
+ * Não é carregada pelo system.json: o documento de impressão vive numa janela
+ * separada e esta folha é injetada nela em tempo de exportação. Por isso aqui
+ * não há escopo `.odrite` nem medo de vazar estilo para o resto do Foundry.
+ *
+ * A ficha de tela é escura; papel escuro gasta tinta e a maioria dos
+ * navegadores descarta fundo por padrão na impressão. Então o papel é branco,
+ * o texto é carvão e a identidade vem das réguas douradas e dos acentos
+ * vermelhos. Os únicos fundos preenchidos são tarjas pequenas, que sobrevivem
+ * ao `print-color-adjust` sem encharcar a página.
+ */
+
+@page {
+  size: A4;
+  margin: 12mm 11mm;
+}
+
+:root {
+  --tinta: #231a18;
+  --tinta-fraca: #6b5f58;
+  --ouro: #9a7b36;
+  --ouro-claro: #d8c79c;
+  --pergaminho: #f6f0e2;
+  --vermelho: #8c1c22;
+  --linha: #cfc3a8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #e8e4dc;
+  color: var(--tinta);
+  font-family: "Signika", "Segoe UI", system-ui, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.38;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* A folha. Na tela ganha sombra e margem para parecer papel; na impressão
+   vira a própria página. */
+.folha {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 10mm auto;
+  padding: 12mm 11mm;
+  background: #fff;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------------------------------------------------------------- cabeçalho */
+
+.cabecalho {
+  display: grid;
+  grid-template-columns: 26mm 1fr;
+  gap: 5mm;
+  align-items: start;
+  padding-bottom: 3mm;
+  border-bottom: 2px solid var(--ouro);
+}
+
+.cabecalho .retrato {
+  width: 26mm;
+  height: 32mm;
+  object-fit: cover;
+  border: 1px solid var(--ouro);
+  background: var(--pergaminho);
+}
+
+.cabecalho h1 {
+  margin: 0 0 1mm;
+  font-size: 19pt;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+}
+
+.subtitulo {
+  margin: 0 0 2mm;
+  font-size: 9.5pt;
+  color: var(--tinta-fraca);
+  font-style: italic;
+}
+
+/* Pares rótulo/valor do cabeçalho. */
+.identidade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5mm 4mm;
+}
+
+.campo {
+  border-bottom: 1px dotted var(--linha);
+  padding-bottom: 0.6mm;
+}
+
+.campo .rotulo {
+  display: block;
+  font-size: 6.6pt;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--tinta-fraca);
+}
+
+.campo .valor {
+  font-size: 10pt;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- seções */
+
+.bloco {
+  margin-top: 5mm;
+  break-inside: avoid;
+}
+
+.bloco > h2 {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: 0 0 2mm;
+  font-size: 11pt;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--vermelho);
+}
+
+/* A régua que preenche o resto da linha do título. */
+.bloco > h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ouro);
+}
+
+.vazio {
+  margin: 0;
+  color: var(--tinta-fraca);
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------- atributos */
+
+.atributos {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2mm;
+}
+
+.atributo {
+  border: 1px solid var(--ouro);
+  text-align: center;
+  padding: 1.5mm 0 1mm;
+}
+
+.atributo .nome {
+  display: block;
+  font-size: 6.4pt;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--tinta-fraca);
+}
+
+.atributo .valor {
+  display: block;
+  font-size: 16pt;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.atributo .alvo {
+  display: block;
+  font-size: 6.2pt;
+  color: var(--tinta-fraca);
+}
+
+/* ---------------------------------------------------------------- estado */
+
+.estado {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2mm;
+}
+
+.caixa {
+  border: 1px solid var(--linha);
+  padding: 1.5mm 2mm;
+  text-align: center;
+}
+
+.caixa .rotulo {
+  display: block;
+  font-size: 6.4pt;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--tinta-fraca);
+}
+
+.caixa .valor {
+  display: block;
+  font-size: 12pt;
+  font-weight: 600;
+}
+
+.caixa.destaque {
+  border-color: var(--ouro);
+  background: var(--pergaminho);
+}
+
+/* Trilhas de Fadiga e Mácula: quadradinhos marcados/vazios. */
+.trilha {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin-top: 2mm;
+  break-inside: avoid;
+}
+
+.trilha .rotulo {
+  min-width: 26mm;
+  font-size: 7pt;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--tinta-fraca);
+}
+
+.pips { display: flex; gap: 1mm; flex-wrap: wrap; }
+
+.pip {
+  width: 3.6mm;
+  height: 3.6mm;
+  border: 1px solid var(--tinta-fraca);
+}
+
+.pip.cheio { background: var(--tinta); }
+.pip.macula.cheio { background: var(--vermelho); border-color: var(--vermelho); }
+
+.trilha .legenda {
+  font-size: 7.5pt;
+  color: var(--tinta-fraca);
+}
+
+/* ---------------------------------------------------------------- tabelas */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.6pt;
+}
+
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+
+th {
+  background: var(--pergaminho);
+  border-bottom: 1px solid var(--ouro);
+  padding: 1.2mm 1.5mm;
+  text-align: left;
+  font-size: 6.8pt;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--tinta-fraca);
+}
+
+td {
+  border-bottom: 1px solid var(--linha);
+  padding: 1.2mm 1.5mm;
+  vertical-align: top;
+}
+
+td.nome { font-weight: 600; }
+.num { text-align: center; white-space: nowrap; }
+
+/* Linha de descrição que corre sob a linha principal do item. */
+tr.descricao td {
+  border-bottom: 1px solid var(--linha);
+  padding-top: 0;
+  font-size: 8pt;
+  color: var(--tinta-fraca);
+}
+
+tr.descricao p { margin: 0 0 1mm; }
+tr.descricao p:last-child { margin-bottom: 0; }
+
+/* ---------------------------------------------------------------- tags */
+
+.tags { display: flex; flex-wrap: wrap; gap: 1.5mm; }
+
+.tag {
+  border: 1px solid var(--linha);
+  border-radius: 2mm;
+  padding: 0.4mm 2mm;
+  font-size: 7.6pt;
+}
+
+.tag.ruim {
+  border-color: var(--vermelho);
+  color: var(--vermelho);
+}
+
+/* Aviso grande de morte/transformação, no topo da ficha. */
+.alerta {
+  margin: 3mm 0 0;
+  border: 1px solid var(--vermelho);
+  background: #fbf0f0;
+  color: var(--vermelho);
+  padding: 1.5mm 3mm;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-size: 8.4pt;
+}
+
+/* ---------------------------------------------------------------- texto corrido */
+
+.texto { font-size: 9pt; }
+.texto p { margin: 0 0 2mm; }
+.texto p:last-child { margin-bottom: 0; }
+.texto em { color: var(--tinta-fraca); }
+
+.colunas-2 {
+  columns: 2;
+  column-gap: 6mm;
+}
+
+.colunas-2 .item-livre {
+  break-inside: avoid;
+  margin-bottom: 2.5mm;
+}
+
+.item-livre .titulo {
+  font-weight: 600;
+  font-size: 9pt;
+}
+
+.item-livre .meta {
+  font-size: 7.4pt;
+  color: var(--tinta-fraca);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- rodapé */
+
+.rodape {
+  margin-top: 6mm;
+  padding-top: 2mm;
+  border-top: 1px solid var(--linha);
+  display: flex;
+  justify-content: space-between;
+  font-size: 7pt;
+  color: var(--tinta-fraca);
+}
+
+/* Quebra manual entre a ficha de combate e o material de apoio. */
+.quebra-pagina { break-before: page; }
+
+/* ---------------------------------------------------------------- impressão */
+
+@media print {
+  body { background: #fff; }
+
+  .folha {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .so-tela { display: none !important; }
+}
+
+/* Barra de ajuda que só existe na janela de pré-visualização. */
+.so-tela {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4mm;
+  padding: 3mm;
+  background: #1c1315;
+  color: #e9e0cf;
+  font-size: 10pt;
+}
+
+.so-tela button {
+  border: 1px solid #c8a24a;
+  background: #6e131d;
+  color: #f3e8d2;
+  padding: 1.5mm 5mm;
+  border-radius: 2mm;
+  font-size: 10pt;
+  cursor: pointer;
+}
+
+.so-tela button:hover { background: #8c1c22; }

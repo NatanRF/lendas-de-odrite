@@ -1,0 +1,49 @@
+{{!--
+  Caixa de dificuldade, aberta antes de qualquer rolagem de d20.
+
+  Mostra a conta inteira antes de rolar: o Valor Alvo base, os modificadores
+  que o sistema já aplica sozinho (Fadiga, armadura, condições) e o alvo
+  resultante. Sem isso o jogador escolheria o degrau no escuro.
+--}}
+<div class="odrite-dificuldade">
+
+  <div class="resumo">
+    <div class="linha base">
+      <span class="rotulo">{{#if atributoLabel}}{{atributoLabel}}{{else}}{{localize "ODRITE.Dificuldade.ValorAlvo"}}{{/if}}</span>
+      <span class="valor">{{alvo}}</span>
+    </div>
+    {{#each modificadores as |mod|}}
+    <div class="linha mod {{#if mod.negativo}}ruim{{else}}bom{{/if}}">
+      <span class="rotulo">{{mod.label}}</span>
+      <span class="valor">{{mod.sinal}}</span>
+    </div>
+    {{/each}}
+    <div class="linha total">
+      <span class="rotulo">{{localize "ODRITE.Dificuldade.AlvoAtual"}}</span>
+      <span class="valor" data-alvo-base="{{alvoBase}}">{{alvoBase}}</span>
+    </div>
+  </div>
+
+  <fieldset class="degraus">
+    <legend>{{localize "ODRITE.Dificuldade.Titulo"}}</legend>
+    {{#each dificuldades as |dif|}}
+    <label class="degrau {{#if dif.padrao}}padrao{{/if}}">
+      <input type="radio" name="dificuldade" value="{{dif.chave}}" {{#if dif.padrao}}checked{{/if}}
+             data-valor="{{dif.valor}}">
+      <span class="nome">{{dif.rotulo}}</span>
+      <span class="peso">{{dif.sinal}}</span>
+    </label>
+    {{/each}}
+  </fieldset>
+
+  <label class="extra">
+    <span>{{localize "ODRITE.Dificuldade.Extra"}}</span>
+    <input type="number" name="extra" value="0" step="1">
+  </label>
+
+  <p class="previsao">
+    {{localize "ODRITE.Dificuldade.AlvoFinal"}}
+    <strong id="odrite-alvo-final">{{alvoBase}}</strong>
+  </p>
+
+</div>

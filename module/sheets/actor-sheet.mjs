@@ -8,20 +8,15 @@ import {
   recarregarArma
 } from "../helpers/combate.mjs";
 import { condicaoNomeada } from "../helpers/condicoes.mjs";
+import { combatantDoAtor } from "../helpers/combatentes.mjs";
 import { ehConsumivel, usarConsumivel } from "../helpers/consumiveis.mjs";
+import { exportarFichaPDF } from "../apps/ficha-pdf.mjs";
 import { MACULA_MAXIMA } from "../helpers/macula.mjs";
 import { abrirDescansoCompleto, abrirFadigaDeViagem } from "../helpers/descanso.mjs";
 import { reviver } from "../helpers/turno.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
-
-const MUTILACAO_LABELS = {
-  traumaColuna: "ODRITE.Mutilacao.TraumaColuna",
-  maoDecepada: "ODRITE.Mutilacao.MaoDecepada",
-  bracoDecepado: "ODRITE.Mutilacao.BracoDecepado",
-  peDecepado: "ODRITE.Mutilacao.PeDecepado"
-};
 
 export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
@@ -31,6 +26,7 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
     window: { resizable: true },
     form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
+      exportarPdf: OdriteCharacterSheet.#exportarPdf,
       editImage: OdriteCharacterSheet.#editImage,
       switchTab: OdriteCharacterSheet.#switchTab,
       rollAtributo: OdriteCharacterSheet.#rollAtributo,
@@ -129,7 +125,7 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
 
     context.ferimentosPermanentes = this.actor.system.ferimentosPermanentes ?? [];
     context.mutilacoes = (this.actor.system.mutilacoes ?? []).map((chave) =>
-      game.i18n.localize(MUTILACAO_LABELS[chave] ?? chave)
+      game.i18n.localize(ODRITE.mutilacoes[chave] ?? chave)
     );
 
     context.condicoes = this.actor.items
@@ -160,8 +156,7 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
     // Saldo de ações livres da rodada, para o jogador conferir sem abrir cada
     // habilidade passiva.
     const orcamento = orcamentoAcoesLivres(this.actor);
-    const usadas = game.combat?.combatants.find((c) => c.actorId === this.actor.id)
-      ?.getFlag("odrite", "acoesLivresUsadas") ?? {};
+    const usadas = combatantDoAtor(this.actor)?.getFlag("odrite", "acoesLivresUsadas") ?? {};
     context.acoesLivres = Object.entries(orcamento).map(([tipo, total]) => ({
       label: game.i18n.localize(ODRITE.acoesLivres[tipo] ?? tipo),
       restantes: total - (usadas[tipo] ?? 0),
@@ -197,6 +192,10 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
     }
 
     return ativos;
+  }
+
+  static #exportarPdf(event, target) {
+    return exportarFichaPDF(this.actor);
   }
 
   static #editImage(event, target) {
@@ -268,15 +267,24 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
   }
 
   /**
-   * Pontos de Mácula não podem ser removidos, então os marcadores só avançam.
-   * Correções ficam a cargo do mestre pelo console.
+   * Pontos de Mácula não saem com descanso nem cura: pela regra a escada só
+   * sobe, e para o jogador os marcadores continuam de mão única.
+   *
+   * O mestre é a exceção, porque marcação errada acontece e corrigir pelo
+   * console não é resposta. Para ele o marcador funciona como a trilha de
+   * Fadiga: clicar no último aceso apaga ele.
    */
   static #marcarMacula(event, target) {
     const indice = Number(target.dataset.indice);
-    if (indice <= (this.actor.system.macula ?? 0)) {
+    const atual = this.actor.system.macula ?? 0;
+
+    if (indice <= atual && !game.user.isGM) {
       return ui.notifications.warn(game.i18n.localize("ODRITE.Macula.NaoRemovivel"));
     }
-    return this.actor.update({ "system.macula": indice });
+
+    const novo = indice === atual ? indice - 1 : indice;
+    if (novo === atual) return;
+    return this.actor.update({ "system.macula": novo });
   }
 
   static #setNivelTreinamento(event, target) {

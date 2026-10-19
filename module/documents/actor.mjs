@@ -7,12 +7,13 @@ import {
   processarAcertoFatal,
   processarFalhaAbsoluta,
   registrarUsoManobra,
+  consumirManobraInimigo,
   concederIsencaoProximoAtaque,
   escolherBeneficioTreinamento,
   perguntarRefazerAtaque,
   podeUsarManobra
 } from "../helpers/combate.mjs";
-import { resolverConjuracao } from "../helpers/conjuracao.mjs";
+import { resolverConjuracao, ativarManutencao } from "../helpers/conjuracao.mjs";
 import {
   aplicarCondicao,
   aplicarCondicaoNomeada,
@@ -57,11 +58,23 @@ export default class OdriteActor extends Actor {
    * O quinto Ponto de Mácula consome o hospedeiro: o personagem perde o
    * controle e se transforma numa Maldição. Entra na mesma escrita que
    * registrou o ponto.
+   *
+   * O caminho de volta existe só para o mestre desfazer marcação errada: em
+   * jogo a Mácula nunca desce. Sem ele, uma correção deixaria a ficha
+   * transformada para sempre, já que nada mais limpa essa marca.
    * @param {object} changes
    */
   _verificarConsumoPelaMacula(changes) {
     const nova = changes.system?.macula;
-    if (!Number.isFinite(nova) || nova < MACULA_MAXIMA) return;
+    if (!Number.isFinite(nova)) return;
+
+    if (nova < MACULA_MAXIMA) {
+      if (this.system.transformadoMaldicao) {
+        foundry.utils.setProperty(changes, "system.transformadoMaldicao", false);
+      }
+      return;
+    }
+
     if (this.system.transformadoMaldicao) return;
 
     foundry.utils.setProperty(changes, "system.transformadoMaldicao", true);
@@ -280,24 +293,27 @@ export default class OdriteActor extends Actor {
 
     // Um alvo Imobilizado só pode gastar Manobras tentando se libertar; um
     // ataque livre (contra-ataque do Aparar) não passa por essa restrição.
-    if (!semManobra && !podeUsarManobra(this)) return;
+    if (!semManobra && !podeUsarManobra(this, "atacar")) return;
 
     const alvo = alvoExplicito ?? obterAlvo();
     if (!alvo) return;
 
-    if (!semManobra) await registrarUsoManobra(this, "atacar", item.system.categoria);
-
-    if (tipoMunicao) {
-      await this.update({
-        [`system.recursos.municao.${tipoMunicao}`]: this.system.recursos.municao[tipoMunicao] - 1
-      });
-    }
+    // Manobra e munição são cobradas só depois da caixa de dificuldade, lá
+    // embaixo: desistir da rolagem não pode custar o recurso.
+    const cobrarCustos = async () => {
+      if (!semManobra) await registrarUsoManobra(this, "atacar", item.system.categoria);
+      if (tipoMunicao) {
+        await this.update({
+          [`system.recursos.municao.${tipoMunicao}`]: this.system.recursos.municao[tipoMunicao] - 1
+        });
+      }
+    };
 
     if (item.system.exigeRecarga) {
       await item.update({ "system.carregada": false });
     }
 
-    return this._resolverTesteAtaque(item, alvo, "ataque");
+    return this._resolverTesteAtaque(item, alvo, "ataque", cobrarCustos);
   }
 
   /**
@@ -308,13 +324,21 @@ export default class OdriteActor extends Actor {
    * @param {Item} item
    * @param {Actor} alvo
    * @param {"ataque"|"manobra"} tipoTeste
+   * @param {() => Promise<void>} [cobrarCustos] Cobra Manobra, munição e o que
+   *   mais o golpe gastar. Chamado só depois da caixa de dificuldade, para
+   *   desistir da rolagem não custar recurso. Numa rerrolagem do Dado de
+   *   Treinamento não é repassado, então o custo não é cobrado duas vezes.
    */
-  async _resolverTesteAtaque(item, alvo, tipoTeste) {
+  async _resolverTesteAtaque(item, alvo, tipoTeste, cobrarCustos = async () => {}) {
     const atributoChave = item.system.atributo;
     const atributo = this.system.atributos?.[atributoChave];
     const label = game.i18n.localize(ODRITE.atributos[atributoChave] ?? atributoChave);
     const ehArma = item.type === "arma";
     const tipoAtaque = item.system.tipoAtaque;
+
+    // Manobra marcada como conjuração entrega dano de Essência: o alvo não
+    // pode Bloquear nem Mitigar, mesmo o golpe vindo de uma criatura.
+    const origem = item.system.danoDeConjuracao ? "conjuracao" : "";
 
     // O dano é uma fórmula, então só é resolvido quando o golpe realmente
     // conecta: numa errada não faz sentido rolar (e anunciar) um dano que
@@ -328,12 +352,13 @@ export default class OdriteActor extends Actor {
     // Ataque adjacente contra alvo Imobilizado acerta sem teste de Acerto —
     // sem rolagem não há Acerto/Falha Absoluta nem Dado de Treinamento.
     if (acertoAutomaticoContra(alvo, tipoAtaque)) {
+      await cobrarCustos();
       await ChatMessage.create({
         content: `<p>${game.i18n.format("ODRITE.Condicao.AcertoAutomatico", { atacante: this.name, alvo: alvo.name })}</p>`,
         speaker: ChatMessage.getSpeaker({ actor: this })
       });
       await animarAtaque(this, item, alvo);
-      return processarAcerto({ atacante: this, alvo, dano: await rolarDano(), tipoAtaque });
+      return processarAcerto({ atacante: this, alvo, dano: await rolarDano(), tipoAtaque, origem });
     }
 
     // Ataque com arma não sofre a penalidade de armadura, mas sofre Fadiga e
@@ -356,8 +381,12 @@ export default class OdriteActor extends Actor {
       dadoSecundarioFaces: this.system.dadoTreinamento,
       dadoSecundarioLabel: game.i18n.localize("ODRITE.Rolagem.DadoTreinamento"),
       testeDeAcerto: true,
+      antesDeRolar: cobrarCustos,
       actor: this
     });
+
+    // Caixa de dificuldade cancelada: nada aconteceu e nada foi cobrado.
+    if (!resultado) return;
 
     // `acertou` já cobre o Acerto Absoluto, então um ponto só basta — e fica
     // antes dos desfechos para o golpe aparecer junto da rolagem.
@@ -389,13 +418,14 @@ export default class OdriteActor extends Actor {
         item,
         dano: await rolarDano(),
         tipoAtaque,
+        origem,
         aplicarPropriedadeArma: escolha === "propriedade",
         negarDefesa: escolha === "negarDefesa"
       });
     }
 
     if (resultado.acertou) {
-      await processarAcerto({ atacante: this, alvo, dano: await rolarDano(), tipoAtaque });
+      await processarAcerto({ atacante: this, alvo, dano: await rolarDano(), tipoAtaque, origem });
     }
   }
 
@@ -413,46 +443,58 @@ export default class OdriteActor extends Actor {
   }
 
   /**
-   * Rola o teste de ativação de uma habilidade: d20 contra Habilidade
-   * (tipo ativa) ou Conjuração (tipo conjuração). Habilidades passivas
-   * não possuem teste de ativação.
+   * Usa uma habilidade, conforme a categoria dela:
    *
-   * Custo de Fadiga: 1 no sucesso ou falha comum, 2 na Falha Absoluta e
-   * nenhum no Sucesso Absoluto. O efeito (e a Condição concedida) só se
-   * aplica quando o teste ativa a habilidade.
+   * - passiva: efeito contínuo, nada a rolar nem a cobrar.
+   * - ativa: não exige teste. O efeito simplesmente acontece e o personagem
+   *   recebe 1 Ponto de Fadiga.
+   * - conjuração: exige sucesso num teste de Conjuração para o efeito valer,
+   *   e em troca não cobra Fadiga nenhuma.
    * @param {string} itemId
    */
   async rollHabilidade(itemId) {
     const item = this.items.get(itemId);
     if (!item || item.type !== "habilidade") return ui.notifications.error("Habilidade não encontrada.");
 
-    const atributoChave = item.system.tipo === "conjuracao" ? "conjuracao" : "habilidade";
-    if (item.system.tipo === "passiva") return;
+    const tipo = item.system.tipo;
+    if (tipo === "passiva") return;
 
-    const atributo = this.system.atributos?.[atributoChave];
-    const label = game.i18n.localize(ODRITE.atributos[atributoChave]);
+    let resultado = null;
 
-    const resultado = await rolarTesteRollUnder({
-      titulo: game.i18n.format("ODRITE.Rolagem.TesteHabilidade", { habilidade: item.name }),
-      alvo: atributo.value,
-      atributoLabel: label,
-      modificadores: this._modificadoresBase(atributoChave),
-      tipoTeste: "atributo",
-      atributoChave,
-      testeDeAcerto: true,
-      actor: this
-    });
-
-    const custoFadiga = resultado.acertoAbsoluto ? 0 : resultado.falhaAbsoluta ? 2 : 1;
-    if (custoFadiga) {
-      await this.update({ "system.fadiga.value": this.system.fadiga.value + custoFadiga });
-      ChatMessage.create({
-        content: `<p>${game.i18n.format("ODRITE.Combate.FadigaHabilidade", { nome: this.name, fadiga: custoFadiga })}</p>`,
+    if (tipo === "conjuracao") {
+      const atributo = this.system.atributos.conjuracao;
+      resultado = await rolarTesteRollUnder({
+        titulo: game.i18n.format("ODRITE.Rolagem.TesteHabilidade", { habilidade: item.name }),
+        alvo: atributo.value,
+        atributoLabel: game.i18n.localize(ODRITE.atributos.conjuracao),
+        modificadores: this._modificadoresBase("conjuracao"),
+        tipoTeste: "conjuracao",
+        atributoChave: "conjuracao",
+        testeDeAcerto: true,
+        actor: this
+      });
+      if (!resultado) return;
+    } else {
+      await this.update({ "system.fadiga.value": this.system.fadiga.value + 1 });
+      await ChatMessage.create({
+        content: `<p>${game.i18n.format("ODRITE.Combate.HabilidadeAtivaUsada", {
+          nome: this.name, habilidade: item.name
+        })}</p>`,
         speaker: ChatMessage.getSpeaker({ actor: this })
       });
     }
 
-    if (resultado.acertou && item.system.concedeCondicao) {
+    // Habilidade ativa não tem teste, então o efeito sempre se aplica; a de
+    // conjuração depende do sucesso.
+    const efeitoVale = tipo !== "conjuracao" || resultado.acertou;
+
+    // Abençoar Escudo/Armadura: o efeito entra na lista de manutenção e cai
+    // na primeira falha do teste no início da rodada.
+    if (efeitoVale && item.system.reduzDesgaste) {
+      await ativarManutencao(this, item);
+    }
+
+    if (efeitoVale && item.system.concedeCondicao) {
       await aplicarCondicao(this, {
         nome: item.system.condicaoNome || item.name,
         valor: item.system.condicaoValor,
@@ -473,16 +515,74 @@ export default class OdriteActor extends Actor {
    * acerto, aplica dano automaticamente (ou abre o prompt de defesa).
    * @param {string} itemId
    * @param {Actor} [alvoExplicito]
+   * @param {object} [opcoes]
+   * @param {boolean} [opcoes.semManobra] Contra-ataque concedido por Aparar:
+   *   não passa pelo porteiro nem consome Manobra de Combate.
    */
-  async rollManobra(itemId, alvoExplicito = null) {
+  async rollManobra(itemId, alvoExplicito = null, { semManobra = false } = {}) {
     const item = this.items.get(itemId);
     if (!item || item.type !== "manobra") return ui.notifications.error("Manobra não encontrada.");
     if (!item.system.ofensiva) return;
-    if (!podeUsarManobra(this)) return;
+    if (!semManobra && !podeUsarManobra(this, "atacar")) return;
 
     const alvo = alvoExplicito ?? obterAlvo();
     if (!alvo) return;
 
-    return this._resolverTesteAtaque(item, alvo, "manobra");
+    const cobrarCustos = async () => {
+      if (!semManobra) await consumirManobraInimigo(this);
+    };
+
+    return this._resolverTesteAtaque(item, alvo, "manobra", cobrarCustos);
+  }
+
+  /**
+   * Manobras que entram na tabela de ataque sorteado, indexadas pelo resultado
+   * que as seleciona.
+   * @returns {Map<number, Item>}
+   */
+  tabelaDeSorteio() {
+    const tabela = new Map();
+    for (const item of this.items) {
+      if (item.type !== "manobra") continue;
+      const face = item.system.sorteio;
+      if (face > 0 && !tabela.has(face)) tabela.set(face, item);
+    }
+    return tabela;
+  }
+
+  /**
+   * Ataque de inimigo que não escolhe o golpe: rola um dado do tamanho da
+   * tabela e usa a manobra sorteada. O dado é rolado antes de qualquer outra
+   * coisa para que o resultado apareça no chat mesmo que o ataque não siga
+   * adiante (sem alvo, sem Manobra disponível).
+   * @param {Actor} [alvoExplicito]
+   */
+  async rollAtaqueSorteado(alvoExplicito = null) {
+    const tabela = this.tabelaDeSorteio();
+    if (!tabela.size) {
+      return ui.notifications.warn(game.i18n.localize("ODRITE.Aviso.SemTabelaSorteio"));
+    }
+
+    // Confere o orçamento antes de rolar: anunciar um sorteio que o porteiro
+    // vai recusar depois só confundiria a mesa.
+    if (!podeUsarManobra(this, "atacar")) return;
+
+    const faces = Math.max(...tabela.keys());
+    const roll = await new Roll(`1d${faces}`).evaluate();
+    const escolhida = tabela.get(roll.total);
+
+    await roll.toMessage({
+      speaker: ChatMessage.getSpeaker({ actor: this }),
+      flavor: escolhida
+        ? game.i18n.format("ODRITE.Combate.AtaqueSorteado", { nome: this.name, manobra: escolhida.name })
+        : game.i18n.format("ODRITE.Combate.AtaqueSorteadoVazio", { nome: this.name, resultado: roll.total })
+    });
+
+    // Uma lacuna na tabela (um resultado sem manobra cadastrada) é decisão de
+    // quem montou a ficha, não erro: o resultado já foi anunciado e a Manobra
+    // não é gasta.
+    if (!escolhida) return null;
+
+    return this.rollManobra(escolhida.id, alvoExplicito);
   }
 }

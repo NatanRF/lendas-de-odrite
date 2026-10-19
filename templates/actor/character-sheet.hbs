@@ -37,6 +37,9 @@
       <button type="button" class="botao-evolucao" data-action="abrirEvolucao">{{localize "ODRITE.Evolucao.Titulo"}}</button>
       <button type="button" class="botao-evolucao" data-action="descansar">{{localize "ODRITE.Descanso.Titulo"}}</button>
       <button type="button" class="botao-evolucao" data-action="fadigaViagem">{{localize "ODRITE.Viagem.Titulo"}}</button>
+      <button type="button" class="botao-evolucao" data-action="exportarPdf" data-tooltip="{{localize 'ODRITE.Impressao.Dica'}}">
+        <i class="fa-solid fa-file-pdf"></i> {{localize "ODRITE.Impressao.Titulo"}}
+      </button>
     </div>
     {{#if acoesLivres}}
     <div class="linha-ecos">
@@ -185,7 +188,9 @@
           {{/each}}
         </div>
         <span class="macula-contador">{{system.macula}}/5</span>
-        <span class="macula-aviso">{{localize "ODRITE.Macula.NaoRemovivel"}}</span>
+        <span class="macula-aviso">
+          {{#if ehMestre}}{{localize "ODRITE.Macula.AjusteMestre"}}{{else}}{{localize "ODRITE.Macula.NaoRemovivel"}}{{/if}}
+        </span>
       </h3>
 
       <ol class="macula-escada">
@@ -388,6 +393,9 @@
         <button type="button" class="rolar-habilidade" data-action="rollHabilidade">{{habilidade.name}}</button>
         {{/if}}
         <span class="tag">{{localize (concat "ODRITE.TipoHabilidade." (capitalize habilidade.system.tipo))}}</span>
+        {{#if (includes ../manutencaoAtivaIds habilidade.id)}}
+        <span class="tag tag-manutencao">{{localize "ODRITE.Conjuracao.ManutencaoAtiva"}}</span>
+        {{/if}}
         <a data-action="itemEdit">✎</a>
         <a data-action="itemDelete">✕</a>
       </h4>

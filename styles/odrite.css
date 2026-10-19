@@ -1487,6 +1487,30 @@ textarea[name="system.descricao"] {
   color: #0d1f0e;
 }
 
+/* Tabela de ataque sorteado (inimigos que não escolhem o golpe) */
+.odrite .cartao.sorteio-ataque {
+  border-style: dashed;
+}
+
+.odrite .rolar-sorteio {
+  width: 100%;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.odrite .tabela-sorteio {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+
+.odrite .tag-sorteio {
+  background: var(--odrite-accent, #8a6a3a);
+  color: #1a1208;
+}
+
 /* Ecos da Conjuração persistentes */
 .odrite .linha-ecos {
   display: flex;
@@ -2002,4 +2026,103 @@ textarea[name="system.descricao"] {
   color: var(--odrite-text-dim);
   border-top: 1px solid rgba(200, 162, 74, 0.2);
   padding-top: 5px;
+}
+
+/* ---------------------------------------------- caixa de dificuldade */
+
+.odrite-dificuldade {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 320px;
+}
+
+/* A conta que o sistema já montou, antes da escolha do jogador. */
+.odrite-dificuldade .resumo {
+  border: 1px solid var(--odrite-border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.odrite-dificuldade .linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.82rem;
+  padding: 1px 0;
+}
+
+.odrite-dificuldade .linha .rotulo { color: var(--odrite-text-dim); }
+.odrite-dificuldade .linha.base .rotulo { color: var(--odrite-text); }
+.odrite-dificuldade .linha.base .valor { font-weight: 600; }
+.odrite-dificuldade .linha.mod.bom .valor { color: var(--odrite-success); }
+.odrite-dificuldade .linha.mod.ruim .valor { color: var(--odrite-fail); }
+
+.odrite-dificuldade .linha.total {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(200, 162, 74, 0.25);
+  font-weight: 600;
+}
+
+.odrite-dificuldade .degraus {
+  border: 1px solid var(--odrite-border);
+  border-radius: 4px;
+  padding: 6px 8px 8px;
+  margin: 0;
+}
+
+.odrite-dificuldade .degraus legend {
+  padding: 0 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--odrite-gold-dim);
+}
+
+.odrite-dificuldade .degrau {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.odrite-dificuldade .degrau:hover { background: rgba(200, 162, 74, 0.12); }
+
+.odrite-dificuldade .degrau:has(input:checked) {
+  background: rgba(110, 19, 29, 0.45);
+  box-shadow: inset 0 0 0 1px var(--odrite-border-strong);
+}
+
+.odrite-dificuldade .degrau .peso {
+  font-variant-numeric: tabular-nums;
+  color: var(--odrite-text-dim);
+  font-size: 0.8rem;
+}
+
+.odrite-dificuldade .extra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.odrite-dificuldade .extra input { width: 72px; text-align: center; }
+
+.odrite-dificuldade .previsao {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--odrite-text-dim);
+}
+
+.odrite-dificuldade .previsao strong {
+  color: var(--odrite-gold);
+  font-size: 1.1rem;
+  margin-left: 4px;
 }

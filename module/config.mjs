@@ -7,7 +7,6 @@ ODRITE.atributos = {
   influencia: "ODRITE.Atributo.Influencia",
   mente: "ODRITE.Atributo.Mente",
   sentidos: "ODRITE.Atributo.Sentidos",
-  habilidade: "ODRITE.Atributo.Habilidade",
   conjuracao: "ODRITE.Atributo.Conjuracao"
 };
 
@@ -141,6 +140,15 @@ ODRITE.condicoesNomeadas = {
   imobilizado: "ODRITE.Condicao.Nomeada.Imobilizado"
 };
 
+// Sequelas permanentes gravadas em `system.mutilacoes`. Ficam aqui, e não na
+// ficha, porque tanto a ficha de tela quanto a de impressão precisam do rótulo.
+ODRITE.mutilacoes = {
+  traumaColuna: "ODRITE.Mutilacao.TraumaColuna",
+  maoDecepada: "ODRITE.Mutilacao.MaoDecepada",
+  bracoDecepado: "ODRITE.Mutilacao.BracoDecepado",
+  peDecepado: "ODRITE.Mutilacao.PeDecepado"
+};
+
 /**
  * Substitui a lista de estados do HUD de token pela do sistema.
  *
@@ -163,6 +171,22 @@ ODRITE.statusEffects = [
 // Estados derivados do sistema: aparecem no token, mas não se alternam pelo HUD.
 ODRITE.statusSomenteExibicao = ["morto", "inconsciente"];
 
+/**
+ * Escala de dificuldade situacional, aplicada ao Valor Alvo antes da rolagem.
+ *
+ * Os degraus já apareciam espalhados pelas regras — Caído deixa o ataque Muito
+ * Fácil, Debilitar deixa a próxima rolagem Muito Difícil — mas não existiam
+ * como escolha do jogador na hora de rolar. A ordem aqui é a de exibição, do
+ * mais favorável ao mais severo.
+ */
+ODRITE.dificuldades = {
+  muitoFacil: { rotulo: "ODRITE.Dificuldade.MuitoFacil", valor: 4 },
+  facil: { rotulo: "ODRITE.Dificuldade.Facil", valor: 2 },
+  normal: { rotulo: "ODRITE.Dificuldade.Normal", valor: 0 },
+  dificil: { rotulo: "ODRITE.Dificuldade.Dificil", valor: -2 },
+  muitoDificil: { rotulo: "ODRITE.Dificuldade.MuitoDificil", valor: -4 }
+};
+
 ODRITE.atributoPorTipoAtaque = {
   corpoACorpo: "forca",
   distancia: "agilidade"
@@ -174,7 +198,27 @@ ODRITE.tiposHabilidade = {
   conjuracao: "ODRITE.TipoHabilidade.Conjuracao"
 };
 
-ODRITE.racas = ["Humano", "Nitz", "Rhundrak", "Draenir", "Elster"];
+ODRITE.racas = ["Humano", "Nitz", "Rhundrak", "Draenir", "Alster"];
+
+/**
+ * Povos que mudaram de nome, do valor antigo para o novo.
+ *
+ * O nome do povo é o próprio valor gravado na ficha e os campos que o guardam
+ * são restritos por `choices`. Um documento com o nome antigo é rejeitado na
+ * validação e nem chega a entrar no mundo — por isso a troca precisa acontecer
+ * em `migrateData`, durante a limpeza do dado, e não num hook de `ready`, que
+ * só roda depois de o documento já ter sido recusado.
+ */
+ODRITE.racasRenomeadas = { Elster: "Alster" };
+
+/** Aplica a renomeação de povo a um valor cru, se houver. */
+export function migrarNomeDeRaca(source, caminho) {
+  const partes = caminho.split(".");
+  const chave = partes.pop();
+  const alvo = partes.reduce((o, p) => o?.[p], source);
+  const novo = ODRITE.racasRenomeadas[alvo?.[chave]];
+  if (novo) alvo[chave] = novo;
+}
 
 ODRITE.classes = ["Guerreiro", "Caçador", "Assassino", "Canalizador", "Combatente Sagrado"];
 
@@ -230,12 +274,12 @@ ODRITE.dadosRacas = {
     idiomaRacial: "Draenir",
     idiomaLimiarMente: 9
   },
-  Elster: {
+  Alster: {
     tamanho: "Padrão",
     vitalidade: 4,
     deslocamento: 12,
     bonusAtributo: ["agilidade", "mente"],
-    idiomaRacial: "Elster",
+    idiomaRacial: "Alster",
     idiomaLimiarMente: 11
   }
 };

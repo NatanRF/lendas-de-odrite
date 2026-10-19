@@ -1,4 +1,4 @@
-import { ODRITE } from "../config.mjs";
+import { ODRITE, migrarNomeDeRaca } from "../config.mjs";
 
 const { SchemaField, NumberField, StringField, HTMLField, ArrayField, BooleanField } = foundry.data.fields;
 
@@ -34,7 +34,6 @@ export default class OdriteCharacterData extends foundry.abstract.TypeDataModel 
         influencia: attributeField(10),
         mente: attributeField(10),
         sentidos: attributeField(10),
-        habilidade: attributeField(10),
         conjuracao: attributeField(10)
       }),
 
@@ -101,6 +100,11 @@ export default class OdriteCharacterData extends foundry.abstract.TypeDataModel 
    * @override
    */
   static migrateData(source) {
+    // Povo renomeado. Precisa ser aqui: `detalhes.raca` é restrito por
+    // `choices`, então uma ficha com o nome antigo seria recusada na validação
+    // e sumiria do diretório antes de qualquer migração de `ready` rodar.
+    migrarNomeDeRaca(source, "detalhes.raca");
+
     // Até a 0.5.0 a munição era um contador único. Na prática só o Arco a
     // consumia, então o valor antigo vira Flechas.
     const municao = source?.recursos?.municao;

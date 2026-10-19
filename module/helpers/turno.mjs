@@ -135,7 +135,8 @@ async function tickEnvenenado(actor) {
     modificadores: actor._modificadoresBase("resistencia"),
     tipoTeste: "atributo",
     atributoChave: "resistencia",
-    actor
+    actor,
+    obrigatorio: true
   });
 
   if (resultado.sucesso) return;

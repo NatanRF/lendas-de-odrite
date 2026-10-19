@@ -109,7 +109,7 @@
 
     {{#if (eq etapa "atributos")}}
     <div class="wizard-etapa etapa-atributos">
-      <p class="dica">{{localize "ODRITE.Assistente.DicaAtributos"}}</p>
+      <p class="dica">{{localize "ODRITE.Assistente.DicaAtributos" valores=valoresDistribuiveis}}</p>
       {{#each atributosLinhas as |linha|}}
       <div class="linha-atributo-wizard">
         <span class="nome-atributo">
@@ -277,7 +277,6 @@
         <strong>{{localize "ODRITE.Atributo.Influencia"}}:</strong> {{resumo.atributos.influencia}}<br>
         <strong>{{localize "ODRITE.Atributo.Mente"}}:</strong> {{resumo.atributos.mente}} &nbsp;
         <strong>{{localize "ODRITE.Atributo.Sentidos"}}:</strong> {{resumo.atributos.sentidos}} &nbsp;
-        <strong>{{localize "ODRITE.Atributo.Habilidade"}}:</strong> {{resumo.atributos.habilidade}} &nbsp;
         <strong>{{localize "ODRITE.Atributo.Conjuracao"}}:</strong> {{resumo.atributos.conjuracao}}
       </p>
       <p><strong>{{localize "ODRITE.Proficiencias.Idiomas"}}:</strong> {{resumo.idiomas}}</p>

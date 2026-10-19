@@ -3,7 +3,9 @@ import { ODRITE } from "../config.mjs";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ApplicationV2 } = foundry.applications.api;
 
-const VALORES_FIXOS = [14, 12, 10, 10, 8, 8, 6, 4];
+// Sete atributos, sete valores. O 14 vai obrigatoriamente no Atributo
+// Principal da especialização; o resto é livre.
+const VALORES_FIXOS = [14, 12, 10, 10, 8, 6, 4];
 const SLOTS_CAMINHO = ["um", "dois", "tres"];
 
 /**
@@ -131,6 +133,11 @@ export default class OdriteCharacterWizard extends HandlebarsApplicationMixin(Ap
     }));
     context.valoresFixos = valoresFixosBase;
 
+    // A dica da etapa lista os valores livres (tudo menos o 14 do Atributo
+    // Principal). Vem da constante para o texto não envelhecer sozinho se a
+    // distribuição mudar de novo.
+    context.valoresDistribuiveis = VALORES_FIXOS.slice(1).join(", ");
+
     context.atributosLinhas = Object.keys(ODRITE.atributos).map((chave) => {
       const slot = Object.prototype.hasOwnProperty.call(d.atributosSlot, chave) ? d.atributosSlot[chave] : null;
       const ehPrincipal = chave === d.atributoPrincipal;
@@ -145,7 +152,7 @@ export default class OdriteCharacterWizard extends HandlebarsApplicationMixin(Ap
         opcoesValor: ehPrincipal ? [] : valoresFixosBase.filter((vf) => vf.indice !== 0)
       };
     });
-    context.todosAtributosAssinados = Object.keys(d.atributosSlot).length === 8;
+    context.todosAtributosAssinados = Object.keys(d.atributosSlot).length === VALORES_FIXOS.length;
 
     if (this._etapa === "classe" && d.classe) {
       context.atributoPrincipalOpcoes = context.classeAtual?.atributoPrincipal ?? [];
@@ -530,7 +537,11 @@ export default class OdriteCharacterWizard extends HandlebarsApplicationMixin(Ap
       if (!d.bonusAtributoAlvo) return this._avisar("ODRITE.Assistente.Aviso.EscolhaBonus");
     }
     if (this._etapa === "atributos") {
-      if (Object.keys(d.atributosSlot).length < 8) return this._avisar("ODRITE.Assistente.Aviso.AtributosIncompletos");
+      if (Object.keys(d.atributosSlot).length < VALORES_FIXOS.length) {
+        return this._avisar("ODRITE.Assistente.Aviso.AtributosIncompletos", {
+          total: VALORES_FIXOS.length
+        });
+      }
     }
     if (this._etapa === "classe") {
       if (!d.classe) return this._avisar("ODRITE.Assistente.Aviso.EscolhaClasse");
@@ -553,8 +564,8 @@ export default class OdriteCharacterWizard extends HandlebarsApplicationMixin(Ap
     return true;
   }
 
-  _avisar(chave) {
-    ui.notifications.warn(game.i18n.localize(chave));
+  _avisar(chave, dados = null) {
+    ui.notifications.warn(dados ? game.i18n.format(chave, dados) : game.i18n.localize(chave));
     return false;
   }
 

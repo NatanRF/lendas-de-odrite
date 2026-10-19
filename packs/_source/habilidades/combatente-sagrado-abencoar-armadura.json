@@ -10,7 +10,8 @@
     "raca": "",
     "classe": "Combatente Sagrado",
     "categoria": "lista",
-    "descricao": "Se sua armadura perderia pontos de durabilidade, sofre apenas metade do valor, arredondado para baixo se necessário."
+    "descricao": "Se sua armadura perderia pontos de durabilidade, sofre apenas metade do valor, arredondado para baixo se necessário.",
+    "reduzDesgaste": "armadura"
   },
   "effects": [],
   "folder": "jYqtJRgpaYAPGQ6H",

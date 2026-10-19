@@ -310,6 +310,14 @@
   </div>
   {{/if}}
   <div class="campo">
+    <label>{{localize "ODRITE.Bencao.ReduzDesgaste"}}</label>
+    <select name="system.reduzDesgaste">
+      <option value="" {{#unless system.reduzDesgaste}}selected{{/unless}}>{{localize "ODRITE.Bencao.NenhumEquipamento"}}</option>
+      <option value="escudo" {{#if (eq system.reduzDesgaste "escudo")}}selected{{/if}}>{{localize "ODRITE.Escudo"}}</option>
+      <option value="armadura" {{#if (eq system.reduzDesgaste "armadura")}}selected{{/if}}>{{localize "ODRITE.Armadura"}}</option>
+    </select>
+  </div>
+  <div class="campo">
     <label>{{localize "ODRITE.AcaoLivre.Concede"}}</label>
     <input type="checkbox" name="system.concedeAcaoLivre" {{#if system.concedeAcaoLivre}}checked{{/if}}>
   </div>
@@ -445,6 +453,16 @@
     <label>{{localize "ODRITE.Manobra.Defensiva"}}</label>
     <input type="checkbox" name="system.defensiva" {{#if system.defensiva}}checked{{/if}}>
   </div>
+  {{#if system.defensiva}}
+  <div class="campo">
+    <label title="{{localize 'ODRITE.ManobraDefesa.Dica'}}">{{localize "ODRITE.ManobraDefesa.Campo"}}</label>
+    <select name="system.tipoDefesa">
+      <option value="" {{#unless system.tipoDefesa}}selected{{/unless}}>{{localize "ODRITE.ManobraDefesa.Propria"}}</option>
+      <option value="esquivar" {{#if (eq system.tipoDefesa "esquivar")}}selected{{/if}}>{{localize "ODRITE.Defesa.Esquivar"}}</option>
+      <option value="aparar" {{#if (eq system.tipoDefesa "aparar")}}selected{{/if}}>{{localize "ODRITE.Defesa.Aparar"}}</option>
+    </select>
+  </div>
+  {{/if}}
   {{#if system.ofensiva}}
   <div class="campo">
     <label>{{localize "ODRITE.TipoAtaque.Titulo"}}</label>
@@ -465,6 +483,22 @@
   <div class="campo">
     <label>{{localize "ODRITE.Propriedade"}}</label>
     <input type="text" name="system.propriedade" value="{{system.propriedade}}">
+  </div>
+  <div class="campo">
+    <label title="{{localize 'ODRITE.Sorteio.Dica'}}">{{localize "ODRITE.Sorteio.Campo"}}</label>
+    <input type="number" name="system.sorteio" value="{{system.sorteio}}" min="0">
+  </div>
+  <div class="campo">
+    <label title="{{localize 'ODRITE.Manobra.DanoDeConjuracaoDica'}}">{{localize "ODRITE.Manobra.DanoDeConjuracao"}}</label>
+    <input type="checkbox" name="system.danoDeConjuracao" {{#if system.danoDeConjuracao}}checked{{/if}}>
+  </div>
+  <div class="campo">
+    <label title="{{localize 'ODRITE.ManobraDefesa.DurabilidadeDica'}}">{{localize "ODRITE.ManobraDefesa.Durabilidade"}}</label>
+    <input type="number" name="system.durabilidade.value" value="{{system.durabilidade.value}}" min="0">
+  </div>
+  <div class="campo">
+    <label>{{localize "ODRITE.ManobraDefesa.DurabilidadeMax"}}</label>
+    <input type="number" name="system.durabilidade.max" value="{{system.durabilidade.max}}" min="0">
   </div>
   <div class="campo campo-descricao">
     <label>{{localize "ODRITE.Descricao"}}</label>

@@ -1,10 +1,8 @@
 import { coletarModificadores } from "./condicoes.mjs";
+import { combatantDoAtor } from "./combatentes.mjs";
+import { escolherDificuldade } from "../apps/dificuldade.mjs";
 
 const CHAT_TEMPLATE = "systems/odrite/templates/chat/roll-card.hbs";
-
-function combatantDoAtor(actor) {
-  return game.combat?.combatants.find((c) => c.actorId === actor.id) ?? null;
-}
 
 function formatarSinal(valor) {
   return valor >= 0 ? `+${valor}` : `${valor}`;
@@ -29,8 +27,17 @@ function formatarSinal(valor) {
  * @param {string} [options.dadoSecundarioLabel] Rótulo do dado secundário (Treinamento/Refinamento).
  * @param {boolean} [options.testeDeAcerto] Se true, marca resultado natural 1 no d20 como
  *   Acerto Absoluto e resultado natural 20 como Falha Absoluta.
+ * @param {boolean} [options.semDialogo] Pula a caixa de dificuldade por
+ *   completo.
+ * @param {boolean} [options.obrigatorio] Rolagem reativa (resistir a um
+ *   ferimento, a um veneno, a uma magia): a caixa aparece para definir a
+ *   dificuldade, mas sem Cancelar — e portanto nunca devolve null.
+ * @param {() => Promise<void>} [options.antesDeRolar] Roda depois da caixa ser
+ *   confirmada e antes do dado. É onde entra a cobrança de recursos de quem
+ *   só pode pagar quando a rolagem é certa.
  * @param {Actor} options.actor
- * @returns {Promise<{chatMessage: ChatMessage, sucesso: boolean, acertoAbsoluto: boolean, falhaAbsoluta: boolean, acertou: boolean, resultadoPrincipal: number, resultadoSecundario: number|null}>}
+ * @returns {Promise<{chatMessage: ChatMessage, sucesso: boolean, acertoAbsoluto: boolean, falhaAbsoluta: boolean, acertou: boolean, resultadoPrincipal: number, resultadoSecundario: number|null}|null>}
+ *   null quando a caixa de dificuldade foi cancelada.
  */
 export async function rolarTesteRollUnder({
   titulo,
@@ -42,19 +49,41 @@ export async function rolarTesteRollUnder({
   dadoSecundarioFaces,
   dadoSecundarioLabel,
   testeDeAcerto = false,
+  semDialogo = false,
+  obrigatorio = false,
+  antesDeRolar,
   actor
 }) {
   const modificadoresFinais = [...modificadores];
 
+  // Debilitado é consumível, então só é lido aqui: gastar a flag antes de
+  // saber se a rolagem vai acontecer perderia o efeito num cancelamento.
   const combatant = actor ? combatantDoAtor(actor) : null;
-  if (combatant?.getFlag("odrite", "debilitado")) {
+  const debilitado = !!combatant?.getFlag("odrite", "debilitado");
+  if (debilitado) {
     modificadoresFinais.push({ label: game.i18n.localize("ODRITE.Combate.Debilitado"), valor: -4 });
-    await combatant.unsetFlag("odrite", "debilitado");
   }
 
   if (actor) {
     modificadoresFinais.push(...coletarModificadores(actor, { tipoTeste, atributoChave }));
   }
+
+  // A caixa recebe a conta já montada e devolve o que o jogador acrescentou.
+  if (!semDialogo) {
+    const escolhidos = await escolherDificuldade({
+      titulo,
+      alvo,
+      atributoLabel,
+      modificadores: modificadoresFinais,
+      obrigatorio
+    });
+    if (escolhidos === null) return null;
+    modificadoresFinais.push(...escolhidos);
+  }
+
+  // Daqui para baixo a rolagem é certa, então os consumíveis podem ser gastos.
+  if (debilitado) await combatant.unsetFlag("odrite", "debilitado");
+  if (antesDeRolar) await antesDeRolar();
 
   const penalidadeTotal = modificadoresFinais.reduce((total, mod) => total + mod.valor, 0);
   const alvoEfetivo = alvo + penalidadeTotal;

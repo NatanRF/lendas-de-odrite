@@ -10,7 +10,8 @@
     "raca": "",
     "classe": "Combatente Sagrado",
     "categoria": "lista",
-    "descricao": "Se seu escudo perderia pontos de durabilidade, sofre apenas metade do dano, arredondado para baixo se necessário."
+    "descricao": "Se seu escudo perderia pontos de durabilidade, sofre apenas metade do dano, arredondado para baixo se necessário.",
+    "reduzDesgaste": "escudo"
   },
   "effects": [],
   "folder": "jYqtJRgpaYAPGQ6H",

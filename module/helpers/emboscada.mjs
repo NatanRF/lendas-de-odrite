@@ -1,5 +1,6 @@
 import { ODRITE } from "../config.mjs";
 import { rolarTesteRollUnder } from "./dice.mjs";
+import { combatantDoAtor } from "./combatentes.mjs";
 
 /**
  * Rola o teste de um lado da emboscada e devolve o resultado junto do valor
@@ -17,6 +18,9 @@ async function testarLado(actor, chave) {
     modificadores: actor._modificadoresBase?.(chave) ?? [],
     tipoTeste: "atributo",
     atributoChave: chave,
+    // Os dois lados são comparados entre si: desistir de um deixaria a
+    // emboscada sem resolução.
+    obrigatorio: true,
     actor
   });
 
@@ -30,7 +34,7 @@ async function testarLado(actor, chave) {
  */
 async function surpreender(atores) {
   for (const actor of atores) {
-    const combatant = game.combat?.combatants.find((c) => c.actorId === actor.id);
+    const combatant = combatantDoAtor(actor);
     if (combatant) await combatant.setFlag("odrite", "surpreendido", true);
     else await actor.setFlag("odrite", "surpreendidoPendente", true);
   }

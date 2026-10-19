@@ -4,15 +4,37 @@
  * Um item copiado para um ator é um documento independente: mudar o compêndio
  * depois não altera a cópia. Vários campos mecânicos foram acrescentados ao
  * conteúdo depois que as fichas já existiam — o Dano das conjurações, a função
- * dos elixires e a potência dos kits — e sem esta sincronização as cópias
- * antigas continuam inertes.
+ * dos elixires, a potência dos kits e a mecânica das Manobras Defensivas de
+ * inimigo — e sem esta sincronização as cópias antigas continuam inertes.
  *
  * A migração é conservadora de propósito: só preenche campo que ainda está no
  * padrão antigo. Um item que o mestre ajustou à mão fica intacto.
  */
 
+import { ODRITE } from "../config.mjs";
+
 // Subir este número faz a migração rodar de novo em mundos já atualizados.
-const VERSAO_CONTEUDO = 3;
+const VERSAO_CONTEUDO = 8;
+
+/**
+ * Povos que mudaram de nome.
+ *
+ * Trabalho dividido em duas etapas, e as duas são necessárias:
+ *
+ * 1. `migrateData` nos modelos (actor-character e item-habilidade) troca o
+ *    nome durante a limpeza do dado. É o que faz a ficha antiga **carregar**:
+ *    o campo é restrito por `choices` e um valor fora da lista derruba o
+ *    documento inteiro antes de qualquer hook rodar.
+ * 2. Esta etapa grava a troca de volta no banco. Sem ela a ficha carregaria
+ *    para sempre pela conversão em memória, com o nome antigo ainda no disco.
+ *
+ * Como a etapa 1 já rodou quando esta aqui começa, não adianta procurar o
+ * nome antigo: ele não existe mais em memória. O alvo são os povos que *são*
+ * destino de uma renomeação — reescrevê-los com o próprio valor materializa
+ * no disco o que hoje só existe depois da conversão. A gravação é inofensiva
+ * para quem já estava correto e roda uma vez só, presa à versão do conteúdo.
+ */
+const RACAS_DESTINO = new Set(Object.values(ODRITE.racasRenomeadas));
 
 const vazio = (v) => v === undefined || v === null || v === "" || v === "0" || v === 0;
 
@@ -64,7 +86,10 @@ const REGRAS = {
     pack: "odrite.habilidades",
     campos: [
       (a, r) => (!a.bonusAcertoValor && r.bonusAcertoValor
-        ? { "system.bonusAcertoValor": r.bonusAcertoValor } : null)
+        ? { "system.bonusAcertoValor": r.bonusAcertoValor } : null),
+      // Abençoar Escudo/Armadura: vazio é o padrão de quem nunca teve o campo.
+      (a, r) => (!a.reduzDesgaste && r.reduzDesgaste
+        ? { "system.reduzDesgaste": r.reduzDesgaste } : null)
     ]
   }
 };
@@ -73,6 +98,41 @@ const REGRAS = {
 const descricaoDefasada = (a, r) =>
   !String(a.descricao ?? "").trim() && String(r.descricao ?? "").trim()
     ? { "system.descricao": r.descricao } : null;
+
+/**
+ * Manobras não vivem num compêndio de itens: estão embutidas nos atores do
+ * Bestiário. A referência de cada uma é a manobra de mesmo nome dentro do
+ * inimigo de mesmo nome.
+ */
+const PACK_BESTIARIO = "odrite.bestiario";
+
+const REGRAS_MANOBRA = [
+  // Qual Manobra Defensiva do livro a manobra representa. Vazio é o padrão de
+  // quem foi copiado antes do campo existir — e deixava Esquivar anular o dano
+  // sem teste e Aparar valer contra ataque à distância.
+  (a, r) => (!a.tipoDefesa && r.tipoDefesa ? { "system.tipoDefesa": r.tipoDefesa } : null),
+
+  // Durabilidade da arma empunhada, que antes só existia no texto.
+  (a, r) => (!(a.durabilidade?.max) && r.durabilidade?.max
+    ? {
+        "system.durabilidade.value": r.durabilidade.value,
+        "system.durabilidade.max": r.durabilidade.max
+      }
+    : null),
+
+  // Resultado no dado do ataque sorteado (Drashkar).
+  (a, r) => (!a.sorteio && r.sorteio ? { "system.sorteio": r.sorteio } : null)
+];
+
+/**
+ * Inimigo que não está no Bestiário não tem referência, mas uma manobra
+ * chamada exatamente "Esquivar" ou "Aparar" é a Manobra Defensiva do livro —
+ * sem isso ela anularia o dano sem teste nenhum.
+ */
+const TIPO_DEFESA_POR_NOME = { esquivar: "esquivar", aparar: "aparar" };
+
+const tipoDefesaPeloNome = (item) =>
+  TIPO_DEFESA_POR_NOME[item.name.trim().toLowerCase()] ?? null;
 
 /** Todos os atores editáveis: os do mundo e os de tokens não vinculados. */
 function atoresDoMundo() {
@@ -103,14 +163,72 @@ export async function migrarConteudo({ simular = false } = {}) {
     referencias[tipo] = new Map((await pack.getDocuments()).map((d) => [d.name, d.system]));
   }
 
+  // Bestiário: mapa de nome do inimigo → (nome da manobra → system).
+  const manobrasDoBestiario = new Map();
+  const packBestiario = game.packs.get(PACK_BESTIARIO);
+  if (packBestiario) {
+    for (const inimigo of await packBestiario.getDocuments()) {
+      manobrasDoBestiario.set(
+        inimigo.name,
+        new Map(inimigo.items.filter((i) => i.type === "manobra").map((i) => [i.name, i.system]))
+      );
+    }
+  }
+
   const detalhes = [];
   let atoresTocados = 0;
   let itensTocados = 0;
 
   for (const actor of atoresDoMundo()) {
-    const updates = [];
+    // Um item pode ser tocado por mais de uma regra (renomeação de povo e
+    // sincronização de campos), então as atualizações são acumuladas por id
+    // em vez de empilhadas — `updateEmbeddedDocuments` não aceita o mesmo
+    // documento duas vezes na mesma chamada.
+    const porItem = new Map();
+    const anotar = (item, update) => {
+      if (!Object.keys(update).length) return;
+      const atual = porItem.get(item.id) ?? {};
+      porItem.set(item.id, { ...atual, ...update });
+      detalhes.push(`${actor.name} — ${item.name}: ${Object.keys(update).join(", ")}`);
+    };
+
+    const manobrasRef = manobrasDoBestiario.get(actor.name);
+    let tocado = false;
+
+    // Povo renomeado: fixa no disco o nome que hoje só existe após a
+    // conversão feita em migrateData.
+    const raca = actor.system?.detalhes?.raca;
+    if (RACAS_DESTINO.has(raca)) {
+      tocado = true;
+      detalhes.push(`${actor.name} — povo gravado como ${raca}`);
+      if (!simular) await actor.update({ "system.detalhes.raca": raca });
+    }
 
     for (const item of actor.items) {
+      // A habilidade racial guarda o mesmo nome e precisa do mesmo tratamento,
+      // então é resolvida antes das regras de compêndio.
+      if (RACAS_DESTINO.has(item.system?.raca)) {
+        anotar(item, { "system.raca": item.system.raca });
+      }
+
+      if (item.type === "manobra") {
+        const update = {};
+        const ref = manobrasRef?.get(item.name);
+
+        if (ref) {
+          for (const campo of [...REGRAS_MANOBRA, descricaoDefasada]) {
+            Object.assign(update, campo(item.system, ref) ?? {});
+          }
+        } else if (!item.system.tipoDefesa && item.system.defensiva) {
+          // Sem referência no Bestiário, o nome é a única pista confiável.
+          const porNome = tipoDefesaPeloNome(item);
+          if (porNome) update["system.tipoDefesa"] = porNome;
+        }
+
+        anotar(item, update);
+        continue;
+      }
+
       const regra = REGRAS[item.type];
       const ref = referencias[item.type]?.get(item.name);
       if (!regra || !ref) continue;
@@ -119,16 +237,19 @@ export async function migrarConteudo({ simular = false } = {}) {
       for (const campo of [...regra.campos, descricaoDefasada]) {
         Object.assign(update, campo(item.system, ref) ?? {});
       }
-      if (!Object.keys(update).length) continue;
-
-      updates.push({ _id: item.id, ...update });
-      detalhes.push(`${actor.name} — ${item.name}: ${Object.keys(update).join(", ")}`);
+      anotar(item, update);
     }
 
-    if (!updates.length) continue;
-    atoresTocados += 1;
-    itensTocados += updates.length;
-    if (!simular) await actor.updateEmbeddedDocuments("Item", updates);
+    if (porItem.size) {
+      tocado = true;
+      itensTocados += porItem.size;
+      if (!simular) {
+        const updates = [...porItem].map(([_id, update]) => ({ _id, ...update }));
+        await actor.updateEmbeddedDocuments("Item", updates);
+      }
+    }
+
+    if (tocado) atoresTocados += 1;
   }
 
   return { atores: atoresTocados, itens: itensTocados, detalhes };

@@ -1,0 +1,124 @@
+{{!--
+  Ficha de inimigo em layout A4.
+
+  Bem mais curta que a do personagem: o inimigo não tem fadiga, mácula,
+  mochila nem proficiências. O que o mestre precisa na mesa é a tabela de
+  manobras com o dado de sorteio e o texto das habilidades.
+--}}
+<div class="folha">
+
+  <header class="cabecalho">
+    <img class="retrato" src="{{retrato}}" alt="">
+    <div>
+      <h1>{{nome}}</h1>
+      <p class="subtitulo">{{subtitulo}}</p>
+      <div class="identidade">
+        {{#each identidade as |campo|}}
+        <div class="campo">
+          <span class="rotulo">{{campo.rotulo}}</span>
+          <span class="valor">{{campo.valor}}</span>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </header>
+
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Impressao.Atributos"}}</h2>
+    <div class="atributos">
+      {{#each atributos as |atrib|}}
+      <div class="atributo">
+        <span class="nome">{{atrib.rotulo}}</span>
+        <span class="valor">{{atrib.valor}}</span>
+        <span class="alvo">1d20 ≤ {{atrib.valor}}</span>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  {{#if ofensivas}}
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Impressao.Ataques"}}</h2>
+    {{#if sorteio}}
+    <p class="vazio">{{sorteio}}</p>
+    {{/if}}
+    <table>
+      <thead>
+        <tr>
+          <th class="num">{{localize "ODRITE.Sorteio.Campo"}}</th>
+          <th>{{localize "ODRITE.Nome"}}</th>
+          <th>{{localize "ODRITE.TipoAtaque.Titulo"}}</th>
+          <th class="num">{{localize "ODRITE.Dano"}}</th>
+          <th>{{localize "ODRITE.Propriedade"}}</th>
+          <th class="num">{{localize "ODRITE.Custo"}}</th>
+          <th class="num">{{localize "ODRITE.Durabilidade"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each ofensivas as |manobra|}}
+        <tr>
+          <td class="num">{{manobra.sorteio}}</td>
+          <td class="nome">{{manobra.nome}}</td>
+          <td>{{manobra.tipoAtaque}}</td>
+          <td class="num">{{manobra.dano}}</td>
+          <td>{{manobra.propriedade}}</td>
+          <td class="num">{{manobra.custo}}</td>
+          <td class="num">{{manobra.durabilidade}}</td>
+        </tr>
+        {{#if manobra.descricao}}
+        <tr class="descricao"><td colspan="7">{{{manobra.descricao}}}</td></tr>
+        {{/if}}
+        {{/each}}
+      </tbody>
+    </table>
+  </section>
+  {{/if}}
+
+  {{#if defensivas}}
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Impressao.Defesas"}}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>{{localize "ODRITE.Nome"}}</th>
+          <th>{{localize "ODRITE.ManobraDefesa.Campo"}}</th>
+          <th class="num">{{localize "ODRITE.Custo"}}</th>
+          <th class="num">{{localize "ODRITE.Durabilidade"}}</th>
+          <th>{{localize "ODRITE.Descricao"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each defensivas as |manobra|}}
+        <tr>
+          <td class="nome">{{manobra.nome}}</td>
+          <td>{{manobra.tipoDefesa}}</td>
+          <td class="num">{{manobra.custo}}</td>
+          <td class="num">{{manobra.durabilidade}}</td>
+          <td>{{{manobra.descricao}}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </section>
+  {{/if}}
+
+  {{#if habilidades}}
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Aba.Habilidades"}}</h2>
+    <div class="colunas-2">
+      {{#each habilidades as |hab|}}
+      <div class="item-livre">
+        <div class="titulo">{{hab.nome}}</div>
+        <div class="texto">{{{hab.descricao}}}</div>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+  {{/if}}
+
+  <footer class="rodape">
+    <span>{{localize "ODRITE.Impressao.Rodape"}}</span>
+    <span>{{dataExportacao}}</span>
+  </footer>
+
+</div>

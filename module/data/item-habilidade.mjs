@@ -1,4 +1,4 @@
-import { ODRITE } from "../config.mjs";
+import { ODRITE, migrarNomeDeRaca } from "../config.mjs";
 
 const { StringField, NumberField, BooleanField, HTMLField, ArrayField } = foundry.data.fields;
 
@@ -31,6 +31,11 @@ export default class OdriteHabilidadeData extends foundry.abstract.TypeDataModel
       bonusAcertoValor: new NumberField({ required: true, integer: true, initial: 0 }),
       bonusAcertoCategorias: new ArrayField(new StringField({ choices: ODRITE.categoriasArma })),
 
+      // Abençoar Escudo / Abençoar Armadura: enquanto a habilidade estiver
+      // mantida, o equipamento indicado perde só metade da Durabilidade que
+      // perderia. Vazio significa que a habilidade não reduz desgaste.
+      reduzDesgaste: new StringField({ required: true, blank: true, initial: "", choices: ["", "escudo", "armadura"] }),
+
       concedeCondicao: new BooleanField({ initial: false }),
       condicaoNome: new StringField({ initial: "" }),
       condicaoValor: new NumberField({ required: true, integer: true, initial: 2 }),
@@ -53,5 +58,16 @@ export default class OdriteHabilidadeData extends foundry.abstract.TypeDataModel
       }),
       acaoLivrePorRodada: new NumberField({ required: true, integer: true, min: 1, initial: 1 })
     };
+  }
+
+  /**
+   * Povo renomeado. Como em `actor-character.mjs`, tem que ser na limpeza do
+   * dado: `raca` é restrito por `choices`, e uma habilidade racial recusada
+   * derruba junto a ficha que a carrega.
+   * @override
+   */
+  static migrateData(source) {
+    migrarNomeDeRaca(source, "raca");
+    return super.migrateData(source);
   }
 }

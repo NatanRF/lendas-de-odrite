@@ -1,5 +1,6 @@
 import { ODRITE } from "../config.mjs";
 import { rolarTesteRollUnder } from "./dice.mjs";
+import { combatantDoAtor } from "./combatentes.mjs";
 import {
   aplicarCondicaoNomeada,
   condicaoNomeada,
@@ -54,26 +55,42 @@ export function obterAlvo() {
   return alvo.actor;
 }
 
-function combatantDoAtor(actor) {
-  return game.combat?.combatants.find((c) => c.actorId === actor.id) ?? null;
-}
 
 /**
  * Porteiro único de qualquer gasto de Manobra de Combate. Um alvo Imobilizado
- * só pode agir para tentar se libertar, e um alvo surpreendido por uma
- * Emboscada perde a primeira rodada inteira.
+ * só pode agir para tentar se libertar, um alvo surpreendido por uma Emboscada
+ * perde a primeira rodada inteira, e ninguém passa do próprio limite de
+ * Manobras por Rodada — a não ser com uma ação livre em saldo.
+ *
+ * Fora de combate não há orçamento para controlar (nem combatente onde
+ * guardá-lo), então só as restrições de condição valem.
  * @param {Actor} actor
+ * @param {string} [tipo] Ação pretendida, para conferir o saldo de ações livres.
  * @returns {boolean}
  */
-export function podeUsarManobra(actor) {
+export function podeUsarManobra(actor, tipo = "qualquer") {
   if (temCondicao(actor, "imobilizado")) {
     ui.notifications.warn(game.i18n.format("ODRITE.Aviso.Imobilizado", { nome: actor.name }));
     return false;
   }
 
-  if (combatantDoAtor(actor)?.getFlag("odrite", "surpreendido")) {
+  const combatant = combatantDoAtor(actor);
+
+  if (combatant?.getFlag("odrite", "surpreendido")) {
     ui.notifications.warn(game.i18n.format("ODRITE.Aviso.Surpreendido", { nome: actor.name }));
     return false;
+  }
+
+  if (combatant) {
+    const max = actor.system.manobrasPorRodada ?? 0;
+    const usadas = combatant.getFlag("odrite", "manobrasUsadas") ?? 0;
+
+    // Uma habilidade que concede manobra "sem contabilizar em suas Manobras de
+    // Combate" ainda pode agir com o orçamento esgotado.
+    if (usadas >= max && !temAcaoLivreDisponivel(actor, tipo)) {
+      ui.notifications.warn(game.i18n.format("ODRITE.Aviso.SemManobras", { nome: actor.name, max }));
+      return false;
+    }
   }
 
   return true;
@@ -93,6 +110,23 @@ export function orcamentoAcoesLivres(actor) {
     orcamento[tipo] = (orcamento[tipo] ?? 0) + (item.system.acaoLivrePorRodada ?? 1);
   }
   return orcamento;
+}
+
+/**
+ * Se há ação livre em saldo para o tipo pedido, sem consumir nada. Serve ao
+ * porteiro, que precisa decidir antes de qualquer gasto.
+ * @param {Actor} actor
+ * @param {string} tipo
+ * @returns {boolean}
+ */
+export function temAcaoLivreDisponivel(actor, tipo = "qualquer") {
+  const combatant = combatantDoAtor(actor);
+  if (!combatant) return false;
+
+  const orcamento = orcamentoAcoesLivres(actor);
+  const usadas = combatant.getFlag("odrite", "acoesLivresUsadas") ?? {};
+
+  return [tipo, "qualquer"].some((chave) => (orcamento[chave] ?? 0) - (usadas[chave] ?? 0) > 0);
 }
 
 /**
@@ -125,6 +159,22 @@ export async function consumirAcaoLivre(actor, tipo) {
   }
 
   return false;
+}
+
+/**
+ * Consome 1 Manobra de Combate de um inimigo. Inimigos não têm Fadiga, então
+ * `registrarUsoManobra` sai cedo para eles — mas a ficha de inimigo tem
+ * Manobras por Rodada e o rastreador mostra os pips, que precisam acompanhar.
+ * @param {Actor} actor
+ */
+export async function consumirManobraInimigo(actor) {
+  if (actor.type !== "inimigo") return;
+
+  const combatant = combatantDoAtor(actor);
+  if (!combatant) return;
+
+  const usadas = combatant.getFlag("odrite", "manobrasUsadas") ?? 0;
+  await combatant.setFlag("odrite", "manobrasUsadas", usadas + 1);
 }
 
 export function alvoTemManobraDisponivel(alvoActor) {
@@ -197,8 +247,42 @@ export async function concederIsencaoProximoAtaque(atacante) {
   if (combatant) await combatant.setFlag("odrite", "isentoProximoAtacar", true);
 }
 
-export function montarOpcoesDefesa(alvoActor, tipoAtaque) {
+/**
+ * Equipamento com Durabilidade restante. Um item que chegou a zero está
+ * quebrado e inutilizável, então não pode mais sustentar uma Manobra Defensiva.
+ * @param {Actor} actor
+ * @param {string} tipo "escudo" | "armadura"
+ * @returns {Item|undefined}
+ */
+function equipamentoIntacto(actor, tipo) {
+  return actor.items.find((i) => i.type === tipo && (i.system.durabilidade?.value ?? 0) > 0);
+}
+
+/**
+ * Arma elegível para Aparar: adagas, bastões, arcos e bestas estão fora pelo
+ * livro, e a arma precisa ter Durabilidade restante.
+ * @param {Actor} actor
+ * @returns {Item|undefined}
+ */
+function armaDeAparar(actor) {
+  return actor.items.find(
+    (i) =>
+      i.type === "arma" &&
+      !CATEGORIAS_ARMAS_LEVES.includes(i.system.categoria) &&
+      (i.system.durabilidade?.value ?? 0) > 0
+  );
+}
+
+/**
+ * Monta as Manobras Defensivas disponíveis contra um golpe.
+ * @param {Actor} alvoActor
+ * @param {string} tipoAtaque "corpoACorpo" | "distancia"
+ * @param {string} [origem] "conjuracao" quando o dano vem de uma conjuração:
+ *   Bloquear e Mitigar não funcionam contra Essência, só Esquivar.
+ */
+export function montarOpcoesDefesa(alvoActor, tipoAtaque, origem = "") {
   const opcoes = [];
+  const deConjuracao = origem === "conjuracao";
 
   // Sussurros do Pacto (Preço 4): sem Manobras Defensivas por d4 dias.
   if (alvoActor.getFlag("odrite", "semManobrasDefensivas")) {
@@ -208,24 +292,25 @@ export function montarOpcoesDefesa(alvoActor, tipoAtaque) {
   if (alvoActor.type === "character") {
     opcoes.push({ tipo: "esquivar", label: game.i18n.localize("ODRITE.Defesa.Esquivar") });
 
-    if (tipoAtaque === "corpoACorpo") {
-      const arma = alvoActor.items.find(
-        (i) => i.type === "arma" && !CATEGORIAS_ARMAS_LEVES.includes(i.system.categoria)
-      );
-      if (arma) opcoes.push({ tipo: "aparar", label: game.i18n.localize("ODRITE.Defesa.Aparar") });
+    if (tipoAtaque === "corpoACorpo" && armaDeAparar(alvoActor)) {
+      opcoes.push({ tipo: "aparar", label: game.i18n.localize("ODRITE.Defesa.Aparar") });
     }
 
   } else if (alvoActor.type === "inimigo") {
     for (const manobra of alvoActor.items.filter((i) => i.type === "manobra" && i.system.defensiva)) {
+      if (manobra.system.tipoDefesa === "aparar") {
+        // Aparar é só corpo a corpo e exige arma inteira, igual ao personagem.
+        if (tipoAtaque !== "corpoACorpo" || !manobraArmaDeAparar(alvoActor)) continue;
+      }
       opcoes.push({ tipo: "manobraDefensiva", itemId: manobra.id, label: manobra.name });
     }
   }
 
-  if (alvoActor.items.find((i) => i.type === "escudo")) {
+  if (!deConjuracao && equipamentoIntacto(alvoActor, "escudo")) {
     opcoes.push({ tipo: "bloquear", label: game.i18n.localize("ODRITE.Defesa.Bloquear") });
   }
 
-  if (alvoActor.items.find((i) => i.type === "armadura")) {
+  if (!deConjuracao && equipamentoIntacto(alvoActor, "armadura")) {
     opcoes.push({ tipo: "mitigar", label: game.i18n.localize("ODRITE.Defesa.Mitigar") });
   }
 
@@ -233,11 +318,56 @@ export function montarOpcoesDefesa(alvoActor, tipoAtaque) {
   return opcoes;
 }
 
+/**
+ * Abençoar Escudo / Abençoar Armadura: enquanto a habilidade estiver na lista
+ * de manutenção do portador, o equipamento perde só metade da Durabilidade
+ * que perderia (arredondado para baixo, então um d4 de 1 não tira nada).
+ * @param {Item} item Equipamento que vai perder Durabilidade.
+ * @returns {Item|undefined} A habilidade que está protegendo o item.
+ */
+function bencaoAtiva(item) {
+  const actor = item?.parent;
+  if (!actor) return undefined;
+  const mantidas = actor.getFlag("odrite", "conjuracoesAtivas") ?? [];
+  return mantidas
+    .map((a) => actor.items.get(a.itemId))
+    .find((h) => h?.type === "habilidade" && h.system.reduzDesgaste === item.type);
+}
+
+/**
+ * Rola o d4 de desgaste das Manobras Defensivas e desconta da Durabilidade do
+ * equipamento usado. O valor rolado é descontado inteiro mesmo que passe do
+ * que resta — o equipamento simplesmente quebra.
+ *
+ * Todo desgaste de equipamento passa por aqui, inclusive o da propriedade
+ * Quebrar, porque as bênçãos valem para qualquer perda de Durabilidade.
+ * @param {Item} item
+ * @param {number} [faces]
+ * @returns {Promise<{perdido: number, quebrou: boolean, bencao: string}>}
+ */
 async function reduzirDurabilidade(item, faces = 4) {
   const roll = await new Roll(`1d${faces}`).evaluate();
+
+  const bencao = bencaoAtiva(item);
+  const perdido = bencao ? Math.floor(roll.total / 2) : roll.total;
+
   const atual = item.system.durabilidade?.value ?? 0;
-  await item.update({ "system.durabilidade.value": Math.max(0, atual - roll.total) });
-  return roll.total;
+  const nova = Math.max(0, atual - perdido);
+  await item.update({ "system.durabilidade.value": nova });
+
+  if (bencao) {
+    // Um d4 de 1 vira zero pelo arredondamento para baixo, e aí a mensagem
+    // precisa dizer que nada foi perdido — "perde só 0" soa como defeito.
+    ChatMessage.create({
+      content: `<p>${game.i18n.format(
+        perdido > 0 ? "ODRITE.Combate.DesgasteReduzido" : "ODRITE.Combate.DesgasteAnulado",
+        { habilidade: bencao.name, item: item.name, rolado: roll.total, perdido }
+      )}</p>`,
+      speaker: ChatMessage.getSpeaker({ actor: item.parent })
+    });
+  }
+
+  return { perdido, quebrou: nova <= 0, bencao: bencao?.name ?? "" };
 }
 
 async function atualizarVitalidade(actor, dano) {
@@ -286,7 +416,7 @@ export async function aplicarDanoPendente(mensagem) {
   });
 }
 
-export async function postarPromptDefesa({ atacante, alvo, dano, tipoAtaque, opcoes }) {
+export async function postarPromptDefesa({ atacante, alvo, dano, tipoAtaque, opcoes, origem = "" }) {
   const donos = game.users.filter((u) => !u.isGM && alvo.testUserPermission(u, "OWNER")).map((u) => u.id);
   const gms = game.users.filter((u) => u.isGM).map((u) => u.id);
   const whisper = [...new Set([...donos, ...gms])];
@@ -308,6 +438,7 @@ export async function postarPromptDefesa({ atacante, alvo, dano, tipoAtaque, opc
           alvoUuid: alvo.uuid,
           dano,
           tipoAtaque,
+          origem,
           resolvida: false
         }
       }
@@ -315,19 +446,113 @@ export async function postarPromptDefesa({ atacante, alvo, dano, tipoAtaque, opc
   });
 }
 
-async function perguntarMitigacao(danoMax) {
-  const resultado = await foundry.applications.api.DialogV2.prompt({
-    window: { title: game.i18n.localize("ODRITE.Defesa.Mitigar") },
-    content: `<div class="campo"><label>${game.i18n.format("ODRITE.Defesa.QuantoMitigar", { max: danoMax })}</label><input type="number" name="mitigar" value="${danoMax}" min="0" max="${danoMax}"></div>`,
-    ok: {
-      label: game.i18n.localize("ODRITE.Defesa.Confirmar"),
-      callback: (event, button) => Number(button.form.elements.mitigar.value)
-    }
+/**
+ * Esquivar: teste de Agilidade, Muito Difícil (-4) contra ataque à distância.
+ * Sucesso anula o dano; falha reduz à metade, arredondando para baixo.
+ *
+ * Personagens e inimigos passam os dois por aqui — a manobra defensiva de
+ * inimigo marcada como "esquivar" é a mesma mecânica, não uma cópia dela.
+ * @param {Actor} alvo
+ * @param {number} dano
+ * @param {string} tipoAtaque
+ * @param {string} titulo Nome que aparece no card da rolagem.
+ * @returns {Promise<{danoFinal: number, resumo: string}>}
+ */
+async function resolverEsquiva(alvo, dano, tipoAtaque, titulo) {
+  const agilidade = alvo.system.atributos.agilidade;
+  const modificadores = alvo._modificadoresBase("agilidade");
+  if (tipoAtaque === "distancia") {
+    modificadores.push({ label: game.i18n.localize("ODRITE.Defesa.PenalidadeDistancia"), valor: -4 });
+  }
+
+  const resultado = await rolarTesteRollUnder({
+    titulo,
+    alvo: agilidade.value,
+    atributoLabel: game.i18n.localize(ODRITE.atributos.agilidade),
+    modificadores,
+    tipoTeste: "manobra",
+    atributoChave: "agilidade",
+    // O alvo já declarou que esquiva ao clicar no card; a caixa só define a
+    // dificuldade. Desistir aqui deixaria o ataque sem desfecho.
+    obrigatorio: true,
+    actor: alvo
   });
 
-  const valor = Number(resultado);
-  if (Number.isNaN(valor)) return 0;
-  return Math.min(Math.max(valor, 0), danoMax);
+  if (resultado.sucesso) {
+    return { danoFinal: 0, resumo: game.i18n.format("ODRITE.Defesa.ResultadoEsquivarSucesso", { alvo: alvo.name }) };
+  }
+
+  const danoFinal = Math.floor(dano / 2);
+  return {
+    danoFinal,
+    resumo: game.i18n.format("ODRITE.Defesa.ResultadoEsquivarFalha", { alvo: alvo.name, dano: danoFinal })
+  };
+}
+
+/**
+ * Aparar: teste de Agilidade. Falhar significa receber o dano inteiro — ao
+ * contrário de Esquivar, não há meio-termo, e a arma nem se desgasta. No
+ * sucesso o dano é anulado, a arma perde o d4 rolado de Durabilidade e, se não
+ * quebrar, concede um contra-ataque que não gasta Manobra.
+ *
+ * O que conta como "arma" muda entre personagem (item do tipo arma) e inimigo
+ * (manobra com Durabilidade), então quem chama resolve isso e passa pronto.
+ * @param {Actor} alvo
+ * @param {Item|undefined} arma
+ * @param {number} dano Dano a sofrer se o teste falhar.
+ * @param {string} titulo Nome que aparece no card da rolagem.
+ * @param {(arma: Item) => void} [contraAtacar]
+ * @returns {Promise<{danoFinal: number, resumo: string}>}
+ */
+async function resolverAparar(alvo, arma, dano, titulo, contraAtacar) {
+  if (!arma) {
+    return {
+      danoFinal: dano,
+      resumo: game.i18n.format("ODRITE.Defesa.ResultadoApararSemArma", { alvo: alvo.name, dano })
+    };
+  }
+
+  const resultado = await rolarTesteRollUnder({
+    titulo,
+    alvo: alvo.system.atributos.agilidade.value,
+    atributoLabel: game.i18n.localize(ODRITE.atributos.agilidade),
+    modificadores: alvo._modificadoresBase("agilidade"),
+    tipoTeste: "manobra",
+    atributoChave: "agilidade",
+    // Mesma razão de Esquivar: a defesa já foi declarada no card.
+    obrigatorio: true,
+    actor: alvo
+  });
+
+  if (!resultado.sucesso) {
+    return {
+      danoFinal: dano,
+      resumo: game.i18n.format("ODRITE.Defesa.ResultadoApararFalha", { alvo: alvo.name, dano })
+    };
+  }
+
+  const desgaste = await reduzirDurabilidade(arma);
+  if (!desgaste.quebrou) contraAtacar?.(arma);
+
+  return {
+    danoFinal: 0,
+    resumo: game.i18n.format(
+      desgaste.quebrou ? "ODRITE.Defesa.ResultadoApararQuebrou" : "ODRITE.Defesa.ResultadoApararSucesso",
+      { alvo: alvo.name, durabilidade: desgaste.perdido, arma: arma.name }
+    )
+  };
+}
+
+/**
+ * Manobra ofensiva de inimigo que representa a arma empunhada: é dela que sai
+ * a Durabilidade gasta ao Aparar e o contra-ataque.
+ * @param {Actor} actor
+ * @returns {Item|undefined}
+ */
+function manobraArmaDeAparar(actor) {
+  return actor.items.find(
+    (i) => i.type === "manobra" && i.system.ofensiva && (i.system.durabilidade?.value ?? 0) > 0
+  );
 }
 
 export async function resolverDefesa(mensagem, tipo, itemId) {
@@ -337,6 +562,12 @@ export async function resolverDefesa(mensagem, tipo, itemId) {
   const alvo = fromUuidSync(pendente.alvoUuid);
   const atacante = fromUuidSync(pendente.atacanteUuid);
   if (!alvo?.isOwner) return;
+
+  // Escudo e armadura não param Essência. O prompt já nem oferece as duas
+  // opções, mas um card antigo na tela ainda teria os botões.
+  if (pendente.origem === "conjuracao" && ["bloquear", "mitigar"].includes(tipo)) {
+    return ui.notifications.warn(game.i18n.localize("ODRITE.Aviso.DefesaInvalidaConjuracao"));
+  }
 
   // Reivindica a resolução imediatamente (antes de qualquer rolagem/diálogo)
   // para evitar processar o mesmo clique duas vezes.
@@ -356,86 +587,60 @@ export async function resolverDefesa(mensagem, tipo, itemId) {
   let resumo;
 
   if (tipo === "bloquear") {
-    const escudo = alvo.items.find((i) => i.type === "escudo");
+    const escudo = equipamentoIntacto(alvo, "escudo");
     danoFinal = 0;
-    const perdido = escudo ? await reduzirDurabilidade(escudo) : 0;
-    resumo = game.i18n.format("ODRITE.Defesa.ResultadoBloquear", { alvo: alvo.name, durabilidade: perdido });
-  } else if (tipo === "aparar") {
-    // Aparar não exige teste: anula todo o dano, mas a arma perde Durabilidade
-    // igual à metade do dano anulado (arredondado para cima). Se a arma não
-    // quebrar no processo, concede um contra-ataque que não custa Manobra.
-    const arma = alvo.items.find(
-      (i) => i.type === "arma" && !CATEGORIAS_ARMAS_LEVES.includes(i.system.categoria)
-    );
-
-    danoFinal = 0;
-    const custo = Math.ceil(pendente.dano / 2);
-    let quebrou = false;
-
-    if (arma) {
-      const atualDur = arma.system.durabilidade?.value ?? 0;
-      const novaDur = Math.max(0, atualDur - custo);
-      await arma.update({ "system.durabilidade.value": novaDur });
-      quebrou = novaDur <= 0;
-    }
-
+    const desgaste = escudo ? await reduzirDurabilidade(escudo) : { perdido: 0, quebrou: false };
     resumo = game.i18n.format(
-      quebrou ? "ODRITE.Defesa.ResultadoApararQuebrou" : "ODRITE.Defesa.ResultadoApararSucesso",
-      { alvo: alvo.name, durabilidade: custo, arma: arma?.name ?? "" }
+      desgaste.quebrou ? "ODRITE.Defesa.ResultadoBloquearQuebrou" : "ODRITE.Defesa.ResultadoBloquear",
+      { alvo: alvo.name, durabilidade: desgaste.perdido, escudo: escudo?.name ?? "" }
     );
-
-    if (arma && atacante && !quebrou) {
-      alvo.rollAtaque(arma.id, atacante, { semManobra: true });
-    }
+  } else if (tipo === "aparar") {
+    ({ danoFinal, resumo } = await resolverAparar(
+      alvo, armaDeAparar(alvo), pendente.dano, game.i18n.localize("ODRITE.Defesa.Aparar"),
+      (arma) => {
+        if (atacante) alvo.rollAtaque(arma.id, atacante, { semManobra: true });
+      }
+    ));
   } else if (tipo === "esquivar") {
-    const agilidade = alvo.system.atributos.agilidade;
-    const modificadores = alvo._modificadoresBase("agilidade");
-    if (pendente.tipoAtaque === "distancia") {
-      modificadores.push({ label: game.i18n.localize("ODRITE.Defesa.PenalidadeDistancia"), valor: -4 });
-    }
-    const resultado = await rolarTesteRollUnder({
-      titulo: game.i18n.localize("ODRITE.Defesa.Esquivar"),
-      alvo: agilidade.value,
-      atributoLabel: game.i18n.localize(ODRITE.atributos.agilidade),
-      modificadores,
-      tipoTeste: "manobra",
-      atributoChave: "agilidade",
-      actor: alvo
-    });
-
-    if (resultado.sucesso) {
-      danoFinal = 0;
-      resumo = game.i18n.format("ODRITE.Defesa.ResultadoEsquivarSucesso", { alvo: alvo.name });
-    } else {
-      danoFinal = Math.floor(pendente.dano / 2);
-      resumo = game.i18n.format("ODRITE.Defesa.ResultadoEsquivarFalha", { alvo: alvo.name, dano: danoFinal });
-    }
+    ({ danoFinal, resumo } = await resolverEsquiva(
+      alvo, pendente.dano, pendente.tipoAtaque, game.i18n.localize("ODRITE.Defesa.Esquivar")
+    ));
   } else if (tipo === "mitigar") {
-    // Cada ponto de Durabilidade da armadura absorve 2 pontos de dano, então
-    // a armadura limita quanto pode ser mitigado; o excedente passa direto.
-    const armadura = alvo.items.find((i) => i.type === "armadura");
-    const durAtual = armadura?.system.durabilidade?.value ?? 0;
-    const maximoMitigavel = Math.min(pendente.dano, durAtual * 2);
+    // A armadura absorve o golpe inteiro e perde o d4 rolado de Durabilidade.
+    const armadura = equipamentoIntacto(alvo, "armadura");
 
-    if (maximoMitigavel <= 0) {
+    if (!armadura) {
       danoFinal = pendente.dano;
       resumo = game.i18n.format("ODRITE.Defesa.ResultadoMitigarSemArmadura", { alvo: alvo.name, dano: danoFinal });
     } else {
-      const mitigado = await perguntarMitigacao(maximoMitigavel);
-      danoFinal = pendente.dano - mitigado;
-      const custo = Math.ceil(mitigado / 2);
-      if (armadura && custo > 0) {
-        await armadura.update({ "system.durabilidade.value": Math.max(0, durAtual - custo) });
-      }
-      resumo = game.i18n.format("ODRITE.Defesa.ResultadoMitigar", { alvo: alvo.name, mitigado, dano: danoFinal });
+      danoFinal = 0;
+      const desgaste = await reduzirDurabilidade(armadura);
+      resumo = game.i18n.format(
+        desgaste.quebrou ? "ODRITE.Defesa.ResultadoMitigarQuebrou" : "ODRITE.Defesa.ResultadoMitigar",
+        { alvo: alvo.name, durabilidade: desgaste.perdido, armadura: armadura.name }
+      );
     }
   } else if (tipo === "manobraDefensiva") {
     const manobra = alvo.items.get(itemId);
-    danoFinal = 0;
-    resumo = game.i18n.format("ODRITE.Defesa.ResultadoManobraDefensiva", {
-      alvo: alvo.name,
-      manobra: manobra?.name ?? "?"
-    });
+    const nome = manobra?.name ?? "?";
+
+    // A manobra declara qual Manobra Defensiva do livro ela é, e daí em diante
+    // segue exatamente a mesma mecânica do personagem.
+    if (manobra?.system.tipoDefesa === "esquivar") {
+      ({ danoFinal, resumo } = await resolverEsquiva(alvo, pendente.dano, pendente.tipoAtaque, nome));
+    } else if (manobra?.system.tipoDefesa === "aparar") {
+      ({ danoFinal, resumo } = await resolverAparar(
+        alvo, manobraArmaDeAparar(alvo), pendente.dano, nome,
+        (arma) => {
+          if (atacante) alvo.rollManobra(arma.id, atacante, { semManobra: true });
+        }
+      ));
+    } else {
+      // Defesa própria da criatura (couraça reflexiva, asa que desvia): anula
+      // o dano e fica na narração do mestre.
+      danoFinal = 0;
+      resumo = game.i18n.format("ODRITE.Defesa.ResultadoManobraDefensiva", { alvo: alvo.name, manobra: nome });
+    }
   } else {
     resumo = game.i18n.format("ODRITE.Defesa.ResultadoNenhuma", { alvo: alvo.name, dano: danoFinal });
   }
@@ -452,6 +657,9 @@ export async function resolverDefesa(mensagem, tipo, itemId) {
  * Resolve um acerto comum. Os dois benefícios opcionais vêm do Dado de
  * Treinamento com resultado 1: aplicar a Propriedade da arma, ou impedir
  * que o alvo use Manobras Defensivas em reação.
+ *
+ * `origem` identifica de onde vem o dano. "conjuracao" restringe as defesas
+ * disponíveis: Essência não é aparada por escudo nem absorvida por armadura.
  */
 export async function processarAcerto({
   atacante,
@@ -460,7 +668,8 @@ export async function processarAcerto({
   tipoAtaque,
   item = null,
   aplicarPropriedadeArma = false,
-  negarDefesa = false
+  negarDefesa = false,
+  origem = ""
 }) {
   const comPropriedade = aplicarPropriedadeArma && item
     ? await aplicarPropriedade({ atacante, alvo, item, dano, tipoAtaque })
@@ -478,9 +687,9 @@ export async function processarAcerto({
     (atacante.type === "character" && alvo.type === "inimigo");
 
   if (!negarDefesa && direcaoReativa && alvoTemManobraDisponivel(alvo)) {
-    const opcoes = montarOpcoesDefesa(alvo, tipoAtaque);
+    const opcoes = montarOpcoesDefesa(alvo, tipoAtaque, origem);
     if (opcoes.length > 1) {
-      return postarPromptDefesa({ atacante, alvo, dano: danoFinal, tipoAtaque, opcoes });
+      return postarPromptDefesa({ atacante, alvo, dano: danoFinal, tipoAtaque, opcoes, origem });
     }
   }
 
@@ -599,12 +808,10 @@ async function aplicarQuebrar({ alvo }) {
   const item = await escolherItemQuebrar(alvo);
   if (!item) return { danoExtra: 0 };
 
-  const roll = await new Roll("1d4").evaluate();
-  const atual = item.system.durabilidade?.value ?? 0;
-  await item.update({ "system.durabilidade.value": Math.max(0, atual - roll.total) });
+  const desgaste = await reduzirDurabilidade(item);
 
   ChatMessage.create({
-    content: `<p>${game.i18n.format("ODRITE.Combate.Propriedade.QuebrarAplicado", { item: item.name, durabilidade: roll.total })}</p>`
+    content: `<p>${game.i18n.format("ODRITE.Combate.Propriedade.QuebrarAplicado", { item: item.name, durabilidade: desgaste.perdido })}</p>`
   });
   return { danoExtra: 0 };
 }
@@ -687,6 +894,7 @@ export async function testarResistenciaFerimento(alvo) {
     modificadores: alvo._modificadoresBase("resistencia"),
     tipoTeste: "atributo",
     atributoChave: "resistencia",
+    obrigatorio: true,
     actor: alvo
   });
 
@@ -746,6 +954,7 @@ export async function processarAcertoFatal({ atacante, alvo }) {
     modificadores: alvo._modificadoresBase("resistencia"),
     tipoTeste: "atributo",
     atributoChave: "resistencia",
+    obrigatorio: true,
     actor: alvo
   });
 
@@ -871,6 +1080,8 @@ export async function libertarSe(actor) {
     modificadores: actor._modificadoresBase(chave),
     tipoTeste: "manobra",
     atributoChave: chave,
+    // A Manobra já foi cobrada acima, então não há como voltar atrás.
+    obrigatorio: true,
     actor
   });
 

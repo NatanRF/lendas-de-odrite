@@ -32,7 +32,6 @@ export default class OdriteInimigoData extends foundry.abstract.TypeDataModel {
         influencia: attributeField(10),
         mente: attributeField(10),
         sentidos: attributeField(10),
-        habilidade: attributeField(10),
         conjuracao: attributeField(10)
       })
     };

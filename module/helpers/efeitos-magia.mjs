@@ -29,11 +29,13 @@ export function magiasAtivasComEfeito(actor, efeito) {
  * @param {Actor} actor
  * @param {Item} item
  */
-export function registrarBonusPendente(actor, item) {
+export function registrarBonusPendente(actor, item, { invertido = false } = {}) {
   return actor.setFlag("odrite", "bonusDanoPendente", {
     nome: item.name,
     formula: item.system.dano,
-    tipoAtaque: item.system.bonusTipoAtaque
+    tipoAtaque: item.system.bonusTipoAtaque,
+    // Eco 6: "bônus vira penalidade" — o valor rolado entra subtraindo.
+    invertido
   });
 }
 
@@ -65,7 +67,7 @@ export async function aplicarBonusDeDano(actor, tipoAtaque) {
     const valor = await rolarValor(b.formula, actor, {
       rotulo: game.i18n.format("ODRITE.Efeito.BonusDanoRotulo", { magia: b.nome })
     });
-    total += valor;
+    total += b.invertido ? -valor : valor;
   }
   return total;
 }

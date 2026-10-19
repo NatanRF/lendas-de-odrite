@@ -1,0 +1,292 @@
+{{!--
+  Ficha de personagem em layout A4, para impressão ou "Salvar como PDF".
+
+  Difere da ficha de tela em dois pontos: não há abas (tudo vira seção
+  corrida) e não há campo editável (tudo é texto). O contexto vem pronto de
+  apps/ficha-pdf.mjs, já localizado e com o HTML das descrições enriquecido.
+--}}
+<div class="folha">
+
+  <header class="cabecalho">
+    <img class="retrato" src="{{retrato}}" alt="">
+    <div>
+      <h1>{{nome}}</h1>
+      <p class="subtitulo">{{subtitulo}}</p>
+      <div class="identidade">
+        {{#each identidade as |campo|}}
+        <div class="campo">
+          <span class="rotulo">{{campo.rotulo}}</span>
+          <span class="valor">{{campo.valor}}</span>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </header>
+
+  {{#each alertas as |alerta|}}
+  <p class="alerta">{{alerta}}</p>
+  {{/each}}
+
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Impressao.Atributos"}}</h2>
+    <div class="atributos">
+      {{#each atributos as |atrib|}}
+      <div class="atributo">
+        <span class="nome">{{atrib.rotulo}}</span>
+        <span class="valor">{{atrib.valor}}</span>
+        <span class="alvo">1d20 ≤ {{atrib.valor}}</span>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Impressao.Estado"}}</h2>
+    <div class="estado">
+      {{#each estado as |caixa|}}
+      <div class="caixa {{#if caixa.destaque}}destaque{{/if}}">
+        <span class="rotulo">{{caixa.rotulo}}</span>
+        <span class="valor">{{caixa.valor}}</span>
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="trilha">
+      <span class="rotulo">{{localize "ODRITE.Fadiga"}}</span>
+      <span class="pips">
+        {{#each fadigaPips as |pip|}}<span class="pip {{#if pip.cheio}}cheio{{/if}}"></span>{{/each}}
+      </span>
+      <span class="legenda">{{fadigaLegenda}}</span>
+    </div>
+
+    <div class="trilha">
+      <span class="rotulo">{{localize "ODRITE.Macula.Titulo"}}</span>
+      <span class="pips">
+        {{#each maculaPips as |pip|}}<span class="pip macula {{#if pip.cheio}}cheio{{/if}}"></span>{{/each}}
+      </span>
+      <span class="legenda">{{maculaLegenda}}</span>
+    </div>
+  </section>
+
+  {{#if condicoes}}
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Condicao.Titulo"}}</h2>
+    <div class="tags">
+      {{#each condicoes as |cond|}}
+      <span class="tag {{#if cond.negativa}}ruim{{/if}}">{{cond.texto}}</span>
+      {{/each}}
+    </div>
+  </section>
+  {{/if}}
+
+  {{#if sequelas}}
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Impressao.Sequelas"}}</h2>
+    <div class="tags">
+      {{#each sequelas as |sequela|}}
+      <span class="tag ruim">{{sequela}}</span>
+      {{/each}}
+    </div>
+  </section>
+  {{/if}}
+
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Armas"}}</h2>
+    {{#if armas}}
+    <table>
+      <thead>
+        <tr>
+          <th>{{localize "ODRITE.Nome"}}</th>
+          <th>{{localize "ODRITE.TipoAtaque.Titulo"}}</th>
+          <th class="num">{{localize "ODRITE.Dano"}}</th>
+          <th>{{localize "ODRITE.Propriedade"}}</th>
+          <th class="num">{{localize "ODRITE.Alcance"}}</th>
+          <th class="num">{{localize "ODRITE.Empunhadura"}}</th>
+          <th class="num">{{localize "ODRITE.ForcaMinima"}}</th>
+          <th class="num">{{localize "ODRITE.Durabilidade"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each armas as |arma|}}
+        <tr>
+          <td class="nome">{{arma.nome}}</td>
+          <td>{{arma.tipoAtaque}}</td>
+          <td class="num">{{arma.dano}}</td>
+          <td>{{arma.propriedade}}</td>
+          <td class="num">{{arma.alcance}}</td>
+          <td class="num">{{arma.maos}}</td>
+          <td class="num">{{arma.forcaMinima}}</td>
+          <td class="num">{{arma.durabilidade}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+    <p class="vazio">{{localize "ODRITE.Impressao.SemArmas"}}</p>
+    {{/if}}
+  </section>
+
+  {{#if protecoes}}
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Impressao.Protecao"}}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>{{localize "ODRITE.Nome"}}</th>
+          <th>{{localize "ODRITE.Tipo"}}</th>
+          <th class="num">{{localize "ODRITE.Penalidade"}}</th>
+          <th class="num">{{localize "ODRITE.ForcaMinima"}}</th>
+          <th class="num">{{localize "ODRITE.Durabilidade"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each protecoes as |item|}}
+        <tr>
+          <td class="nome">{{item.nome}}</td>
+          <td>{{item.tipo}}</td>
+          <td class="num">{{item.penalidade}}</td>
+          <td class="num">{{item.forcaMinima}}</td>
+          <td class="num">{{item.durabilidade}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </section>
+  {{/if}}
+
+  {{#if proficiencias}}
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Proficiencias.Titulo"}}</h2>
+    <div class="identidade">
+      {{#each proficiencias as |campo|}}
+      <div class="campo">
+        <span class="rotulo">{{campo.rotulo}}</span>
+        <span class="valor">{{campo.valor}}</span>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+  {{/if}}
+
+  {{!-- Página 2: conjuração, habilidades, mochila e biografia. --}}
+  <section class="bloco quebra-pagina">
+    <h2>{{localize "ODRITE.Aba.Magias"}}</h2>
+    {{#if conjuracaoCampos}}
+    <div class="identidade">
+      {{#each conjuracaoCampos as |campo|}}
+      <div class="campo">
+        <span class="rotulo">{{campo.rotulo}}</span>
+        <span class="valor">{{campo.valor}}</span>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if magias}}
+    <table>
+      <thead>
+        <tr>
+          <th>{{localize "ODRITE.Nome"}}</th>
+          <th>{{localize "ODRITE.Magia.Caminho"}}</th>
+          <th class="num">{{localize "ODRITE.Alcance"}}</th>
+          <th class="num">{{localize "ODRITE.Magia.Duracao"}}</th>
+          <th class="num">{{localize "ODRITE.Dano"}}</th>
+          <th class="num">{{localize "ODRITE.Magia.Cura"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each magias as |magia|}}
+        <tr>
+          <td class="nome">{{magia.nome}}</td>
+          <td>{{magia.caminho}}</td>
+          <td class="num">{{magia.alcance}}</td>
+          <td class="num">{{magia.duracao}}</td>
+          <td class="num">{{magia.dano}}</td>
+          <td class="num">{{magia.cura}}</td>
+        </tr>
+        {{#if magia.descricao}}
+        <tr class="descricao"><td colspan="6">{{{magia.descricao}}}</td></tr>
+        {{/if}}
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+    <p class="vazio">{{localize "ODRITE.Impressao.SemMagias"}}</p>
+    {{/if}}
+  </section>
+
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Aba.Habilidades"}}</h2>
+    {{#if habilidades}}
+    <div class="colunas-2">
+      {{#each habilidades as |hab|}}
+      <div class="item-livre">
+        <div class="titulo">{{hab.nome}}</div>
+        <div class="meta">{{hab.meta}}</div>
+        <div class="texto">{{{hab.descricao}}}</div>
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="vazio">{{localize "ODRITE.Impressao.SemHabilidades"}}</p>
+    {{/if}}
+  </section>
+
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Mochila"}}</h2>
+    <div class="estado">
+      {{#each recursos as |caixa|}}
+      <div class="caixa {{#if caixa.destaque}}destaque{{/if}}">
+        <span class="rotulo">{{caixa.rotulo}}</span>
+        <span class="valor">{{caixa.valor}}</span>
+      </div>
+      {{/each}}
+    </div>
+
+    {{#if mochila}}
+    <table style="margin-top: 2mm;">
+      <thead>
+        <tr>
+          <th>{{localize "ODRITE.Nome"}}</th>
+          <th class="num">{{localize "ODRITE.Quantidade"}}</th>
+          <th class="num">{{localize "ODRITE.Preco"}}</th>
+          <th>{{localize "ODRITE.Descricao"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each mochila as |item|}}
+        <tr>
+          <td class="nome">{{item.nome}}</td>
+          <td class="num">{{item.quantidade}}</td>
+          <td class="num">{{item.preco}}</td>
+          <td>{{{item.descricao}}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+    <p class="vazio">{{localize "ODRITE.Impressao.MochilaVazia"}}</p>
+    {{/if}}
+
+    {{#if slotsEspeciais}}
+    <div class="tags" style="margin-top: 2mm;">
+      {{#each slotsEspeciais as |slot|}}
+      <span class="tag">{{slot}}</span>
+      {{/each}}
+    </div>
+    {{/if}}
+  </section>
+
+  {{#if biografia}}
+  <section class="bloco">
+    <h2>{{localize "ODRITE.Aba.Biografia"}}</h2>
+    <div class="texto">{{{biografia}}}</div>
+  </section>
+  {{/if}}
+
+  <footer class="rodape">
+    <span>{{localize "ODRITE.Impressao.Rodape"}}</span>
+    <span>{{dataExportacao}}</span>
+  </footer>
+
+</div>
