@@ -144,8 +144,9 @@ export default class OdriteCharacterData extends foundry.abstract.TypeDataModel 
     this.fadiga.drenaVitalidade = this.fadiga.estagio === "exaustao";
 
     const itens = this.parent?.items ?? [];
+    // Escudo guardado não atrapalha; só pesa quando está numa das mãos.
     this.penalidadeAgilidade = itens
-      .filter((item) => item.type === "armadura" || item.type === "escudo")
+      .filter((item) => item.type === "armadura" || (item.type === "escudo" && item.system.empunhado))
       .reduce((total, item) => total + (item.system.penalidade ?? 0), 0);
 
     this.dadoTreinamento = ODRITE.dadoTreinamentoPorNivel[this.nivelTreinamento] ?? 12;

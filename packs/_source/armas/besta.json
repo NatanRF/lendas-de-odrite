@@ -7,7 +7,7 @@
   "system": {
     "tipoAtaque": "distancia",
     "categoria": "Bestas",
-    "dano": "6",
+    "dano": "8",
     "propriedade": "Sangrar",
     "exigeRecarga": true,
     "carregada": true,

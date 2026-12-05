@@ -230,11 +230,16 @@
         {{/each}}
 
         {{#each escudos as |escudo|}}
-        <div class="cartao protecao" data-item-id="{{escudo.id}}">
+        <div class="cartao protecao {{#if escudo.system.empunhado}}empunhado{{/if}}" data-item-id="{{escudo.id}}">
           <h4>{{localize "ODRITE.Escudo"}} <a data-action="itemEdit" title="{{localize 'ODRITE.Editar'}}">✎</a> <a data-action="itemDelete" title="{{localize 'ODRITE.Remover'}}">✕</a></h4>
           <p>{{escudo.name}} — {{escudo.system.tipo}}</p>
           <label>{{localize "ODRITE.Durabilidade"}} <span>{{escudo.system.durabilidade.value}} / {{escudo.system.durabilidade.max}}</span></label>
           <label>{{localize "ODRITE.Penalidade"}} <span>-{{escudo.system.penalidade}} {{localize "ODRITE.Atributo.Agilidade"}}</span></label>
+          <div class="maos-linha">
+            {{#each escudo.maos as |mao|}}
+            <button type="button" class="botao-mao {{#if mao.ativa}}ativa{{/if}}" data-action="alternarMao" data-mao="{{mao.chave}}" aria-pressed="{{mao.ativa}}">{{mao.label}}</button>
+            {{/each}}
+          </div>
         </div>
         {{else}}
         <button type="button" class="criar-item slot-vazio" data-action="itemCreate" data-type="escudo">+ {{localize "ODRITE.Escudo"}}</button>
@@ -272,53 +277,34 @@
       </div>
 
       <div class="equipamento-linha">
-        <div class="cartao arma-slot" {{#if armaPrincipal}}data-item-id="{{armaPrincipal.id}}"{{/if}}>
-          <h4>{{localize "ODRITE.ArmaPrincipal"}}
-            {{#if armaPrincipal}}<a data-action="itemEdit" title="{{localize 'ODRITE.Editar'}}">✎</a> <a data-action="itemDelete" title="{{localize 'ODRITE.Remover'}}">✕</a>{{/if}}
-          </h4>
-          {{#if armaPrincipal}}
-          <button type="button" class="rolar-ataque" data-action="rollAtaque">{{armaPrincipal.name}}</button>
+        {{#each armas as |arma|}}
+        <div class="cartao arma-slot {{#if arma.system.empunhado}}empunhado{{/if}}" data-item-id="{{arma.id}}">
+          <h4>{{localize "ODRITE.Arma"}} <a data-action="itemEdit" title="{{localize 'ODRITE.Editar'}}">✎</a> <a data-action="itemDelete" title="{{localize 'ODRITE.Remover'}}">✕</a></h4>
+          <button type="button" class="rolar-ataque" data-action="rollAtaque">{{arma.name}}</button>
           <p class="arma-detalhes">
-            {{localize "ODRITE.Dano"}}: {{armaPrincipal.system.dano}} &nbsp;
-            {{localize "ODRITE.Propriedade"}}: {{armaPrincipal.system.propriedade}}<br>
-            {{localize "ODRITE.Alcance"}}: {{armaPrincipal.system.alcance}}<br>
-            {{localize "ODRITE.Durabilidade"}}: {{armaPrincipal.system.durabilidade.value}}/{{armaPrincipal.system.durabilidade.max}}
+            {{localize "ODRITE.Dano"}}: {{arma.system.dano}} &nbsp;
+            {{localize "ODRITE.Propriedade"}}: {{arma.system.propriedade}}<br>
+            {{localize "ODRITE.Alcance"}}: {{arma.system.alcance}} &nbsp;
+            {{localize "ODRITE.Empunhadura"}}: {{arma.system.maos}}<br>
+            {{localize "ODRITE.Durabilidade"}}: {{arma.system.durabilidade.value}}/{{arma.system.durabilidade.max}}
           </p>
-          {{#if armaPrincipal.system.exigeRecarga}}
-            {{#unless armaPrincipal.system.carregada}}
+          {{#if arma.system.exigeRecarga}}
+            {{#unless arma.system.carregada}}
             <button type="button" class="recarregar-arma" data-action="recarregarArma">{{localize "ODRITE.Combate.Recarregar"}}</button>
             {{else}}
             <span class="tag sucesso">{{localize "ODRITE.Combate.Carregada"}}</span>
             {{/unless}}
           {{/if}}
-          {{else}}
-          <button type="button" class="criar-item slot-vazio" data-action="itemCreate" data-type="arma">+ {{localize "ODRITE.ArmaPrincipal"}}</button>
-          {{/if}}
+          <div class="maos-linha">
+            {{#each arma.maos as |mao|}}
+            <button type="button" class="botao-mao {{#if mao.ativa}}ativa{{/if}}" data-action="alternarMao" data-mao="{{mao.chave}}" aria-pressed="{{mao.ativa}}">{{mao.label}}</button>
+            {{/each}}
+          </div>
         </div>
-
-        <div class="cartao arma-slot" {{#if armaSecundaria}}data-item-id="{{armaSecundaria.id}}"{{/if}}>
-          <h4>{{localize "ODRITE.ArmaSecundaria"}}
-            {{#if armaSecundaria}}<a data-action="itemEdit" title="{{localize 'ODRITE.Editar'}}">✎</a> <a data-action="itemDelete" title="{{localize 'ODRITE.Remover'}}">✕</a>{{/if}}
-          </h4>
-          {{#if armaSecundaria}}
-          <button type="button" class="rolar-ataque" data-action="rollAtaque">{{armaSecundaria.name}}</button>
-          <p class="arma-detalhes">
-            {{localize "ODRITE.Dano"}}: {{armaSecundaria.system.dano}} &nbsp;
-            {{localize "ODRITE.Propriedade"}}: {{armaSecundaria.system.propriedade}}<br>
-            {{localize "ODRITE.Alcance"}}: {{armaSecundaria.system.alcance}}<br>
-            {{localize "ODRITE.Durabilidade"}}: {{armaSecundaria.system.durabilidade.value}}/{{armaSecundaria.system.durabilidade.max}}
-          </p>
-          {{#if armaSecundaria.system.exigeRecarga}}
-            {{#unless armaSecundaria.system.carregada}}
-            <button type="button" class="recarregar-arma" data-action="recarregarArma">{{localize "ODRITE.Combate.Recarregar"}}</button>
-            {{else}}
-            <span class="tag sucesso">{{localize "ODRITE.Combate.Carregada"}}</span>
-            {{/unless}}
-          {{/if}}
-          {{else}}
-          <button type="button" class="criar-item slot-vazio" data-action="itemCreate" data-type="arma">+ {{localize "ODRITE.ArmaSecundaria"}}</button>
-          {{/if}}
-        </div>
+        {{/each}}
+        {{#each armasVazias}}
+        <button type="button" class="criar-item slot-vazio" data-action="itemCreate" data-type="arma">+ {{localize "ODRITE.Arma"}}</button>
+        {{/each}}
       </div>
     </div>
   </div>

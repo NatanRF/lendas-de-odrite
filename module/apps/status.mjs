@@ -28,23 +28,60 @@ function statusDesejados(actor) {
   return desejados;
 }
 
-/** Só os efeitos que este sistema gerencia; o resto fica intocado. */
+/**
+ * Só os efeitos que este sistema gerencia; o resto fica intocado. A lista por
+ * estado existe para achar ícones repetidos, que fichas antigas podem ter.
+ * @returns {Map<string, ActiveEffect[]>}
+ */
 function efeitosGerenciados(actor) {
   const nossos = new Map();
   for (const efeito of actor.effects) {
     for (const status of efeito.statuses) {
-      if (ODRITE.statusEffects.some((s) => s.id === status)) nossos.set(status, efeito);
+      if (!ODRITE.statusEffects.some((s) => s.id === status)) continue;
+      nossos.set(status, [...(nossos.get(status) ?? []), efeito]);
     }
   }
   return nossos;
 }
 
 /**
- * Reconcilia os ActiveEffects do ator com o estado do sistema.
+ * Os hooks chegam a todos os clientes, e cada dono do ator criaria o próprio
+ * ícone. Só um escreve: o mestre ativo ou, sem mestre, quem fez a mudança.
+ */
+function cabeAMim(userId) {
+  const mestre = game.users.activeGM;
+  return mestre ? mestre.isSelf : userId === game.userId;
+}
+
+// Sincronias em andamento, por ator.
+const filas = new Map();
+
+/**
+ * Enfileira a sincronia de um ator. Duas mudanças seguidas rodando ao mesmo
+ * tempo leriam a ficha antes de qualquer uma gravar, e as duas criariam (ou
+ * apagariam) o mesmo ícone.
+ * @param {Actor} actor
+ * @param {string} userId Quem fez a mudança.
+ */
+function agendarSincronia(actor, userId) {
+  if (!cabeAMim(userId)) return;
+
+  const fila = (filas.get(actor.uuid) ?? Promise.resolve())
+    .then(() => sincronizarStatus(actor))
+    .catch((erro) => console.error(`Lendas de Odrite | Ícones de estado de ${actor.name}:`, erro))
+    .finally(() => {
+      if (filas.get(actor.uuid) === fila) filas.delete(actor.uuid);
+    });
+  filas.set(actor.uuid, fila);
+}
+
+/**
+ * Reconcilia os ActiveEffects do ator com o estado do sistema. Chame só por
+ * `agendarSincronia`.
  * @param {Actor} actor
  */
-export async function sincronizarStatus(actor) {
-  if (!actor?.isOwner) return;
+async function sincronizarStatus(actor) {
+  if (!actor.isOwner) return;
 
   const desejados = statusDesejados(actor);
   const atuais = efeitosGerenciados(actor);
@@ -56,9 +93,10 @@ export async function sincronizarStatus(actor) {
       return { name: game.i18n.localize(def.name), img: def.img, statuses: [id] };
     });
 
+  // De um estado que vale fica um ícone só; de um que não vale, nenhum.
   const apagar = [...atuais.entries()]
-    .filter(([id]) => !desejados.has(id))
-    .map(([, efeito]) => efeito.id);
+    .flatMap(([id, efeitos]) => (desejados.has(id) ? efeitos.slice(1) : efeitos))
+    .map((efeito) => efeito.id);
 
   if (criar.length) await actor.createEmbeddedDocuments("ActiveEffect", criar);
   if (apagar.length) await actor.deleteEmbeddedDocuments("ActiveEffect", apagar);
@@ -66,14 +104,15 @@ export async function sincronizarStatus(actor) {
 
 // Condições são Itens: qualquer mexida numa delas pode mudar os ícones.
 for (const hook of ["createItem", "deleteItem", "updateItem"]) {
-  Hooks.on(hook, (item) => {
-    if (item.type === "condicao" && item.parent) sincronizarStatus(item.parent);
+  // O autor da mudança é sempre o último argumento; updateItem tem um a mais.
+  Hooks.on(hook, (item, ...args) => {
+    if (item.type === "condicao" && item.parent) agendarSincronia(item.parent, args.at(-1));
   });
 }
 
 // Morto e inconsciente vêm do próprio ator — inconsciente é derivado da
 // Vitalidade, então qualquer dano ou cura pode acendê-lo ou apagá-lo.
-Hooks.on("updateActor", (actor, changes) => {
+Hooks.on("updateActor", (actor, changes, options, userId) => {
   const mexeu = changes.system?.morto !== undefined || changes.system?.vitalidade !== undefined;
-  if (mexeu) sincronizarStatus(actor);
+  if (mexeu) agendarSincronia(actor, userId);
 });

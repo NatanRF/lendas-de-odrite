@@ -7,7 +7,7 @@
   "system": {
     "tipoAtaque": "corpoACorpo",
     "categoria": "Martelos",
-    "dano": "6",
+    "dano": "8",
     "propriedade": "Quebrar",
     "preco": 130,
     "forcaMinima": 12,

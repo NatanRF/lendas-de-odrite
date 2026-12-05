@@ -1,0 +1,417 @@
+{
+  "_id": "mq3l1lBLbjeLQvfY",
+  "_key": "!actors!mq3l1lBLbjeLQvfY",
+  "name": "Vhalgrim, a Colheita que Não Termina",
+  "type": "inimigo",
+  "img": "systems/odrite/assets/bestiario/vhalgrim.webp",
+  "system": {
+    "vitalidade": {
+      "value": 64,
+      "max": 64
+    },
+    "deslocamento": 8,
+    "manobrasPorRodada": 5,
+    "dadoTreinamento": 4,
+    "atributos": {
+      "forca": {
+        "value": 16
+      },
+      "agilidade": {
+        "value": 8
+      },
+      "resistencia": {
+        "value": 18
+      },
+      "mente": {
+        "value": 16
+      },
+      "influencia": {
+        "value": 18
+      },
+      "sentidos": {
+        "value": 16
+      },
+      "conjuracao": {
+        "value": 18
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Vhalgrim, a Colheita que Não Termina",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/odrite/assets/bestiario/vhalgrim-token.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "M7IfDcKnEBDeLmYD",
+      "name": "Braçada de espinhos",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "12",
+        "custo": 1,
+        "propriedade": "Mutilar",
+        "descricao": "Alcance: adjacente. O tronco inteiro se dobra para a frente e os galhos fecham em volta do alvo.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.M7IfDcKnEBDeLmYD"
+    },
+    {
+      "_id": "2yolrNBfCRvHYIpI",
+      "name": "Raízes que agarram",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "4",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Alcance: 6 metros. As raízes sobem pelo chão. No acerto o alvo fica <strong>Imobilizado</strong> até se libertar.<br><em>Custo: 1MC</em>",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.2yolrNBfCRvHYIpI"
+    },
+    {
+      "_id": "5mrwAZNb4UQgVcoE",
+      "name": "Sopro de brasas",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "distancia",
+        "dano": "6",
+        "custo": 2,
+        "propriedade": "",
+        "descricao": "Alcance: 10 metros. A folhagem acesa sob o manto se levanta em nuvem. Atinge <strong>todas</strong> as criaturas numa área de 4 metros; role o Acerto separadamente contra cada uma. Dano de conjuração: não pode ser Bloqueado nem Mitigado.<br><em>Custo: 2MC</em>",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": true,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.5mrwAZNb4UQgVcoE"
+    },
+    {
+      "_id": "Ip92fuhUT36sGtgI",
+      "name": "Toque da Maldição",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "6",
+        "custo": 1,
+        "propriedade": "Amaldiçoar",
+        "descricao": "Alcance: adjacente. Não é um golpe, é um encosto. Dano de conjuração: não pode ser Bloqueado nem Mitigado.<br><em>Custo: 1MC</em>",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": true,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.Ip92fuhUT36sGtgI"
+    },
+    {
+      "_id": "cv3r8BMlqyiOl6Ru",
+      "name": "Fechar os espinhos",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva própria da criatura. Os galhos se cruzam na frente do corpo e anulam todo o dano do golpe.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.cv3r8BMlqyiOl6Ru"
+    },
+    {
+      "_id": "1YIefGMgxVBAroZf",
+      "name": "Casca de espinhos",
+      "type": "armadura",
+      "img": "icons/svg/statue.svg",
+      "system": {
+        "tipo": "Casca de espinhos",
+        "preco": 0,
+        "forcaMinima": 0,
+        "penalidade": 0,
+        "durabilidade": {
+          "value": 14,
+          "max": 14
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.1YIefGMgxVBAroZf"
+    },
+    {
+      "_id": "u7Krc1LWfTlwyBH2",
+      "name": "Maldição verdadeira",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Vhalgrim é aquilo em que um hospedeiro se transforma ao acumular 5 Pontos de Mácula — não há o que amaldiçoar no que já é maldição. A propriedade Amaldiçoar não tem efeito sobre ela, e ela é imune aos próprios Pontos de Mácula.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.u7Krc1LWfTlwyBH2"
+    },
+    {
+      "_id": "NsUBYN6oHPF8Jdxw",
+      "name": "A marca chama a marca",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "A Mácula reconhece a si mesma. Os ataques de Vhalgrim contra um personagem com 1 ou 2 Pontos de Mácula são considerados Fáceis (+2); contra quem tiver 3 ou mais, Muito Fáceis (+4).<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.NsUBYN6oHPF8Jdxw"
+    },
+    {
+      "_id": "3tJVZAU7S2ubeiNa",
+      "name": "Ela se refaz",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "No início de cada turno dela, Vhalgrim recupera 4 Pontos de Vitalidade — a menos que tenha sofrido dano de fogo desde o próprio turno anterior.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.3tJVZAU7S2ubeiNa"
+    },
+    {
+      "_id": "CGAO5GqpWA0LQzj0",
+      "name": "A colheita obedece",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Lanternas Ocas e Semeadores à vista de Vhalgrim não precisam de teste para agir e nunca fogem. Enquanto ela estiver de pé, eles não podem ser dispersados por nada.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.CGAO5GqpWA0LQzj0"
+    },
+    {
+      "_id": "ZQPsMgmMKfe9EzL6",
+      "name": "Como ela luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "É o chefe final e uma unidade já é desafio difícil para um grupo de 50 de experiência. Não precisa de reforço, mas ganha muito com duas ou três Lanternas Ocas em cena — elas existem para impedir que o grupo escolha onde ficar.<br><br>A conta do combate não é a Vitalidade dela, é a Mácula do grupo. A marca chama a marca transforma cada ponto acumulado durante a aventura numa penalidade permanente aqui: um grupo que atravessou a noite inteira sem se contaminar enfrenta uma criatura difícil; um grupo que colecionou Mácula enfrenta uma que quase não erra. Essa diferença deve ser dita em voz alta na mesa.<br><br>Toque da Maldição é a manobra que define a luta. Dano baixo, mas entrega Mácula e não pode ser Bloqueado nem Mitigado — só Esquivar salva. Use nos personagens que ainda estão limpos, não nos já marcados: o objetivo não é matar, é piorar o que vem depois.<br><br>Ela se refaz obriga o grupo a resolver o enigma que a aventura vinha ensinando desde a primeira Lanterna Oca. Sem fogo, 4 Pontos por rodada tornam a luta insustentável. Com fogo, ela é só grande.<br><br>Deslocamento 8 e Agilidade 6 são as fraquezas reais. Ela é lenta e não esquiva bem. Um grupo disciplinado que mantenha distância e use alcance vence sem tomar um ponto de Mácula — e é exatamente por isso que as Raízes que agarram e as Lanternas Ocas existem."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!mq3l1lBLbjeLQvfY.ZQPsMgmMKfe9EzL6"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Herói"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

@@ -7,7 +7,7 @@
   "system": {
     "tipoAtaque": "corpoACorpo",
     "categoria": "Lanças",
-    "dano": "3",
+    "dano": "5",
     "propriedade": "Debilitar",
     "preco": 40,
     "forcaMinima": 4,

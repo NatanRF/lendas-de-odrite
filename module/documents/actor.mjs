@@ -11,6 +11,7 @@ import {
   concederIsencaoProximoAtaque,
   escolherBeneficioTreinamento,
   perguntarRefazerAtaque,
+  motivoArmaIndisponivel,
   podeUsarManobra
 } from "../helpers/combate.mjs";
 import { resolverConjuracao, ativarManutencao } from "../helpers/conjuracao.mjs";
@@ -26,8 +27,25 @@ import { MACULA_MAXIMA, modificadoresMacula } from "../helpers/macula.mjs";
 import { rolarValor } from "../helpers/formula.mjs";
 import { aplicarBonusDeDano } from "../helpers/efeitos-magia.mjs";
 import { animarAtaque } from "../helpers/animacao.mjs";
+import { desistirDasOfertas, oferecerDepoisDoAtaque } from "../apps/depois-do-ataque.mjs";
+import { usarHabilidadesDeAtaque } from "../apps/habilidades-reativas.mjs";
 
 export default class OdriteActor extends Actor {
+  /**
+   * O token de um personagem é a própria ficha: dano, Mácula e ferimentos têm
+   * de acompanhá-lo entre cenas. Inimigos seguem com uma cópia por token.
+   * @override
+   */
+  async _preCreate(data, options, user) {
+    const result = await super._preCreate(data, options, user);
+    if (result === false) return false;
+
+    // Ficha duplicada ou importada já traz a escolha de quem a fez.
+    if (this.type === "character" && data.prototypeToken?.actorLink === undefined) {
+      this.updateSource({ "prototypeToken.actorLink": true });
+    }
+  }
+
   /** @override */
   async _preUpdate(changes, options, user) {
     const result = await super._preUpdate(changes, options, user);
@@ -275,25 +293,30 @@ export default class OdriteActor extends Actor {
    * @param {boolean} [opcoes.semManobra] Não consome Manobra de Combate nem
    *   contabiliza Fadiga por repetição — usado pelo contra-ataque do Aparar
    *   e por habilidades que concedem ataques livres.
+   * @param {boolean} [opcoes.oportuno] O ataque é um Golpe Oportuno: Fácil (+2)
+   *   e contado como manobra própria, não como Atacar.
+   * @param {boolean} [opcoes.contraAtaque] Resposta a um golpe; não pode ser
+   *   respondida com outra.
+   * @param {boolean} [opcoes.semFiletar] O próprio ataque veio de Filetar, que
+   *   só rende um.
+   * @param {() => Promise<void>} [opcoes.aoConfirmar] Custo de quem concedeu o
+   *   ataque, cobrado junto com os demais.
    */
-  async rollAtaque(itemId, alvoExplicito = null, { semManobra = false } = {}) {
+  async rollAtaque(itemId, alvoExplicito = null, {
+    semManobra = false, oportuno = false, contraAtaque = false, semFiletar = false, aoConfirmar
+  } = {}) {
+    const manobra = oportuno ? "golpeOportuno" : "atacar";
     const item = this.items.get(itemId);
     if (!item || item.type !== "arma") return ui.notifications.error("Arma não encontrada.");
 
-    const tipoMunicao = item.system.tipoMunicao;
-    if (tipoMunicao && (this.system.recursos.municao[tipoMunicao] ?? 0) <= 0) {
-      return ui.notifications.warn(game.i18n.format("ODRITE.Aviso.SemMunicao", {
-        municao: game.i18n.localize(ODRITE.tiposMunicao[tipoMunicao])
-      }));
-    }
+    const impedimento = motivoArmaIndisponivel(this, item);
+    if (impedimento) return ui.notifications.warn(impedimento);
 
-    if (item.system.exigeRecarga && !item.system.carregada) {
-      return ui.notifications.warn(game.i18n.format("ODRITE.Aviso.ArmaDescarregada", { arma: item.name }));
-    }
+    const tipoMunicao = item.system.tipoMunicao;
 
     // Um alvo Imobilizado só pode gastar Manobras tentando se libertar; um
     // ataque livre (contra-ataque do Aparar) não passa por essa restrição.
-    if (!semManobra && !podeUsarManobra(this, "atacar")) return;
+    if (!semManobra && !podeUsarManobra(this, manobra)) return;
 
     const alvo = alvoExplicito ?? obterAlvo();
     if (!alvo) return;
@@ -301,7 +324,11 @@ export default class OdriteActor extends Actor {
     // Manobra e munição são cobradas só depois da caixa de dificuldade, lá
     // embaixo: desistir da rolagem não pode custar o recurso.
     const cobrarCustos = async () => {
-      if (!semManobra) await registrarUsoManobra(this, "atacar", item.system.categoria);
+      await aoConfirmar?.();
+      if (!semManobra) {
+        desistirDasOfertas(this);
+        await registrarUsoManobra(this, manobra, item.system.categoria);
+      }
       if (tipoMunicao) {
         await this.update({
           [`system.recursos.municao.${tipoMunicao}`]: this.system.recursos.municao[tipoMunicao] - 1
@@ -313,7 +340,16 @@ export default class OdriteActor extends Actor {
       await item.update({ "system.carregada": false });
     }
 
-    return this._resolverTesteAtaque(item, alvo, "ataque", cobrarCustos);
+    const golpe = await this._resolverTesteAtaque(item, alvo, "ataque", cobrarCustos, { oportuno, contraAtaque });
+
+    if (!golpe) return;
+    await oferecerDepoisDoAtaque(this, item, alvo, golpe, {
+      // Só a Manobra Atacar abre o segundo golpe: nem Golpe Oportuno, nem
+      // contra-ataque, nem o próprio segundo golpe.
+      segundoAtaque: !semManobra && !oportuno,
+      filetar: !semFiletar,
+      contraAtaque
+    });
   }
 
   /**
@@ -328,8 +364,13 @@ export default class OdriteActor extends Actor {
    *   mais o golpe gastar. Chamado só depois da caixa de dificuldade, para
    *   desistir da rolagem não custar recurso. Numa rerrolagem do Dado de
    *   Treinamento não é repassado, então o custo não é cobrado duas vezes.
+   * @param {{oportuno?: boolean, contraAtaque?: boolean, refazendo?: boolean}} [opcoes]
+   * @returns {Promise<{defesa: ChatMessage|null, causouDano: boolean}|null>} Null
+   *   quando o golpe foi cancelado ou terminou em Falha Absoluta, que encerra o
+   *   turno. `defesa` é o card à espera da resposta do alvo, se o golpe abriu
+   *   um; nesse caso o dano só se sabe depois dela.
    */
-  async _resolverTesteAtaque(item, alvo, tipoTeste, cobrarCustos = async () => {}) {
+  async _resolverTesteAtaque(item, alvo, tipoTeste, cobrarCustos = async () => {}, opcoes = {}) {
     const atributoChave = item.system.atributo;
     const atributo = this.system.atributos?.[atributoChave];
     const label = game.i18n.localize(ODRITE.atributos[atributoChave] ?? atributoChave);
@@ -344,10 +385,33 @@ export default class OdriteActor extends Actor {
     // conecta: numa errada não faz sentido rolar (e anunciar) um dano que
     // ninguém vai sofrer. O mesmo vale para os bônus de conjuração ativos —
     // um bônus de uso único não pode ser gasto num ataque que errou.
+    // Ajuste "bonusDanoArmas": soma fixa que vale só para arma empunhada, não
+    // para manobra de criatura. Nunca deixa o dano final abaixo de zero.
+    const bonusArma = ehArma ? game.settings.get("odrite", "bonusDanoArmas") : 0;
+
     const rolarDano = async () =>
-      await rolarValor(item.system.dano, this, {
+      Math.max(0, await rolarValor(item.system.dano, this, {
         rotulo: game.i18n.format("ODRITE.Formula.DanoDe", { nome: item.name })
-      }) + await aplicarBonusDeDano(this, tipoAtaque);
+      }) + bonusArma) + await aplicarBonusDeDano(this, tipoAtaque);
+
+    // Sem defesa a esperar, o golpe já teve desfecho; com ela, quem avisa é a
+    // própria resolução da defesa.
+    const { contraAtaque = false } = opcoes;
+    const avisarGolpe = () =>
+      Hooks.callAll("odrite.golpeRecebido", { alvo, atacante: this, tipoAtaque, contraAtaque });
+    const errar = () => {
+      Hooks.callAll("odrite.golpeFalhou", { alvo, atacante: this, contraAtaque });
+      return { defesa: null, causouDano: false };
+    };
+
+    const acertar = async (extras = {}) => {
+      const mensagem = await processarAcerto({
+        atacante: this, alvo, dano: await rolarDano(), tipoAtaque, origem, contraAtaque, ...extras
+      });
+      if (mensagem?.getFlag("odrite", "defesaPendente")) return { defesa: mensagem, causouDano: false };
+      avisarGolpe();
+      return { defesa: null, causouDano: !!mensagem };
+    };
 
     // Ataque adjacente contra alvo Imobilizado acerta sem teste de Acerto —
     // sem rolagem não há Acerto/Falha Absoluta nem Dado de Treinamento.
@@ -357,8 +421,9 @@ export default class OdriteActor extends Actor {
         content: `<p>${game.i18n.format("ODRITE.Condicao.AcertoAutomatico", { atacante: this.name, alvo: alvo.name })}</p>`,
         speaker: ChatMessage.getSpeaker({ actor: this })
       });
+      if (ehArma) await usarHabilidadesDeAtaque(this, alvo, item, null);
       await animarAtaque(this, item, alvo);
-      return processarAcerto({ atacante: this, alvo, dano: await rolarDano(), tipoAtaque, origem });
+      return acertar();
     }
 
     // Ataque com arma não sofre a penalidade de armadura, mas sofre Fadiga e
@@ -366,9 +431,9 @@ export default class OdriteActor extends Actor {
     const modificadores = this._modificadoresBase(atributoChave, { incluirPenalidadeArmadura: !ehArma });
 
     modificadores.push(...this._modificadoresMaestria(item));
-    modificadores.push(...modificadoresContraAlvo(alvo, tipoAtaque));
+    modificadores.push(...modificadoresContraAlvo(alvo, tipoAtaque, opcoes));
 
-    const resultado = await rolarTesteRollUnder({
+    let resultado = await rolarTesteRollUnder({
       titulo: game.i18n.format(
         ehArma ? "ODRITE.Rolagem.TesteAtaque" : "ODRITE.Rolagem.TesteManobra",
         ehArma ? { arma: item.name } : { manobra: item.name }
@@ -385,48 +450,54 @@ export default class OdriteActor extends Actor {
       actor: this
     });
 
-    // Caixa de dificuldade cancelada: nada aconteceu e nada foi cobrado.
-    if (!resultado) return;
+    // Caixa de dificuldade cancelada: nada aconteceu e nada foi cobrado. Ao
+    // refazer uma rolagem, desistir mantém o erro que já tinha acontecido.
+    if (!resultado) return opcoes.refazendo ? errar() : null;
+
+    if (ehArma) resultado = await usarHabilidadesDeAtaque(this, alvo, item, resultado);
 
     // `acertou` já cobre o Acerto Absoluto, então um ponto só basta — e fica
     // antes dos desfechos para o golpe aparecer junto da rolagem.
     if (resultado.acertou) await animarAtaque(this, item, alvo);
 
     if (resultado.acertoAbsoluto && resultado.resultadoSecundario === 1) {
-      return processarAcertoFatal({ atacante: this, alvo });
+      await processarAcertoFatal({ atacante: this, alvo });
+      avisarGolpe();
+      return { defesa: null, causouDano: true };
     }
     if (resultado.acertoAbsoluto) {
       if (ehArma) await concederIsencaoProximoAtaque(this);
-      return processarAcertoAbsoluto({ atacante: this, alvo, item, dano: await rolarDano(), tipoAtaque });
+      const dano = await processarAcertoAbsoluto({
+        atacante: this, alvo, item, dano: await rolarDano(), tipoAtaque
+      });
+      avisarGolpe();
+      return { defesa: null, causouDano: !!dano };
     }
     if (resultado.falhaAbsoluta) {
-      return processarFalhaAbsoluta(this);
+      await processarFalhaAbsoluta(this);
+      errar();
+      return null;
     }
 
     // Dado de Treinamento 1: refaz a rolagem na falha, ou concede um
     // benefício à escolha do atacante no acerto.
     if (resultado.resultadoSecundario === 1) {
       if (!resultado.acertou) {
-        if (await perguntarRefazerAtaque()) return this._resolverTesteAtaque(item, alvo, tipoTeste);
-        return;
+        if (await perguntarRefazerAtaque()) {
+          return this._resolverTesteAtaque(item, alvo, tipoTeste, undefined, { ...opcoes, refazendo: true });
+        }
+        return errar();
       }
 
       const escolha = await escolherBeneficioTreinamento(item);
-      return processarAcerto({
-        atacante: this,
-        alvo,
+      return acertar({
         item,
-        dano: await rolarDano(),
-        tipoAtaque,
-        origem,
         aplicarPropriedadeArma: escolha === "propriedade",
         negarDefesa: escolha === "negarDefesa"
       });
     }
 
-    if (resultado.acertou) {
-      await processarAcerto({ atacante: this, alvo, dano: await rolarDano(), tipoAtaque, origem });
-    }
+    return resultado.acertou ? acertar() : errar();
   }
 
   /**
@@ -518,21 +589,30 @@ export default class OdriteActor extends Actor {
    * @param {object} [opcoes]
    * @param {boolean} [opcoes.semManobra] Contra-ataque concedido por Aparar:
    *   não passa pelo porteiro nem consome Manobra de Combate.
+   * @param {boolean} [opcoes.oportuno] O ataque é um Golpe Oportuno: Fácil (+2).
+   * @param {boolean} [opcoes.contraAtaque] Resposta a um golpe; não pode ser
+   *   respondida com outra.
    */
-  async rollManobra(itemId, alvoExplicito = null, { semManobra = false } = {}) {
+  async rollManobra(itemId, alvoExplicito = null, {
+    semManobra = false, oportuno = false, contraAtaque = false
+  } = {}) {
     const item = this.items.get(itemId);
     if (!item || item.type !== "manobra") return ui.notifications.error("Manobra não encontrada.");
     if (!item.system.ofensiva) return;
-    if (!semManobra && !podeUsarManobra(this, "atacar")) return;
+
+    // Manobra de inimigo declara o próprio preço em Manobras de Combate; a
+    // Ceifa larga do Semeador custa 2, por exemplo.
+    const custo = item.system.custo ?? 1;
+    if (!semManobra && !podeUsarManobra(this, "atacar", custo)) return;
 
     const alvo = alvoExplicito ?? obterAlvo();
     if (!alvo) return;
 
     const cobrarCustos = async () => {
-      if (!semManobra) await consumirManobraInimigo(this);
+      if (!semManobra) await consumirManobraInimigo(this, custo);
     };
 
-    return this._resolverTesteAtaque(item, alvo, "manobra", cobrarCustos);
+    return this._resolverTesteAtaque(item, alvo, "manobra", cobrarCustos, { oportuno, contraAtaque });
   }
 
   /**

@@ -1,9 +1,13 @@
-import { aplicarDanoPendente, resolverDefesa } from "../helpers/combate.mjs";
+import { aplicarDanoPendente, gravarDefesa } from "../helpers/combate.mjs";
 import { processarFimTurno, processarInicioTurno } from "../helpers/turno.mjs";
 import { resolverAura } from "../helpers/efeitos-magia.mjs";
+import { viradaGravada } from "../helpers/combatentes.mjs";
+
+CONFIG.queries["odrite.gravarDefesa"] = gravarDefesa;
 
 Hooks.on("createChatMessage", (mensagem) => {
-  if (!game.user.isGM) return;
+  // Com dois mestres conectados, o dano entraria uma vez por mestre.
+  if (!game.user.isActiveGM) return;
   if (!mensagem.getFlag("odrite", "danoPendente")) return;
   aplicarDanoPendente(mensagem);
 });
@@ -20,19 +24,30 @@ function combatentesDaVirada(combat, updateData) {
   return { encerrando: combat.combatant ?? null, iniciando: combat.turns[updateData?.turn ?? 0] ?? null };
 }
 
+/**
+ * Propriedade Atrasar: quem foi atingido passa o próximo turno sem Movimentar.
+ * A rodada gravada é o que a barra de ações confere, e vence sozinha.
+ */
+async function cobrarAtraso(combat, combatant) {
+  if (!combatant?.getFlag("odrite", "atrasado")) return;
+
+  await combatant.update({
+    "flags.odrite.atrasado": false,
+    "flags.odrite.semMovimentarNaRodada": combat.round
+  });
+  ChatMessage.create({
+    content: `<p>${game.i18n.format("ODRITE.Combate.AtrasadoAviso", { alvo: combatant.actor?.name ?? combatant.name })}</p>`
+  });
+}
+
 Hooks.on("combatTurn", async (combat, updateData, updateOptions) => {
   if (!game.user.isGM) return;
 
   const { encerrando, iniciando: atual } = combatentesDaVirada(combat, updateData);
+  await viradaGravada(combat);
   if (encerrando) await processarFimTurno(encerrando);
 
-  if (atual?.getFlag("odrite", "atrasado")) {
-    await atual.unsetFlag("odrite", "atrasado");
-    ChatMessage.create({
-      content: `<p>${game.i18n.format("ODRITE.Combate.AtrasadoAviso", { alvo: atual.actor?.name ?? atual.name })}</p>`
-    });
-  }
-
+  await cobrarAtraso(combat, atual);
   if (atual) await processarInicioTurno(atual);
 });
 
@@ -49,7 +64,10 @@ Hooks.on("combatRound", async (combat, updateData) => {
   if (!game.user.isGM) return;
 
   const { encerrando, iniciando } = combatentesDaVirada(combat, updateData);
+  const gravada = viradaGravada(combat);
   if (encerrando) await processarFimTurno(encerrando);
+  await gravada;
+  await cobrarAtraso(combat, iniciando);
   if (iniciando) await processarInicioTurno(iniciando);
 });
 
@@ -71,22 +89,5 @@ Hooks.on("renderChatMessageHTML", (mensagem, html) => {
         resolverAura(mensagem);
       });
     }
-  }
-
-  const pendente = mensagem.getFlag("odrite", "defesaPendente");
-  if (!pendente || pendente.resolvida) return;
-
-  const alvo = fromUuidSync(pendente.alvoUuid);
-  const podeResponder = !!alvo?.isOwner;
-
-  for (const botao of html.querySelectorAll('[data-action="defender"]')) {
-    if (botao.dataset.wired) continue;
-    botao.dataset.wired = "true";
-
-    if (!podeResponder) {
-      botao.disabled = true;
-      continue;
-    }
-    botao.addEventListener("click", () => resolverDefesa(mensagem, botao.dataset.tipo, botao.dataset.itemId));
   }
 });

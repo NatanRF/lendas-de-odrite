@@ -1,11 +1,71 @@
 import { coletarModificadores } from "./condicoes.mjs";
 import { combatantDoAtor } from "./combatentes.mjs";
+import { gravar } from "./mestre.mjs";
 import { escolherDificuldade } from "../apps/dificuldade.mjs";
 
 const CHAT_TEMPLATE = "systems/odrite/templates/chat/roll-card.hbs";
 
 function formatarSinal(valor) {
   return valor >= 0 ? `+${valor}` : `${valor}`;
+}
+
+/**
+ * Julga os dados de um teste e publica o card.
+ * @param {object} teste O que não muda quando um dado é rolado de novo.
+ * @param {{principal: number, secundario: number|null}} dados
+ * @param {Roll[]} rolls Só os dados rolados agora, para a animação.
+ */
+async function publicarTeste(teste, { principal, secundario }, rolls) {
+  const { card, garantido, testeDeAcerto, actor } = teste;
+  const sucesso = garantido || principal <= card.alvoEfetivo;
+  const acertoAbsoluto = testeDeAcerto && principal === 1;
+  const falhaAbsoluta = testeDeAcerto && principal === 20 && !garantido;
+
+  const content = await foundry.applications.handlebars.renderTemplate(CHAT_TEMPLATE, {
+    ...card,
+    resultadoPrincipal: principal,
+    sucesso,
+    acertoAbsoluto,
+    falhaAbsoluta,
+    resultadoSecundario: secundario,
+    beneficio: secundario === 1
+  });
+
+  const chatMessage = await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content,
+    rolls,
+    sound: CONFIG.sounds.dice
+  });
+
+  return {
+    chatMessage,
+    sucesso,
+    acertoAbsoluto,
+    falhaAbsoluta,
+    acertou: testeDeAcerto ? (sucesso || acertoAbsoluto) && !falhaAbsoluta : sucesso,
+    resultadoPrincipal: principal,
+    resultadoSecundario: secundario,
+    alvoEfetivo: card.alvoEfetivo,
+    teste
+  };
+}
+
+/**
+ * Rola de novo um só dado de um teste já feito, com o mesmo Valor Alvo.
+ * @param {object} resultado Devolvido por `rolarTesteRollUnder`.
+ * @param {"principal"|"secundario"} dado
+ * @param {string} motivo Quem concedeu a rolagem, para o título do card.
+ */
+export async function rolarNovamente(resultado, dado, motivo) {
+  const { teste } = resultado;
+  const roll = await new Roll(`1d${dado === "principal" ? 20 : teste.dadoSecundarioFaces}`).evaluate();
+  const dados = { principal: resultado.resultadoPrincipal, secundario: resultado.resultadoSecundario };
+  dados[dado] = roll.total;
+
+  return publicarTeste(
+    { ...teste, card: { ...teste.card, titulo: `${motivo}: ${teste.card.titulo}` } }, dados, [roll]
+  );
 }
 
 /**
@@ -36,7 +96,7 @@ function formatarSinal(valor) {
  *   confirmada e antes do dado. É onde entra a cobrança de recursos de quem
  *   só pode pagar quando a rolagem é certa.
  * @param {Actor} options.actor
- * @returns {Promise<{chatMessage: ChatMessage, sucesso: boolean, acertoAbsoluto: boolean, falhaAbsoluta: boolean, acertou: boolean, resultadoPrincipal: number, resultadoSecundario: number|null}|null>}
+ * @returns {Promise<{chatMessage: ChatMessage, sucesso: boolean, acertoAbsoluto: boolean, falhaAbsoluta: boolean, acertou: boolean, resultadoPrincipal: number, resultadoSecundario: number|null, alvoEfetivo: number, teste: object}|null>}
  *   null quando a caixa de dificuldade foi cancelada.
  */
 export async function rolarTesteRollUnder({
@@ -82,65 +142,38 @@ export async function rolarTesteRollUnder({
   }
 
   // Daqui para baixo a rolagem é certa, então os consumíveis podem ser gastos.
-  if (debilitado) await combatant.unsetFlag("odrite", "debilitado");
+  if (debilitado) await gravar(combatant, { "flags.odrite.debilitado": false });
   if (antesDeRolar) await antesDeRolar();
 
   const penalidadeTotal = modificadoresFinais.reduce((total, mod) => total + mod.valor, 0);
   const alvoEfetivo = alvo + penalidadeTotal;
 
   const rollPrincipal = await new Roll("1d20").evaluate();
-  const resultadoPrincipal = rollPrincipal.total;
 
   // Sussurros do Pacto (Oferta 10): sucesso automático no próximo teste,
   // qualquer que seja ele — o dado ainda é rolado e exibido.
   const garantido = !!actor?.getFlag("odrite", "sucessoAutomaticoProximoTeste");
-  if (garantido) await actor.unsetFlag("odrite", "sucessoAutomaticoProximoTeste");
-
-  const sucesso = garantido || resultadoPrincipal <= alvoEfetivo;
-  const acertoAbsoluto = testeDeAcerto && resultadoPrincipal === 1;
-  const falhaAbsoluta = testeDeAcerto && resultadoPrincipal === 20 && !garantido;
+  if (garantido) await gravar(actor, { "flags.odrite.sucessoAutomaticoProximoTeste": false });
 
   const rolls = [rollPrincipal];
-  let rollSecundario = null;
-  let beneficio = false;
-
+  let secundario = null;
   if (dadoSecundarioFaces) {
-    rollSecundario = await new Roll(`1d${dadoSecundarioFaces}`).evaluate();
+    const rollSecundario = await new Roll(`1d${dadoSecundarioFaces}`).evaluate();
     rolls.push(rollSecundario);
-    beneficio = rollSecundario.total === 1;
+    secundario = rollSecundario.total;
   }
 
-  const content = await foundry.applications.handlebars.renderTemplate(CHAT_TEMPLATE, {
+  const card = {
     titulo,
     atributoLabel,
     alvo,
     modificadores: modificadoresFinais.map((mod) => ({ label: mod.label, sinal: formatarSinal(mod.valor) })),
     alvoEfetivo,
-    resultadoPrincipal,
-    sucesso,
-    acertoAbsoluto,
-    falhaAbsoluta,
-    dadoSecundarioLabel,
-    resultadoSecundario: rollSecundario?.total ?? null,
-    beneficio
-  });
-
-  const chatMessage = await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    content,
-    rolls,
-    sound: CONFIG.sounds.dice
-  });
-
-  const acertou = testeDeAcerto ? (sucesso || acertoAbsoluto) && !falhaAbsoluta : sucesso;
-
-  return {
-    chatMessage,
-    sucesso,
-    acertoAbsoluto,
-    falhaAbsoluta,
-    acertou,
-    resultadoPrincipal,
-    resultadoSecundario: rollSecundario?.total ?? null
+    dadoSecundarioLabel
   };
+  return publicarTeste(
+    { card, garantido, testeDeAcerto, dadoSecundarioFaces, actor },
+    { principal: rollPrincipal.total, secundario },
+    rolls
+  );
 }

@@ -92,7 +92,13 @@ export default class OdriteCharacterWizard extends HandlebarsApplicationMixin(Ap
   };
 
   static PARTS = {
-    form: { template: "systems/odrite/templates/apps/character-wizard.hbs" }
+    form: {
+      template: "systems/odrite/templates/apps/character-wizard.hbs",
+      // Um seletor por etapa: a rolagem se mantém ao marcar opções, mas mudar
+      // de etapa não casa com a anterior e abre no topo.
+      scrollable: ["raca", "classe", "atributos", "conjuracao", "equipamento", "revisao"]
+        .map((etapa) => `.wizard-conteudo[data-etapa="${etapa}"]`)
+    }
   };
 
   async _onRender(context, options) {

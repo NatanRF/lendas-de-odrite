@@ -7,7 +7,7 @@
   "system": {
     "tipoAtaque": "distancia",
     "categoria": "Arcos",
-    "dano": "2",
+    "dano": "4",
     "propriedade": "Atrasar",
     "preco": 10,
     "forcaMinima": 0,

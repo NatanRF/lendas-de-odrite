@@ -654,6 +654,43 @@
   margin-bottom: 10px;
 }
 
+/* Mãos: em qual delas a arma ou o escudo está */
+.odrite .cartao.empunhado {
+  border-color: var(--odrite-gold);
+}
+
+.odrite .maos-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.odrite .botao-mao {
+  flex: 1;
+  min-height: 26px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--odrite-text-dim);
+  border: 1px solid var(--odrite-border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  transition: background 0.1s ease, box-shadow 0.1s ease;
+}
+
+.odrite .botao-mao:hover {
+  border-color: var(--odrite-border-strong);
+  box-shadow: 0 0 6px rgba(212, 175, 106, 0.5);
+}
+
+.odrite .botao-mao.ativa {
+  background: var(--odrite-gold);
+  border-color: var(--odrite-gold);
+  color: #1a0f0f;
+  font-weight: bold;
+}
+
 .odrite .arma-detalhes {
   margin: 4px 0 0;
   font-size: 0.78rem;
@@ -937,33 +974,7 @@ textarea[name="system.descricao"] {
   padding: 3px 0;
 }
 
-.odrite.chat-card.defesa-prompt .defesa-botoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
-}
-
-.odrite.chat-card.defesa-prompt .defesa-botoes button {
-  background: linear-gradient(180deg, var(--odrite-red-bright) 0%, var(--odrite-red) 100%);
-  color: var(--odrite-gold);
-  border: 1px solid var(--odrite-border-strong);
-  border-radius: 4px;
-  padding: 4px 10px;
-  font-weight: bold;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: box-shadow 0.15s ease;
-}
-
-.odrite.chat-card.defesa-prompt .defesa-botoes button:hover:not(:disabled) {
-  box-shadow: 0 0 10px rgba(212, 175, 106, 0.5);
-}
-
-.odrite.chat-card.defesa-prompt .defesa-botoes button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
+.odrite.chat-card .defesa-espera { font-style: italic; opacity: 0.75; }
 
 .odrite.chat-card .tag.sucesso { background: var(--odrite-success); color: #0d1f0e; }
 .odrite.chat-card .tag.falha { background: var(--odrite-fail); color: #2a0a06; }
@@ -2126,3 +2137,366 @@ textarea[name="system.descricao"] {
   font-size: 1.1rem;
   margin-left: 4px;
 }
+
+/* ------------------------------------------------- barra de ações */
+
+.ob-barra {
+  --ob-poco: #0c0708;
+  position: relative;
+  flex: none;
+  max-width: 100%;
+  margin: 0 0 10px;
+  color: var(--odrite-text);
+  font-family: "Signika", sans-serif;
+  font-size: 13px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.ob-barra button {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  cursor: var(--cursor-pointer, pointer);
+  transition: none;
+}
+
+.ob-barra button:disabled { cursor: default; opacity: 1; }
+.ob-barra button:focus-visible { outline: 2px solid var(--odrite-gold); outline-offset: 1px; }
+.ob-barra img { border: 0; }
+
+.ob-corpo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--odrite-gold-dim);
+  border-radius: 6px;
+  background: rgba(20, 13, 14, 0.95);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  pointer-events: all;
+}
+
+/* Condições e Manobras, acima da barra */
+.ob-topo { display: flex; align-items: flex-end; min-height: 30px; margin: 0 8px 6px; }
+
+.ob-condicoes { position: absolute; display: flex; gap: 4px; }
+.ob-barra .ob-condicoes button {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  border: 1px solid var(--odrite-red-bright);
+  border-radius: 4px;
+  background: rgba(20, 13, 14, 0.95);
+  pointer-events: all;
+}
+.ob-condicoes img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.ob-manobras {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto;
+  padding: 6px 14px;
+  border: 1px solid var(--odrite-border);
+  border-radius: 14px;
+  background: rgba(20, 13, 14, 0.95);
+  pointer-events: all;
+}
+.ob-barra .ob-losango {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--odrite-gold);
+  background: var(--odrite-gold);
+  transform: rotate(45deg);
+}
+.ob-barra .ob-livre { border-color: #7fb6cf; background: #7fb6cf; }
+.ob-barra .ob-losango.ob-gasta { background: transparent; opacity: 0.55; }
+
+/* Personagem */
+.ob-barra .ob-retrato {
+  flex: none;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
+  border: 2px solid var(--odrite-border-strong);
+  border-radius: 50%;
+  background: var(--ob-poco);
+}
+.ob-retrato img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ob-retrato:hover img { filter: brightness(1.15); }
+
+.ob-dados { display: flex; flex: none; flex-direction: column; gap: 5px; width: 160px; }
+.ob-nome {
+  overflow: hidden;
+  color: var(--odrite-gold);
+  font-family: var(--odrite-font-display);
+  font-size: 19px;
+  font-weight: bold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ob-barra .ob-medidor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 22px;
+  padding: 0 7px;
+  overflow: hidden;
+  border: 1px solid var(--odrite-border);
+  border-radius: 3px;
+  background: var(--ob-poco);
+  text-shadow: 0 1px 2px #000, 0 0 3px #000;
+}
+.ob-barra .ob-medidor:hover { border-color: var(--odrite-gold); }
+.ob-medidor > .ob-cheio { position: absolute; inset: 0 auto 0 0; background: #8f1f29; }
+.ob-rotulo, .ob-valor { position: relative; }
+.ob-valor { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.ob-gomos { position: absolute; inset: 0; display: flex; gap: 1px; }
+.ob-gomos > span { flex: 1; background: rgba(233, 224, 207, 0.07); }
+.ob-gomos > .ob-cheio { background: #6f6a3a; }
+.ob-penalidade2 .ob-gomos > .ob-cheio { background: #8a6420; }
+.ob-penalidade4 .ob-gomos > .ob-cheio { background: #96481c; }
+.ob-exaustao .ob-gomos > .ob-cheio { background: #962018; }
+.ob-gomos > .ob-perdido { background: #000; }
+
+.ob-barra .ob-campo {
+  width: 100%;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--odrite-gold);
+  border-radius: 3px;
+  background: var(--ob-poco);
+  color: var(--odrite-text);
+  font: inherit;
+  text-align: right;
+}
+
+.ob-macula { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; color: var(--odrite-text-dim); }
+.ob-macula-pontos { display: flex; gap: 5px; }
+.ob-macula-pontos > span { width: 11px; height: 11px; border: 1px solid #8a5a8a; border-radius: 50%; }
+.ob-macula-pontos > .ob-cheio { background: #9a459a; }
+
+/* Mãos */
+.ob-maos { display: flex; flex: none; gap: 8px; padding: 0 12px; border: solid var(--odrite-border); border-width: 0 1px; }
+.ob-mao { width: calc(var(--ob-casa) + 12px); color: var(--odrite-text-dim); font-size: 11px; text-align: center; }
+.ob-mao .ob-casa { margin-bottom: 4px; }
+.ob-mao .ob-botao { height: calc(var(--ob-casa) + 12px); }
+
+/* Abas e grade */
+.ob-painel {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  width: calc(var(--ob-casa) * 8 + 56px);
+  min-width: 0;
+}
+.ob-abas { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.ob-barra .ob-abas button {
+  padding: 0 0 3px;
+  border-bottom: 2px solid transparent;
+  color: var(--odrite-text-dim);
+  white-space: nowrap;
+}
+.ob-barra .ob-abas button:hover { color: var(--odrite-text); }
+.ob-barra .ob-abas .ob-aba-ativa { border-color: var(--odrite-gold); color: var(--odrite-text); }
+
+.ob-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--ob-casa));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 6px;
+  height: calc(var(--ob-casa) * 2 + 10px);
+  padding: 2px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--odrite-gold-dim) transparent;
+}
+
+.ob-casa { position: relative; min-width: 0; }
+.ob-barra .ob-botao {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--ob-casa);
+  overflow: hidden;
+  border: 1px solid var(--odrite-border);
+  border-radius: 4px;
+  background: var(--ob-poco);
+}
+.ob-barra .ob-botao:hover { border-color: var(--odrite-gold); }
+.ob-botao:active { transform: translateY(1px); }
+.ob-botao img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.ob-botao > i { color: var(--odrite-gold); font-size: calc(var(--ob-casa) * 0.42); }
+.ob-botao > .ob-sobre { position: absolute; text-shadow: 0 0 6px #000, 0 0 6px #000; }
+
+/* Imagem genérica: encolhe para o nome caber embaixo. */
+.ob-barra .ob-com-legenda { grid-template-rows: 1fr auto; padding: 4px 2px 3px; }
+.ob-com-legenda > i { font-size: calc(var(--ob-casa) * 0.3); }
+.ob-legenda {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--odrite-text);
+  font-size: 10px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.ob-numero { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ob-selo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 1px 4px;
+  overflow: hidden;
+  border-radius: 4px 0 0;
+  background: rgba(12, 7, 8, 0.9);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.ob-com-legenda .ob-selo { top: 0; bottom: auto; border-radius: 0 0 0 4px; }
+
+.ob-apagado img, .ob-apagado > i, .ob-apagado .ob-legenda { opacity: 0.5; }
+.ob-apagado:hover > * { opacity: 1; }
+.ob-impedido > * { opacity: 0.35; filter: grayscale(1); }
+.ob-barra .ob-em-efeito { border-color: #7fb6cf; box-shadow: inset 0 0 8px rgba(127, 182, 207, 0.6); }
+.ob-barra .ob-urgente { border-color: var(--odrite-red-bright); background: #33090e; }
+
+/* Escolha de mão e guardar: aparecem sobre o botão. */
+.ob-extras { position: absolute; top: 1px; right: 1px; left: 1px; display: none; justify-content: space-between; pointer-events: none; }
+.ob-casa:hover .ob-extras, .ob-casa:focus-within .ob-extras { display: flex; }
+.ob-barra .ob-extras button {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: rgba(12, 7, 8, 0.92);
+  font-size: 11px;
+  pointer-events: all;
+}
+.ob-barra .ob-extras button:only-child { margin-left: auto; }
+.ob-barra .ob-extras button:hover { background: var(--odrite-gold); color: #1c1315; }
+
+/* Turno e recolher */
+.ob-barra .ob-turno {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  gap: 6px;
+  width: 84px;
+  padding: 12px 6px;
+  border-radius: 4px;
+  background: var(--odrite-gold);
+  color: #1c1315;
+  font-weight: 600;
+}
+.ob-barra .ob-turno:hover { background: #e6c88a; }
+.ob-turno i { font-size: 18px; }
+
+.ob-barra .ob-recolher {
+  position: absolute;
+  top: -1px;
+  right: 14px;
+  width: 30px;
+  height: 18px;
+  border: 1px solid var(--odrite-gold-dim);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: rgba(20, 13, 14, 0.95);
+  color: var(--odrite-text-dim);
+  font-size: 10px;
+  transform: translateY(-100%);
+}
+.ob-barra .ob-recolher:hover { color: var(--odrite-text); }
+
+.ob-recolhida .ob-corpo { padding: 8px 12px; }
+
+/* Dica ao passar o mouse */
+.ob-dica { max-width: 320px; text-align: left; }
+.ob-dica strong { display: block; font-size: 15px; }
+.ob-dica em { display: block; margin-bottom: 4px; font-style: normal; opacity: 0.75; }
+.ob-dica p { margin: 0 0 4px; }
+.ob-dica small { display: block; margin-top: 6px; color: #d4af6a; font-size: 12px; }
+.ob-dica .ob-motivo { margin-top: 6px; color: #ff9a8f; }
+
+/* Mantém o lugar da barra de macros: outros módulos usam a posição dela. */
+body.ob-sem-macros #hotbar { height: 0; margin: 0 0 6px; overflow: hidden; visibility: hidden; }
+body.ob-sem-macros #hotbar * { pointer-events: none; }
+
+@media (max-width: 1500px) {
+  .ob-corpo { gap: 9px; }
+  .ob-dados { width: 136px; }
+  .ob-maos { padding: 0 8px; }
+  .ob-barra .ob-retrato { width: 76px; height: 76px; }
+}
+
+/* ---------------------------------------------- janela de reação */
+
+.janela-reacao .window-content { padding: 14px; }
+.janela-reacao p { margin: 0; }
+.reacao-corpo { display: flex; flex-direction: column; gap: 8px; }
+.reacao-golpe { font-size: 1rem; font-weight: 600; text-wrap: balance; }
+.reacao-custo, .reacao-prazo { color: var(--odrite-text-dim); font-size: 0.8rem; }
+.reacao-prazo { text-align: right; font-variant-numeric: tabular-nums; }
+
+.reacao-tempo {
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--odrite-border);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.4);
+}
+.reacao-tempo span {
+  display: block;
+  height: 100%;
+  background: var(--odrite-success);
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
+.reacao-tempo.reacao-acabando span { background: var(--odrite-red-bright); }
+
+.reacao-opcoes { display: flex; flex-direction: column; gap: 6px; }
+.janela-reacao .reacao-opcao {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  height: auto;
+  min-height: 46px;
+  padding: 7px 12px;
+  border: 1px solid var(--odrite-border);
+  border-radius: 4px;
+  background: var(--odrite-panel-solid);
+  color: var(--odrite-text);
+  text-align: left;
+  white-space: normal;
+}
+.janela-reacao .reacao-opcao:hover, .janela-reacao .reacao-opcao:focus-visible {
+  border-color: var(--odrite-gold);
+  background: #33191d;
+}
+.reacao-opcao > i { flex: none; width: 22px; color: var(--odrite-gold); font-size: 18px; text-align: center; }
+.reacao-rotulos { display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
+.reacao-rotulos small { color: var(--odrite-text-dim); font-size: 0.78rem; }
+.janela-reacao .reacao-nenhuma { background: transparent; }
+.reacao-nenhuma > i { color: var(--odrite-text-dim); }

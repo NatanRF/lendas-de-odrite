@@ -24,7 +24,10 @@ export default class OdriteInimigoSheet extends HandlebarsApplicationMixin(Actor
   };
 
   static PARTS = {
-    form: { template: "systems/odrite/templates/actor/inimigo-sheet.hbs" }
+    form: {
+      template: "systems/odrite/templates/actor/inimigo-sheet.hbs",
+      scrollable: [".corpo-ficha-inimigo"]
+    }
   };
 
   async _prepareContext(options) {

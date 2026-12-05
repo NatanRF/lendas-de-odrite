@@ -1,3 +1,22 @@
-2026/10/18-21:59:11.472 686c Recovering log #177
-2026/10/18-21:59:11.476 686c Delete type=0 #177
-2026/10/18-21:59:11.478 686c Delete type=3 #176
+2026/11/02-22:40:01.816 5bb8 Recovering log #254
+2026/11/02-22:40:01.822 5bb8 Delete type=0 #254
+2026/11/02-22:40:01.822 5bb8 Delete type=3 #253
+2026/11/02-22:40:01.838 592c Level-0 table #258: started
+2026/11/02-22:40:01.842 592c Level-0 table #258: 43315 bytes OK
+2026/11/02-22:40:01.844 592c Delete type=0 #256
+2026/11/02-22:40:01.845 592c Manual compaction at level-0 from '!actors!8jY03OMVO04blxSO' @ 72057594037927935 : 1 .. '!actors.items!sEykfFUbXCX1PwSR.fpkMLncxiDjqhs5r' @ 0 : 0; will stop at '!actors.items!sEykfFUbXCX1PwSR.fpkMLncxiDjqhs5r' @ 2576 : 1
+2026/11/02-22:40:01.845 592c Compacting 2@0 + 0@1 files
+2026/11/02-22:40:01.849 592c Generated table #259@0: 128 keys, 43315 bytes
+2026/11/02-22:40:01.849 592c Compacted 2@0 + 0@1 files => 43315 bytes
+2026/11/02-22:40:01.850 592c compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/02-22:40:01.850 592c Delete type=2 #251
+2026/11/02-22:40:01.850 592c Delete type=2 #258
+2026/11/02-22:40:01.850 592c Manual compaction at level-0 from '!actors.items!sEykfFUbXCX1PwSR.fpkMLncxiDjqhs5r' @ 2576 : 1 .. '!actors.items!sEykfFUbXCX1PwSR.fpkMLncxiDjqhs5r' @ 0 : 0; will stop at (end)
+2026/11/02-22:40:01.850 592c Manual compaction at level-1 from '!actors!8jY03OMVO04blxSO' @ 72057594037927935 : 1 .. '!actors.items!sEykfFUbXCX1PwSR.fpkMLncxiDjqhs5r' @ 0 : 0; will stop at '!actors.items!sEykfFUbXCX1PwSR.fpkMLncxiDjqhs5r' @ 2644 : 1
+2026/11/02-22:40:01.850 592c Compacting 1@1 + 1@2 files
+2026/11/02-22:40:01.854 592c Generated table #260@1: 128 keys, 43315 bytes
+2026/11/02-22:40:01.854 592c Compacted 1@1 + 1@2 files => 43315 bytes
+2026/11/02-22:40:01.855 592c compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/11/02-22:40:01.855 592c Delete type=2 #245
+2026/11/02-22:40:01.855 592c Delete type=2 #259
+2026/11/02-22:40:01.855 592c Manual compaction at level-1 from '!actors.items!sEykfFUbXCX1PwSR.fpkMLncxiDjqhs5r' @ 2644 : 1 .. '!actors.items!sEykfFUbXCX1PwSR.fpkMLncxiDjqhs5r' @ 0 : 0; will stop at (end)

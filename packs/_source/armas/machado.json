@@ -7,7 +7,7 @@
   "system": {
     "tipoAtaque": "corpoACorpo",
     "categoria": "Machados",
-    "dano": "4",
+    "dano": "6",
     "propriedade": "Mutilar",
     "preco": 20,
     "forcaMinima": 6,

@@ -93,11 +93,12 @@ function obterPainel() {
   return painel;
 }
 
-Hooks.on("controlToken", () => {
+// O painel é uma das opções do ajuste; a outra é a barra de barra-acoes.mjs.
+function atualizarPainel() {
   const selecionados = canvas.tokens?.controlled ?? [];
   const app = obterPainel();
 
-  if (!selecionados.length) {
+  if (!selecionados.length || game.settings.get("odrite", "atalhosToken") !== "painel") {
     if (app.rendered) app.close();
     return;
   }
@@ -110,7 +111,10 @@ Hooks.on("controlToken", () => {
 
   app.actor = alvo.actor;
   app.render(true);
-});
+}
+
+Hooks.on("controlToken", atualizarPainel);
+Hooks.on("odriteAtalhosToken", atualizarPainel);
 
 function atualizarSeAtorAtual(actorId) {
   if (painel?.rendered && painel.actor?.id === actorId) painel.render();

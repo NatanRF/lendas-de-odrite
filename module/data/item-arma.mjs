@@ -1,5 +1,6 @@
 import { ODRITE } from "../config.mjs";
 import { campoFormula, migrarNumeroParaFormula } from "../helpers/formula.mjs";
+import { ESTADOS_EMPUNHADO } from "../helpers/maos.mjs";
 
 const { SchemaField, NumberField, StringField, BooleanField } = foundry.data.fields;
 
@@ -34,6 +35,8 @@ export default class OdriteArmaData extends foundry.abstract.TypeDataModel {
         choices: ODRITE.empunhaduras,
         initial: "1 mão"
       }),
+      // Em que mão a arma está agora; vazio é guardada.
+      empunhado: new StringField({ initial: "", blank: true, choices: ESTADOS_EMPUNHADO }),
       durabilidade: new SchemaField({
         value: new NumberField({ required: true, integer: true, min: 0, initial: 6 }),
         max: new NumberField({ required: true, integer: true, min: 0, initial: 6 })
@@ -48,6 +51,28 @@ export default class OdriteArmaData extends foundry.abstract.TypeDataModel {
   static migrateData(source) {
     migrarNumeroParaFormula(source, "dano");
     return super.migrateData(source);
+  }
+
+  /**
+   * Item que chega a uma ficha chega guardado: a cópia de uma arma empunhada
+   * por outro personagem disputaria a mão com o que o dono novo já segura.
+   * @override
+   */
+  async _preCreate(data, options, user) {
+    const result = await super._preCreate(data, options, user);
+    if (result === false) return false;
+    if (this.empunhado) this.parent.updateSource({ "system.empunhado": "" });
+  }
+
+  /**
+   * Mudar quantas mãos a arma exige invalida a pegada atual.
+   * @override
+   */
+  async _preUpdate(changes, options, user) {
+    const result = await super._preUpdate(changes, options, user);
+    if (result === false) return false;
+    const maos = changes.system?.maos;
+    if (maos !== undefined && maos !== this.maos && this.empunhado) changes.system.empunhado = "";
   }
 
   prepareDerivedData() {

@@ -58,6 +58,13 @@ export default class OdriteManobraData extends foundry.abstract.TypeDataModel {
 
   prepareDerivedData() {
     super.prepareDerivedData();
-    this.atributo = ODRITE.atributoPorTipoAtaque[this.tipoAtaque] ?? "forca";
+
+    // Manobra que é conjuração travestida de ataque rola sob Conjuração, não
+    // sob o atributo físico do alcance. Sem isso o atributo de Conjuração de
+    // um inimigo conjurador não servia para nada: o Abridor de Portais tinha
+    // Conjuração 16 e acertava a Lança da fenda com a Agilidade 10.
+    this.atributo = this.danoDeConjuracao
+      ? "conjuracao"
+      : ODRITE.atributoPorTipoAtaque[this.tipoAtaque] ?? "forca";
   }
 }

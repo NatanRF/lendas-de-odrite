@@ -1,0 +1,417 @@
+{
+  "_id": "h3IR296XiNAkxqMm",
+  "_key": "!actors!h3IR296XiNAkxqMm",
+  "name": "O Semeador, Pai das Lanternas",
+  "type": "inimigo",
+  "img": "systems/odrite/assets/bestiario/o-semeador.webp",
+  "system": {
+    "vitalidade": {
+      "value": 48,
+      "max": 48
+    },
+    "deslocamento": 10,
+    "manobrasPorRodada": 4,
+    "dadoTreinamento": 6,
+    "atributos": {
+      "forca": {
+        "value": 14
+      },
+      "agilidade": {
+        "value": 12
+      },
+      "resistencia": {
+        "value": 16
+      },
+      "mente": {
+        "value": 6
+      },
+      "influencia": {
+        "value": 10
+      },
+      "sentidos": {
+        "value": 14
+      },
+      "conjuracao": {
+        "value": 8
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "O Semeador, Pai das Lanternas",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/odrite/assets/bestiario/o-semeador-token.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "3aPvU2Y1TWiZkXLk",
+      "name": "Foices gêmeas",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "8",
+        "custo": 1,
+        "propriedade": "Mutilar",
+        "descricao": "Alcance: adjacente. As duas lâminas descem juntas, uma de cada lado, e o alvo não tem para onde sair.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 12,
+          "max": 12
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.3aPvU2Y1TWiZkXLk"
+    },
+    {
+      "_id": "i2GpC6d1e4SaQwCb",
+      "name": "Ceifa larga",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "5",
+        "custo": 2,
+        "propriedade": "Derrubar",
+        "descricao": "Alcance: adjacente. Um giro rasante que atinge <strong>todas</strong> as criaturas adjacentes ao Semeador. Role o Acerto separadamente contra cada uma.<br><em>Custo: 2MC</em>",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.i2GpC6d1e4SaQwCb"
+    },
+    {
+      "_id": "ERs2K1eAc8kPNBeo",
+      "name": "Arrancar uma cabeça",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "distancia",
+        "dano": "5",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "Alcance: 12 metros. O Semeador arranca uma abóbora das próprias costas e a lança. Onde ela cair, acertando ou não, levanta-se uma <strong>Lanterna Oca</strong> na rodada seguinte.<br><em>Custo: 1MC — consome uma das abóboras</em>",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.ERs2K1eAc8kPNBeo"
+    },
+    {
+      "_id": "AOTz8THlfxGc479t",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.AOTz8THlfxGc479t"
+    },
+    {
+      "_id": "u6IRplxxcyxi2PaS",
+      "name": "Aparar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: na falha sofre o dano inteiro; no sucesso anula o dano e a arma perde d4 de Durabilidade. Se não quebrar, contra-ataca sem gastar Manobra. Só contra ataque corpo a corpo.",
+        "sorteio": 0,
+        "tipoDefesa": "aparar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.u6IRplxxcyxi2PaS"
+    },
+    {
+      "_id": "Y9GqmgNXcbFnGFrF",
+      "name": "Casca endurecida",
+      "type": "armadura",
+      "img": "icons/svg/statue.svg",
+      "system": {
+        "tipo": "Casca endurecida",
+        "preco": 0,
+        "forcaMinima": 0,
+        "penalidade": 1,
+        "durabilidade": {
+          "value": 10,
+          "max": 10
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.Y9GqmgNXcbFnGFrF"
+    },
+    {
+      "_id": "vvBEO6tySlO2hHLw",
+      "name": "Colheita nas costas",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "O Semeador entra em cena com 6 abóboras. Cada uso de Arrancar uma cabeça gasta uma. Sem nenhuma restante, a manobra deixa de estar disponível e ele perde Cabeças que vigiam.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.vvBEO6tySlO2hHLw"
+    },
+    {
+      "_id": "hloHtmasuaEZX0At",
+      "name": "Cabeças que vigiam",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "As abóboras olham em todas as direções. O Semeador não pode ser surpreendido por Emboscada e ignora a penalidade de atacar um alvo que não esteja vendo.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.hloHtmasuaEZX0At"
+    },
+    {
+      "_id": "bjSEeBYhGfJz6Vpy",
+      "name": "Madeira no lugar de carne",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "O corpo não sente o que deveria doer. As propriedades Debilitar e Atrasar não têm efeito sobre o Semeador.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.bjSEeBYhGfJz6Vpy"
+    },
+    {
+      "_id": "YKsqSRESzT1YncaC",
+      "name": "A última colheita",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Ao ser reduzido a 0 Pontos de Vitalidade, todas as abóboras que ainda estiverem nas costas dele caem e se levantam como Lanternas Ocas no início da rodada seguinte.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.YKsqSRESzT1YncaC"
+    },
+    {
+      "_id": "zh4qu7l5q1VLcUVU",
+      "name": "Como ele luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Um Semeador sozinho é desafio equilibrado para um grupo de 50 de experiência: a luta dura três ou quatro rodadas e alguém vai cair se insistir em trocar golpes de frente. Não precisa de capangas — ele fabrica os próprios.<br><br>A decisão do combate é quando usar Arrancar uma cabeça. Cada arremesso tira dano da rodada e devolve uma Lanterna Oca no lugar, então jogue como quem compra tempo: use quando o grupo estiver organizado, para quebrar a formação, e não quando ele estiver perdendo.<br><br>Ceifa larga custa 2MC e só vale a pena com dois ou mais adjacentes. O grupo aprende rápido a se espalhar, e é exatamente aí que as Lanternas Ocas ficam perigosas, porque elas chegam onde o grupo se espalhou.<br><br>A última colheita existe para o combate não acabar com o golpe final. Quanto mais o grupo demora, menos abóboras sobram para cair — matar rápido é pior do que matar devagar, e essa é a lição que a mesa leva.<br><br>Madeira no lugar de carne fecha as duas saídas fáceis: quem contava com Debilitar ou Atrasar para controlá-lo precisa de outro plano."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!h3IR296XiNAkxqMm.zh4qu7l5q1VLcUVU"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Herói"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

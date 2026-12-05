@@ -1,5 +1,6 @@
 import { ODRITE } from "./config.mjs";
 import OdriteActor from "./documents/actor.mjs";
+import OdriteCombat from "./documents/combat.mjs";
 import OdriteCharacterData from "./data/actor-character.mjs";
 import OdriteInimigoData from "./data/actor-inimigo.mjs";
 import OdriteArmaData from "./data/item-arma.mjs";
@@ -19,7 +20,9 @@ import { emboscarSelecao } from "./helpers/emboscada.mjs";
 import { exportarFichaPDF, montarDocumentoImpressao } from "./apps/ficha-pdf.mjs";
 import "./apps/combat-tracker.mjs";
 import "./apps/quick-actions.mjs";
+import "./apps/barra-acoes.mjs";
 import "./apps/combate.mjs";
+import "./apps/reacao.mjs";
 import "./apps/conjuracao.mjs";
 import "./apps/condicoes.mjs";
 import "./apps/municao.mjs";
@@ -34,8 +37,34 @@ Hooks.once("init", () => {
   game.odrite = { ODRITE, emboscarSelecao, exportarFichaPDF, montarDocumentoImpressao };
   CONFIG.ODRITE = ODRITE;
 
+  // Regra em teste na mesa: repetir a mesma Manobra na rodada custava 1 Ponto
+  // de Fadiga a partir do segundo uso. Vira ajuste em vez de código removido
+  // para a decisão poder ser revertida sem nova versão do sistema.
+  // Soma fixa ao dano de toda arma, aplicada no golpe. O +2 que estava em
+  // teste aqui passou a ser gravado na própria arma (migração 9), então o
+  // padrão é zero: deixar 2 somaria em cima do valor que já está na ficha.
+  // Fica registrado para o próximo ajuste de equilíbrio ser um campo só.
+  game.settings.register("odrite", "bonusDanoArmas", {
+    name: "ODRITE.Ajuste.BonusDanoArmas.Nome",
+    hint: "ODRITE.Ajuste.BonusDanoArmas.Dica",
+    scope: "world",
+    config: true,
+    type: Number,
+    default: 0
+  });
+
+  game.settings.register("odrite", "fadigaPorRepeticao", {
+    name: "ODRITE.Ajuste.FadigaRepeticao.Nome",
+    hint: "ODRITE.Ajuste.FadigaRepeticao.Dica",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false
+  });
+
 
   CONFIG.Actor.documentClass = OdriteActor;
+  CONFIG.Combat.documentClass = OdriteCombat;
 
   // Troca os 34 estados padrão do Foundry pelos do sistema. "morto" também
   // passa a marcar o combatente como derrotado no rastreador.

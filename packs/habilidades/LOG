@@ -1,3 +1,14 @@
-2026/10/18-21:59:11.398 8bec Recovering log #480
-2026/10/18-21:59:11.403 8bec Delete type=0 #480
-2026/10/18-21:59:11.404 8bec Delete type=3 #479
+2026/11/02-22:40:01.961 5270 Recovering log #536
+2026/11/02-22:40:01.966 5270 Delete type=0 #536
+2026/11/02-22:40:01.966 5270 Delete type=3 #535
+2026/11/02-22:40:02.078 592c Level-0 table #540: started
+2026/11/02-22:40:02.081 592c Level-0 table #540: 16789 bytes OK
+2026/11/02-22:40:02.083 592c Delete type=0 #538
+2026/11/02-22:40:02.083 592c Manual compaction at level-0 from '!folders!3F1898zrztt9XlX1' @ 72057594037927935 : 1 .. '!items!z0ffVe169x21uwgA' @ 0 : 0; will stop at '!items!z0ffVe169x21uwgA' @ 3363 : 1
+2026/11/02-22:40:02.083 592c Compacting 1@0 + 1@1 files
+2026/11/02-22:40:02.087 592c Generated table #541@0: 75 keys, 16789 bytes
+2026/11/02-22:40:02.087 592c Compacted 1@0 + 1@1 files => 16789 bytes
+2026/11/02-22:40:02.089 592c compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/11/02-22:40:02.089 592c Delete type=2 #530
+2026/11/02-22:40:02.089 592c Delete type=2 #540
+2026/11/02-22:40:02.090 592c Manual compaction at level-0 from '!items!z0ffVe169x21uwgA' @ 3363 : 1 .. '!items!z0ffVe169x21uwgA' @ 0 : 0; will stop at (end)

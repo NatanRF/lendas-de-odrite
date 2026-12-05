@@ -1,3 +1,5 @@
+import { gravar } from "./mestre.mjs";
+
 /** Pontos de Mácula em que o hospedeiro é consumido e vira uma Maldição. */
 export const MACULA_MAXIMA = 5;
 
@@ -41,7 +43,7 @@ export async function ganharPontoMacula(actor, motivo) {
   const atual = actor.system.macula ?? 0;
   if (atual >= MACULA_MAXIMA) return;
 
-  await actor.update({ "system.macula": atual + 1 });
+  await gravar(actor, { "system.macula": atual + 1 });
 
   return ChatMessage.create({
     content: `<p>${game.i18n.format("ODRITE.Macula.Recebido", {

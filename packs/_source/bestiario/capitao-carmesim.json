@@ -14,13 +14,13 @@
     "dadoTreinamento": 8,
     "atributos": {
       "forca": {
-        "value": 12
+        "value": 14
       },
       "agilidade": {
         "value": 10
       },
       "resistencia": {
-        "value": 12
+        "value": 14
       },
       "mente": {
         "value": 10

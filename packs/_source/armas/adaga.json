@@ -7,7 +7,7 @@
   "system": {
     "tipoAtaque": "corpoACorpo",
     "categoria": "Adagas",
-    "dano": "2",
+    "dano": "4",
     "propriedade": "Sangrar",
     "preco": 2,
     "forcaMinima": 0,

@@ -65,8 +65,23 @@ ODRITE.acoesLivres = {
   bloquear: "ODRITE.AcaoLivre.bloquear",
   mitigar: "ODRITE.AcaoLivre.mitigar",
   recarregar: "ODRITE.AcaoLivre.recarregar",
+  sacar: "ODRITE.AcaoLivre.sacar",
   consumir: "ODRITE.AcaoLivre.consumir",
-  movimentar: "ODRITE.AcaoLivre.movimentar"
+  movimentar: "ODRITE.AcaoLivre.movimentar",
+  desvencilhar: "ODRITE.AcaoLivre.desvencilhar",
+  resguardar: "ODRITE.AcaoLivre.resguardar",
+  golpeOportuno: "ODRITE.AcaoLivre.golpeOportuno"
+};
+
+// Manobras que só acontecem porque alguém as declara: nenhum teste ou item as
+// dispara, então a barra de ações oferece um botão para cada uma. A chave é a
+// mesma de acoesLivres; "qualquer" é o gasto avulso, sem regra própria.
+ODRITE.manobrasDeclaradas = {
+  movimentar: "fa-person-running",
+  desvencilhar: "fa-person-walking-arrow-right",
+  resguardar: "fa-user-shield",
+  golpeOportuno: "fa-hand-fist",
+  qualquer: "fa-ellipsis"
 };
 
 // Condições do livro que têm efeito mecânico próprio, além do modificador

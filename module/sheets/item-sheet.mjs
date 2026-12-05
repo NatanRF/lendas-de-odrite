@@ -16,7 +16,10 @@ export default class OdriteItemSheet extends HandlebarsApplicationMixin(ItemShee
   };
 
   static PARTS = {
-    form: { template: "systems/odrite/templates/item/item-sheet.hbs" }
+    form: {
+      template: "systems/odrite/templates/item/item-sheet.hbs",
+      scrollable: [".corpo-item"]
+    }
   };
 
   async _prepareContext(options) {

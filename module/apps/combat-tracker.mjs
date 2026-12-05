@@ -1,3 +1,5 @@
+import { viradaGravada } from "../helpers/combatentes.mjs";
+
 function construirPipsManobra(combatant, max, usadas) {
   const container = document.createElement("div");
   container.className = "odrite-manobras-pips";
@@ -67,12 +69,20 @@ Hooks.on("createCombatant", async (combatant, options, userId) => {
 
 Hooks.on("combatRound", async (combat) => {
   if (!game.user.isGM) return;
+  await viradaGravada(combat);
   const updates = combat.combatants.map((c) => ({
     _id: c.id,
-    "flags.odrite.manobrasUsadas": 0,
+    // Golpe Limitante contra quem já tinha gasto tudo cobra aqui.
+    "flags.odrite.manobrasUsadas": c.getFlag("odrite", "manobrasPerdidas") ?? 0,
+    "flags.odrite.manobrasPerdidas": 0,
     "flags.odrite.usosAtacar": 0,
     "flags.odrite.usosConjurar": 0,
+    "flags.odrite.-=usosDeclaradas": null,
     "flags.odrite.isentoProximoAtacar": false,
+    // Resguardar protege até o fim da rodada em que foi declarado.
+    "flags.odrite.resguardado": false,
+    // Desestabilizar também vale só até o fim da rodada.
+    "flags.odrite.desestabilizado": false,
     // Ressonância 9 vale só na rodada em que foi concedida.
     "flags.odrite.conjuracaoLivre": false,
     // Ações livres se renovam a cada rodada. Atribuir {} faria merge com as

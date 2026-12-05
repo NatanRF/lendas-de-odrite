@@ -26,6 +26,50 @@
     "QuickActions": {
       "Titulo": "Ações Rápidas"
     },
+    "Barra": {
+      "AcoesDe": "Ações de {nome}",
+      "AbrirFicha": "Abrir a ficha",
+      "Recolher": "Recolher a barra",
+      "Expandir": "Expandir a barra",
+      "EncerrarTurno": "Encerrar turno",
+      "AcaoLivre": "Ação livre: {tipo}",
+      "Atributo": "Atributo",
+      "Guardado": "Guardado",
+      "Guardar": "Guardar {item}",
+      "SacarNaMao": "Pegar {item}: {mao}",
+      "MaoVazia": "Vazia",
+      "EscudoDefesa": "Usado para Bloquear quando um ataque acerta.",
+      "EmEfeito": "Em efeito agora.",
+      "CustaFadiga": "Custa 1 Ponto de Fadiga.",
+      "SemGastar": "{manobra} sem gastar Manobra (concedida por habilidade)",
+      "EncerrarResguardo": "Deixar de resguardar",
+      "Levantar": "Levantar-se",
+      "Libertar": "Libertar-se",
+      "Erro": "A barra de ações não conseguiu executar essa ação. Detalhes no console (F12).",
+      "Sigla": {
+        "direita": "D",
+        "esquerda": "E"
+      },
+      "Aba": {
+        "Combate": "Combate",
+        "Itens": "Itens",
+        "Atributos": "Atributos"
+      },
+      "Dica": {
+        "Atacar": "Clique para atacar o alvo marcado",
+        "Recarregar": "Descarregada: clique para recarregar",
+        "Sacar": "Clique para sacar (1 Manobra em combate)",
+        "Firmar": "Clique para segurar {item} com as duas mãos",
+        "Conjurar": "Clique para conjurar no alvo marcado",
+        "Declarar": "Clique para declarar (gasta 1 Manobra)",
+        "GolpeOportuno": "Clique para golpear o alvo marcado (gasta 1 Manobra)",
+        "Usar": "Clique para usar",
+        "Consumir": "Clique para consumir",
+        "Testar": "Clique para fazer o teste",
+        "Abrir": "Clique para ler",
+        "Medidor": "Clique e digite -4, +2 ou o valor final."
+      }
+    },
     "Vitalidade": "Vitalidade",
     "Fadiga": "Fadiga",
     "FonteArcana": "Fonte Arcana",
@@ -109,8 +153,10 @@
     "Escudo": "Escudo",
     "Armas": "Armas",
     "Equipamento": "Equipamento",
-    "ArmaPrincipal": "Arma Principal",
-    "ArmaSecundaria": "Arma Secundária",
+    "Mao": {
+      "direita": "Mão direita",
+      "esquerda": "Mão esquerda"
+    },
     "Magias": "Magias",
     "Habilidades": "Habilidades",
     "Mochila": "Mochila",
@@ -205,10 +251,12 @@
     },
     "Aviso": {
       "MaximoArmas": "O personagem já está portando o máximo de 2 armas.",
+      "ArmaGuardada": "{arma} está guardada. Marque na ficha em qual mão ela está antes de atacar.",
+      "DefesaSemEquipamento": "O equipamento dessa defesa não está mais em mãos ou quebrou. Escolha outra opção.",
       "SelecioneAlvo": "Selecione um alvo antes de atacar.",
       "SemRecursoEstancar": "Não há manobras (ou manobras + Kit Medicinal) suficientes para estancar o sangramento agora.",
-      "DefesaInvalidaConjuracao": "Bloquear e Mitigar não funcionam contra dano de conjuração. Só é possível tentar Esquivar.",
       "SemManobras": "{nome} já usou as {max} Manobras de Combate desta rodada.",
+      "CombatenteIndefinido": "Há mais de um {nome} em combate. Selecione o token que vai agir — pela ficha do diretório não dá para saber qual é.",
       "SemTabelaSorteio": "Nenhuma manobra deste inimigo tem um resultado de sorteio cadastrado.",
       "SemMunicao": "Não há {municao} disponíveis para usar esta arma.",
       "ArmaDescarregada": "{arma} precisa ser recarregada antes de atacar novamente.",
@@ -220,12 +268,16 @@
       "CaminhoBloqueado": "As conjurações do Caminho {caminho} estão bloqueadas.",
       "Surpreendido": "{nome} foi surpreendido e não pode usar Manobras de Combate nesta rodada.",
       "EmboscadaSemLados": "Selecione os tokens que emboscam e marque os alvos da emboscada.",
+      "SemMestreEfeito": "Um efeito não foi aplicado no alvo: o mestre precisa estar conectado.",
+      "SemMestreDefesa": "Nenhum mestre conectado para registrar a defesa.",
+      "SemMestreTurno": "O mestre precisa estar conectado para o turno avançar.",
       "AljavaCheia": "A aljava está cheia; não cabe mais munição."
     },
     "Defesa": {
       "Titulo": "Ataque!",
       "Prompt": "{atacante} ataca {alvo}!",
       "DanoPendente": "Dano se não for evitado: {dano}",
+      "Aguardando": "Aguardando a reação…",
       "DanoAplicado": "{alvo} sofre {dano} de dano.",
       "Confirmar": "Confirmar",
       "Esquivar": "Esquivar",
@@ -249,6 +301,9 @@
       "PenalidadeDistancia": "Distância"
     },
     "Combate": {
+      "Desestabilizado": "{alvo} está desestabilizado: ataques contra esse alvo são Fáceis (+2) até o fim da rodada.",
+      "ManobraTirada": "{alvo} perde 1 Manobra de Combate nesta rodada.",
+      "ManobraTiradaProxima": "{alvo} começará a próxima rodada com 1 Manobra de Combate a menos.",
       "FadigaRepeticao": "{nome} repete a mesma manobra nesta rodada e sofre 1 Ponto de Fadiga.",
       "AtaqueSorteado": "O ataque de {nome} é sorteado: {manobra}.",
       "AtaqueSorteadoVazio": "O sorteio de {nome} caiu em {resultado}, que não tem manobra cadastrada.",
@@ -272,6 +327,7 @@
       "Debilitado": "Debilitado",
       "Recarregar": "Recarregar",
       "Carregada": "Carregada",
+      "ItemSacado": "{nome} empunha {item}.",
       "ArmaRecarregada": "{nome} recarrega {arma}.",
       "BeneficioTreinamento": "Dado de Treinamento (1)",
       "BeneficioPergunta": "Você tirou 1 no Dado de Treinamento. Escolha o benefício:",
@@ -310,7 +366,7 @@
       "TransformadoMaldicaoTag": "Transformado em uma Maldição",
       "SucessoGarantidoUsado": "{nome} conjura sem precisar rolar: o próximo Teste de Conjuração já estava garantido.",
       "FalhaPacto": "{nome} falha na conjuração e perde {perda} Pontos de Vitalidade, conforme o Pacto Amaldiçoado.",
-      "FalhaBencao": "{nome} falha na conjuração e recebe {perda} Pontos de Fadiga.",
+      "FalhaBencao": "{nome} falha na conjuração e recebe 1 Ponto de Fadiga.",
       "TesteResistenciaBencao": "Resistência (Falha Absoluta — Bênção Divina)",
       "ResistenciaBencaoSucesso": "{nome} resiste ao castigo divino e se mantém de pé.",
       "VitalidadeZeradaBencao": "{nome} não resiste ao castigo divino: seus Pontos de Vitalidade são reduzidos a zero imediatamente.",
@@ -415,6 +471,7 @@
       "StatusDerivado": "Morto e Inconsciente vêm da Vitalidade do personagem; use a ficha para alterá-los.",
       "NomeadaAplicada": "{alvo} fica com a condição {condicao}.",
       "SangramentoAgravado": "O sangramento de {alvo} se agrava: agora perde {valor} pontos de Vitalidade por turno.",
+      "AlvoDesestabilizado": "Alvo desestabilizado",
       "AlvoCaido": "Alvo Caído (Muito Fácil)",
       "AlvoImobilizado": "Alvo Imobilizado (Fácil)",
       "AcertoAutomatico": "{atacante} acerta {alvo} automaticamente — um alvo Imobilizado não pode ser errado em combate adjacente.",
@@ -654,8 +711,49 @@
       "bloquear": "Bloquear",
       "mitigar": "Mitigar",
       "recarregar": "Recarregar",
+      "sacar": "Sacar ou trocar de arma",
       "consumir": "Usar Consumíveis",
-      "movimentar": "Movimentar"
+      "movimentar": "Movimentar",
+      "desvencilhar": "Desvencilhar",
+      "resguardar": "Resguardar",
+      "golpeOportuno": "Golpe Oportuno"
+    },
+    "ManobraDeclarada": {
+      "ForaDeCombate": "Só em combate: é preciso estar no rastreador para gastar a Manobra.",
+      "JaResguardado": "{nome} já está resguardando nesta rodada.",
+      "SemArma": "{nome} não tem arma corpo a corpo pronta para um Golpe Oportuno.",
+      "EscolherArma": "Com o que golpear?",
+      "AlvoResguardado": "Alvo resguardado",
+      "SemCusto": "(Sem gastar Manobra.)",
+      "movimentar": {
+        "Nome": "Movimentar",
+        "Legenda": "Movi­mentar",
+        "Regra": "Desloca até {metros} metros. O que sobrar do movimento se perde.",
+        "Anuncio": "{nome} usa Movimentar: até {metros} metros."
+      },
+      "desvencilhar": {
+        "Nome": "Desvencilhar",
+        "Legenda": "Desven­cilhar",
+        "Regra": "Sai de perto de um inimigo adjacente sem risco de Golpe Oportuno, movendo até {metros} metros.",
+        "Anuncio": "{nome} usa Desvencilhar: até {metros} metros, sem sofrer Golpe Oportuno."
+      },
+      "resguardar": {
+        "Nome": "Resguardar",
+        "Legenda": "Resguar­dar",
+        "Regra": "Até o fim da rodada, ataques diretos contra você são Difíceis (-2).",
+        "Anuncio": "{nome} usa Resguardar: até o fim da rodada, ataques diretos contra {nome} são Difíceis (-2)."
+      },
+      "golpeOportuno": {
+        "Nome": "Golpe Oportuno",
+        "Legenda": "Golpe Oportuno",
+        "Regra": "Ataca um inimigo adjacente que tenta sair do seu alcance. O ataque é Fácil (+2)."
+      },
+      "qualquer": {
+        "Nome": "Outra manobra",
+        "Legenda": "Outra",
+        "Regra": "Gasta 1 Manobra em algo sem botão próprio, como apanhar um objeto ou acionar um mecanismo.",
+        "Anuncio": "{nome} gasta 1 Manobra de Combate em outra ação."
+      }
     },
     "Kit": {
       "Funcao": "Função de kit",
@@ -700,6 +798,91 @@
       "Flecha": "Flechas",
       "Dardo": "Dardos",
       "Guardada": "{nome} guarda {quantidade} {municao} na aljava."
+    },
+    "Ajuste": {
+      "atalhosToken": {
+        "Nome": "Atalhos do token selecionado",
+        "Dica": "O que aparece ao selecionar um token seu. Cada pessoa escolhe o próprio.",
+        "barra": "Barra de ações na parte de baixo da tela",
+        "painel": "Painel flutuante com a lista de ações",
+        "nenhum": "Nada"
+      },
+      "tempoReacao": {
+        "Nome": "Tempo para reagir a um ataque",
+        "Dica": "Segundos para escolher a Manobra Defensiva na janela que abre quando um golpe acerta. Acabando o tempo, o alvo não se defende. Vale também para a janela do segundo ataque com duas armas. Zero deixa sem limite."
+      },
+      "ataqueDuasArmas": {
+        "Nome": "Segundo ataque com duas armas (regra em teste)",
+        "Dica": "Depois de Atacar com uma arma em cada mão, o personagem pode tentar um ataque com a outra na mesma Manobra. Exige um teste de Agilidade; falhar custa 1 Ponto de Fadiga."
+      },
+      "barraTamanho": {
+        "Nome": "Barra de ações: tamanho dos botões",
+        "Dica": "Em pixels."
+      },
+      "barraEsconderMacros": {
+        "Nome": "Barra de ações: esconder as macros",
+        "Dica": "Tira da tela a barra de macros do Foundry enquanto a barra de ações estiver em uso."
+      },
+      "BonusDanoArmas": {
+        "Nome": "Bônus de dano das armas",
+        "Dica": "Soma fixa ao dano de toda arma empunhada, aplicada no momento do golpe — vale também para as armas já presentes nas fichas. Não afeta manobras de criatura nem conjurações. Zero devolve o dano original da arma."
+      },
+      "FadigaRepeticao": {
+        "Nome": "Fadiga por repetir Manobra",
+        "Dica": "Repetir Atacar na mesma rodada custa 1 Ponto de Fadiga a partir do segundo uso. Conjurar, Usar Consumíveis e armas leves nunca cansam por repetição. Desligado, nenhuma Manobra cobra Fadiga por repetição."
+      }
+    },
+    "HabilidadeReativa": {
+      "TituloAtaque": "Habilidades: {nome}",
+      "Acertou": "{nome} acertou {alvo} com {arma}. Usar uma habilidade?",
+      "Errou": "{nome} errou {alvo} com {arma}. Usar uma habilidade?",
+      "Custo": "Cada uso custa 1 Ponto de Fadiga. Fadiga atual: {fadiga} de {limite}.",
+      "Prazo": "Sem resposta em {segundos} s, o ataque segue como está",
+      "PrecisoAcerto": "Rola o d20 de novo, valor alvo {alvo}.",
+      "PrecisoTreinamento": "Rola o d{faces} de treinamento de novo. Tirar 1 aplica a propriedade da arma ou impede a defesa.",
+      "PrecisoFatal": "Rola o d{faces} de treinamento de novo. Tirar 1 torna o golpe Fatal.",
+      "LimitanteAgora": "{alvo} perde 1 Manobra agora, antes de se defender.",
+      "LimitanteProxima": "{alvo} já gastou tudo: perde 1 Manobra na próxima rodada.",
+      "Pergunta": {
+        "contraAtaque": "{agressor} atingiu {nome} corpo a corpo. Contra-atacar?",
+        "punirFalha": "{agressor} errou o ataque contra {nome}. Punir a falha?"
+      },
+      "PrazoResposta": "Sem resposta em {segundos} s, não ataca",
+      "AtacarCom": "Atacar com {arma}",
+      "AtacarComExplica": "Ataque imediato, sem gastar Manobra. Dano {dano}, alcance: {alcance}.",
+      "Nenhuma": "Não usar",
+      "NenhumaExplica": "Guarda a Fadiga."
+    },
+    "DuasArmas": {
+      "Tentar": "Segundo ataque com {outra}",
+      "TentarExplica": "Agilidade, valor alvo {alvo}. Sucesso: faz o ataque. Falha: 1 Ponto de Fadiga.",
+      "Teste": "Segundo ataque",
+      "Falhou": "{nome} não consegue encaixar o segundo ataque com {outra} e recebe 1 Ponto de Fadiga."
+    },
+    "DepoisDoAtaque": {
+      "Titulo": "Depois do ataque: {nome}",
+      "Pergunta": "{nome} atacou {alvo} com {arma}. Fazer algo mais?",
+      "Detalhe": "Nada aqui gasta Manobra. Fadiga atual: {fadiga} de {limite}.",
+      "TrocarAlvo": "Para o segundo ataque mirar outro alvo, marque-o antes de responder.",
+      "Prazo": "Sem resposta em {segundos} s, o ataque termina aqui",
+      "Desestabilizar": "Todo ataque contra {alvo} fica Fácil (+2) até o fim da rodada. Custa 1 Ponto de Fadiga.",
+      "Filetar": "Ataca {alvo} de novo com {arma}. Custa 1 Ponto de Fadiga.",
+      "Parar": "Nada mais",
+      "PararExplica": "Nenhum custo.",
+      "NaoVale": "Essa escolha não vale mais."
+    },
+    "Reacao": {
+      "Titulo": "Reação: {nome}",
+      "Golpe": "{atacante} acerta {alvo}: {dano} de dano. Como reagir?",
+      "Custo": "Defender gasta 1 Manobra. Restam {restam} de {max}.",
+      "Prazo": "Sem resposta em {segundos} s, não se defende",
+      "Pausado": "Jogo pausado: o tempo está parado",
+      "Expirou": "Tempo esgotado.",
+      "Esquivar": "Agilidade, valor alvo {alvo}. Sucesso: nenhum dano. Falha: sofre {metade}.",
+      "Aparar": "Agilidade, valor alvo {alvo}. Sucesso: nenhum dano e contra-ataque. Falha: dano inteiro.",
+      "Desgaste": "Nenhum dano. {item} perde 1d4 de Durabilidade (tem {durabilidade}).",
+      "Anula": "Nenhum dano.",
+      "Nenhuma": "Sofre {dano} de dano."
     },
     "Dificuldade": {
       "Titulo": "Dificuldade da rolagem",

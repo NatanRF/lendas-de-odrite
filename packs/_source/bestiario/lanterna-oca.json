@@ -1,0 +1,284 @@
+{
+  "_id": "8jY03OMVO04blxSO",
+  "_key": "!actors!8jY03OMVO04blxSO",
+  "name": "Lanterna Oca",
+  "type": "inimigo",
+  "img": "systems/odrite/assets/bestiario/lanterna-oca.webp",
+  "system": {
+    "vitalidade": {
+      "value": 10,
+      "max": 10
+    },
+    "deslocamento": 14,
+    "manobrasPorRodada": 2,
+    "dadoTreinamento": 12,
+    "atributos": {
+      "forca": {
+        "value": 8
+      },
+      "agilidade": {
+        "value": 12
+      },
+      "resistencia": {
+        "value": 6
+      },
+      "mente": {
+        "value": 4
+      },
+      "influencia": {
+        "value": 4
+      },
+      "sentidos": {
+        "value": 10
+      },
+      "conjuracao": {
+        "value": 2
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Lanterna Oca",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/odrite/assets/bestiario/lanterna-oca-token.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "aQIK2j44fYYn6bk9",
+      "name": "Garras compridas",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "3",
+        "custo": 1,
+        "propriedade": "Sangrar",
+        "descricao": "Alcance: adjacente. Unhas negras que cresceram depois da morte do corpo, compridas demais para fechar a mão.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8jY03OMVO04blxSO.aQIK2j44fYYn6bk9"
+    },
+    {
+      "_id": "JZoEzXbrtm7FEZto",
+      "name": "Bote rasteiro",
+      "type": "manobra",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "ofensiva": true,
+        "defensiva": false,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "2",
+        "custo": 1,
+        "propriedade": "Derrubar",
+        "descricao": "Alcance: adjacente. A criatura se joga contra as pernas do alvo, agarrando o que alcançar.",
+        "sorteio": 0,
+        "tipoDefesa": "",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8jY03OMVO04blxSO.JZoEzXbrtm7FEZto"
+    },
+    {
+      "_id": "cpc3qzi4cuQbCQI7",
+      "name": "Esquivar",
+      "type": "manobra",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "ofensiva": false,
+        "defensiva": true,
+        "tipoAtaque": "corpoACorpo",
+        "dano": "0",
+        "custo": 1,
+        "propriedade": "",
+        "descricao": "Manobra Defensiva. Teste de Agilidade: sucesso anula o dano, falha reduz à metade. Contra ataque à distância é Muito Difícil (-4).",
+        "sorteio": 0,
+        "tipoDefesa": "esquivar",
+        "danoDeConjuracao": false,
+        "durabilidade": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8jY03OMVO04blxSO.cpc3qzi4cuQbCQI7"
+    },
+    {
+      "_id": "wT9eogjrHtOPuqz1",
+      "name": "Chama na cabeça",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "A luz dentro da abóbora ilumina 4 metros e não se apaga enquanto a criatura viver — nem na chuva, nem debaixo d'água. No escuro, ataques à distância contra uma Lanterna Oca são considerados Fáceis (+2): ela é o único alvo visível no campo.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8jY03OMVO04blxSO.wT9eogjrHtOPuqz1"
+    },
+    {
+      "_id": "QoEehom6gCmXEF9v",
+      "name": "Pernas de espantalho",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Palha alta, lama, cerca caída e mato fechado não reduzem o Deslocamento dela.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8jY03OMVO04blxSO.QoEehom6gCmXEF9v"
+    },
+    {
+      "_id": "70ThhHSImPw3Rano",
+      "name": "Semente teimosa",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "Ao ser reduzida a 0 Pontos de Vitalidade a abóbora racha e as sementes caem na terra. No amanhecer seguinte uma Lanterna Oca nova se levanta no mesmo ponto, a menos que a cabeça tenha sido queimada ainda na cena.<br><em>Custo: Nenhum</em>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8jY03OMVO04blxSO.70ThhHSImPw3Rano"
+    },
+    {
+      "_id": "ReB0z6DUiTHTqKwn",
+      "name": "Como ela luta",
+      "type": "habilidadeInimigo",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "descricao": "É o inimigo mais fraco da aventura e foi feita para aparecer em bando. Uma sozinha contra um grupo de 50 de experiência é desafio fácil — morre em um ou dois golpes e acerta menos da metade das vezes que tenta. Use seis ou oito.<br><br>O perigo não está no dano, está no Deslocamento 14 e em Pernas de espantalho. No milharal elas chegam na rodada um, de todos os lados, e o grupo não escolhe a formação. Derrubar existe para isso: um personagem Caído vira alvo Muito Fácil para as outras quatro que já estão chegando.<br><br>Chama na cabeça é a troca que a mesa faz. Elas brilham, então são fáceis de acertar à distância no escuro — mas enquanto existe uma viva, o grupo também está iluminado e não esconde mais nada do que estiver atrás delas.<br><br>Semente teimosa não muda o combate, muda a noite. Se o grupo só derrubar os corpos e seguir, amanhã tem tudo de novo. Queimar as cabeças custa tempo, e tempo é o que falta numa aventura de Hallowmas."
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "odrite",
+        "systemVersion": "0.6.0",
+        "coreVersion": "14",
+        "createdTime": 1789000000000,
+        "modifiedTime": 1789000000000,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!8jY03OMVO04blxSO.ReB0z6DUiTHTqKwn"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "odrite": {
+      "categoria": "Herói"
+    }
+  },
+  "_stats": {
+    "systemId": "odrite",
+    "systemVersion": "0.6.0",
+    "coreVersion": "14",
+    "createdTime": 1789000000000,
+    "modifiedTime": 1789000000000,
+    "lastModifiedBy": null
+  }
+}

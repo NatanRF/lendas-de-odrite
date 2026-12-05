@@ -1,9 +1,10 @@
 import { ODRITE } from "../config.mjs";
 import { rolarTesteRollUnder } from "./dice.mjs";
 import { combatantDoAtor } from "./combatentes.mjs";
-import { obterAlvo, registrarUsoManobra, processarAcerto, podeUsarManobra, aplicarDanoDireto } from "./combate.mjs";
+import { obterAlvo, registrarUsoManobra, processarAcerto, motivoSemManobra, aplicarDanoDireto } from "./combate.mjs";
 import { aplicarCondicao, aplicarCondicaoNomeada } from "./condicoes.mjs";
 import { ganharPontoMacula } from "./macula.mjs";
+import { gravar } from "./mestre.mjs";
 import { rolarValor } from "./formula.mjs";
 import { registrarBonusPendente } from "./efeitos-magia.mjs";
 import { animarConjuracao } from "./animacao.mjs";
@@ -428,20 +429,29 @@ export async function resolverConjuracao(actor, item) {
  * @returns {boolean} Se a conjuração pode prosseguir.
  */
 function podeConjurar(actor, item) {
-  if (!podeUsarManobra(actor, "conjurar")) return false;
+  const motivo = motivoSemConjurar(actor, item);
+  if (motivo) ui.notifications.warn(motivo);
+  return !motivo;
+}
+
+/**
+ * O que impede a conjuração, sem avisar ninguém.
+ * @returns {string} Vazio quando nada impede.
+ */
+export function motivoSemConjurar(actor, item) {
+  const semManobra = motivoSemManobra(actor, "conjurar");
+  if (semManobra) return semManobra;
 
   if (combatantDoAtor(actor)?.getFlag("odrite", "conjurarBloqueado")) {
-    ui.notifications.warn(game.i18n.format("ODRITE.Aviso.ConjurarBloqueado", { nome: actor.name }));
-    return false;
+    return game.i18n.format("ODRITE.Aviso.ConjurarBloqueado", { nome: actor.name });
   }
 
   const bloqueados = actor.getFlag("odrite", "caminhosBloqueados") ?? [];
   if (item.system.caminho && bloqueados.includes(item.system.caminho)) {
-    ui.notifications.warn(game.i18n.format("ODRITE.Aviso.CaminhoBloqueado", { caminho: item.system.caminho }));
-    return false;
+    return game.i18n.format("ODRITE.Aviso.CaminhoBloqueado", { caminho: item.system.caminho });
   }
 
-  return true;
+  return "";
 }
 
 /**
@@ -537,10 +547,16 @@ async function processarResultadoConjuracao(actor, item, alvo, resultado) {
   });
 }
 
+/**
+ * Falha comum do Teste de Conjuração: a magia não acontece e o conjurador
+ * paga pelo esforço.
+ *
+ * O preço depende da fonte. O Pacto Amaldiçoado cobra em Vitalidade, rolada
+ * em 1d4. A Bênção Divina cobra 1 Ponto de Fadiga, fixo — sem dado.
+ */
 async function processarFalhaNormal(actor) {
-  const perda = await new Roll("1d4").evaluate();
-
   if (actor.system.fonteArcana === "Pacto Amaldiçoado") {
+    const perda = await new Roll("1d4").evaluate();
     await atualizarVitalidade(actor, perda.total);
     return ChatMessage.create({
       content: `<p>${game.i18n.format("ODRITE.Conjuracao.FalhaPacto", { nome: actor.name, perda: perda.total })}</p>`,
@@ -548,9 +564,9 @@ async function processarFalhaNormal(actor) {
     });
   }
 
-  await actor.update({ "system.fadiga.value": actor.system.fadiga.value + perda.total });
+  await actor.update({ "system.fadiga.value": actor.system.fadiga.value + 1 });
   return ChatMessage.create({
-    content: `<p>${game.i18n.format("ODRITE.Conjuracao.FalhaBencao", { nome: actor.name, perda: perda.total })}</p>`,
+    content: `<p>${game.i18n.format("ODRITE.Conjuracao.FalhaBencao", { nome: actor.name })}</p>`,
     speaker: ChatMessage.getSpeaker({ actor })
   });
 }
@@ -786,7 +802,7 @@ async function curarAlvo(conjurador, alvo, cura) {
   const teto = alvo.system.vitalidade.maxEfetivo ?? alvo.system.vitalidade.max;
   const antes = alvo.system.vitalidade.value;
   const depois = Math.min(teto, antes + cura);
-  await alvo.update({ "system.vitalidade.value": depois });
+  await gravar(alvo, { "system.vitalidade.value": depois });
 
   return ChatMessage.create({
     content: `<p>${game.i18n.format("ODRITE.Conjuracao.CuraAplicada", {

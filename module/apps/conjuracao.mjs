@@ -4,9 +4,11 @@ import {
   postarPromptManutencao,
   encerrarEfeitosDeRodada
 } from "../helpers/conjuracao.mjs";
+import { viradaGravada } from "../helpers/combatentes.mjs";
 
 Hooks.on("combatRound", async (combat) => {
   if (!game.user.isGM) return;
+  await viradaGravada(combat);
 
   for (const combatant of combat.combatants) {
     const actor = combatant.actor;

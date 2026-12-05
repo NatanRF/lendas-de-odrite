@@ -14,7 +14,29 @@
 import { ODRITE } from "../config.mjs";
 
 // Subir este número faz a migração rodar de novo em mundos já atualizados.
-const VERSAO_CONTEUDO = 8;
+const VERSAO_CONTEUDO = 9;
+
+/**
+ * Reequilíbrio: toda arma passou a causar 2 pontos a mais.
+ *
+ * O valor novo foi gravado no compêndio, mas arma já embarcada numa ficha é
+ * cópia independente e não acompanha — por isso a soma precisa alcançar as
+ * mochilas dos personagens aqui.
+ *
+ * É a única regra desta migração que **não** é idempotente: rodar duas vezes
+ * somaria 4. A trava é a versão do conteúdo, que só deixa a migração rodar
+ * uma vez por mundo. Por isso o número acima não pode ser subido sem antes
+ * tirar esta regra daqui.
+ */
+const BONUS_DANO_ARMA = 2;
+
+/** Soma um valor fixo a uma fórmula de dano, seja ela número ou expressão. */
+function somarAoDano(formula, bonus) {
+  const texto = String(formula ?? "").trim();
+  if (!texto) return String(bonus);
+  const numero = Number(texto);
+  return Number.isFinite(numero) ? String(numero + bonus) : `${texto} + ${bonus}`;
+}
 
 /**
  * Povos que mudaram de nome.
@@ -211,6 +233,11 @@ export async function migrarConteudo({ simular = false } = {}) {
         anotar(item, { "system.raca": item.system.raca });
       }
 
+      // Reequilíbrio das armas. Roda uma vez só, presa à versão do conteúdo.
+      if (item.type === "arma") {
+        anotar(item, { "system.dano": somarAoDano(item.system.dano, BONUS_DANO_ARMA) });
+      }
+
       if (item.type === "manobra") {
         const update = {};
         const ref = manobrasRef?.get(item.name);
@@ -250,6 +277,16 @@ export async function migrarConteudo({ simular = false } = {}) {
     }
 
     if (tocado) atoresTocados += 1;
+  }
+
+  // Armas soltas no diretório de itens não pertencem a ator nenhum, então o
+  // laço acima não as alcança — mas vão parar numa mochila mais cedo ou mais
+  // tarde e precisam do mesmo reequilíbrio.
+  for (const item of game.items.filter((i) => i.type === "arma")) {
+    const dano = somarAoDano(item.system.dano, BONUS_DANO_ARMA);
+    itensTocados += 1;
+    detalhes.push(`(diretório) ${item.name}: dano ${item.system.dano} → ${dano}`);
+    if (!simular) await item.update({ "system.dano": dano });
   }
 
   return { atores: atoresTocados, itens: itensTocados, detalhes };

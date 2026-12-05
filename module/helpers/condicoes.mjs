@@ -1,4 +1,6 @@
 import { ODRITE } from "../config.mjs";
+import { combatantDoAtor } from "./combatentes.mjs";
+import { criarCondicao, gravar } from "./mestre.mjs";
 
 /** Quanto Sangrando pode acumular por turno (limite do livro). */
 export const SANGRAMENTO_MAXIMO = 5;
@@ -62,16 +64,14 @@ export async function aplicarCondicaoNomeada(actor, chave, extras = {}) {
     const nova = Math.min(SANGRAMENTO_MAXIMO, existente.system.intensidade + 1);
     if (nova === existente.system.intensidade) return null;
 
-    await existente.update({ "system.intensidade": nova });
+    await gravar(existente, { "system.intensidade": nova });
     return ChatMessage.create({
       content: `<p>${game.i18n.format("ODRITE.Condicao.SangramentoAgravado", { alvo: actor.name, valor: nova })}</p>`,
       speaker: ChatMessage.getSpeaker({ actor })
     });
   }
 
-  await actor.createEmbeddedDocuments("Item", [
-    { name: nome, type: "condicao", system: { ...padrao, chave, ...extras } }
-  ]);
+  await criarCondicao(actor, { name: nome, type: "condicao", system: { ...padrao, chave, ...extras } });
 
   return ChatMessage.create({
     content: `<p>${game.i18n.format("ODRITE.Condicao.NomeadaAplicada", { alvo: actor.name, condicao: nome })}</p>`,
@@ -104,19 +104,17 @@ export async function removerCondicaoNomeada(actor, chave) {
  * @param {boolean} dados.permanente
  */
 export async function aplicarCondicao(actor, { nome, valor, escopo, atributoEspecifico, duracaoRodadas, permanente }) {
-  await actor.createEmbeddedDocuments("Item", [
-    {
-      name: nome,
-      type: "condicao",
-      system: {
-        valor,
-        escopo,
-        atributoEspecifico: atributoEspecifico ?? "",
-        duracaoRodadas: Math.max(1, duracaoRodadas ?? 1),
-        permanente: !!permanente
-      }
+  await criarCondicao(actor, {
+    name: nome,
+    type: "condicao",
+    system: {
+      valor,
+      escopo,
+      atributoEspecifico: atributoEspecifico ?? "",
+      duracaoRodadas: Math.max(1, duracaoRodadas ?? 1),
+      permanente: !!permanente
     }
-  ]);
+  });
 
   return ChatMessage.create({
     content: `<p>${game.i18n.format("ODRITE.Condicao.Aplicada", { nome: actor.name, condicao: nome, valor: formatarSinal(valor) })}</p>`,
@@ -158,21 +156,33 @@ export function coletarModificadores(actor, { tipoTeste, atributoChave } = {}) {
  * Modificadores que a situação do ALVO concede a quem o ataca: um alvo Caído
  * é Muito Fácil (+4) de acertar corpo a corpo, e um alvo Imobilizado é Fácil
  * (+2) de acertar à distância (corpo a corpo contra ele nem rola — ver
- * `acertoAutomaticoContra`).
+ * `acertoAutomaticoContra`) e um alvo desestabilizado é Fácil (+2) para todos.
+ *
+ * Duas fontes que facilitam o mesmo teste não se somam: vale só a maior.
+ * Resguardar (-2) dificulta, então entra à parte.
  * @param {Actor} alvo
  * @param {string} tipoAtaque "corpoACorpo" | "distancia"
+ * @param {object} [opcoes]
+ * @param {boolean} [opcoes.oportuno] Se o ataque é um Golpe Oportuno, que é Fácil (+2).
  * @returns {{label: string, valor: number}[]}
  */
-export function modificadoresContraAlvo(alvo, tipoAtaque) {
+export function modificadoresContraAlvo(alvo, tipoAtaque, { oportuno = false } = {}) {
   if (!alvo) return [];
+  const combatant = combatantDoAtor(alvo);
+
+  // Da maior para a menor: só a primeira que valer entra na conta.
+  const facilita = [
+    [tipoAtaque === "corpoACorpo" && temCondicao(alvo, "caido"), "ODRITE.Condicao.AlvoCaido", 4],
+    [oportuno, "ODRITE.AcaoLivre.golpeOportuno", 2],
+    [tipoAtaque === "distancia" && temCondicao(alvo, "imobilizado"), "ODRITE.Condicao.AlvoImobilizado", 2],
+    [combatant?.getFlag("odrite", "desestabilizado"), "ODRITE.Condicao.AlvoDesestabilizado", 2]
+  ].find(([vale]) => vale);
+
   const modificadores = [];
+  if (facilita) modificadores.push({ label: game.i18n.localize(facilita[1]), valor: facilita[2] });
 
-  if (tipoAtaque === "corpoACorpo" && temCondicao(alvo, "caido")) {
-    modificadores.push({ label: game.i18n.localize("ODRITE.Condicao.AlvoCaido"), valor: 4 });
-  }
-
-  if (tipoAtaque === "distancia" && temCondicao(alvo, "imobilizado")) {
-    modificadores.push({ label: game.i18n.localize("ODRITE.Condicao.AlvoImobilizado"), valor: 2 });
+  if (combatant?.getFlag("odrite", "resguardado")) {
+    modificadores.push({ label: game.i18n.localize("ODRITE.ManobraDeclarada.AlvoResguardado"), valor: -2 });
   }
 
   return modificadores;

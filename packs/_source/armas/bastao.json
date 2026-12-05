@@ -7,7 +7,7 @@
   "system": {
     "tipoAtaque": "corpoACorpo",
     "categoria": "Bastões",
-    "dano": "1",
+    "dano": "3",
     "propriedade": "Derrubar",
     "preco": 1,
     "forcaMinima": 0,

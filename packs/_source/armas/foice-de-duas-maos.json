@@ -7,7 +7,7 @@
   "system": {
     "tipoAtaque": "corpoACorpo",
     "categoria": "Foices",
-    "dano": "5",
+    "dano": "7",
     "propriedade": "Mutilar",
     "preco": 50,
     "forcaMinima": 8,

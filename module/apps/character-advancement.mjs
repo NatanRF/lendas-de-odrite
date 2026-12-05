@@ -65,7 +65,10 @@ export default class OdriteCharacterAdvancement extends HandlebarsApplicationMix
   };
 
   static PARTS = {
-    form: { template: "systems/odrite/templates/apps/character-advancement.hbs" }
+    form: {
+      template: "systems/odrite/templates/apps/character-advancement.hbs",
+      scrollable: [".wizard-conteudo"]
+    }
   };
 
   async _prepareContext(options) {

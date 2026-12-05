@@ -1,6 +1,8 @@
 import { ODRITE } from "../config.mjs";
 import OdriteCharacterAdvancement from "../apps/character-advancement.mjs";
+import { botoesDeMao } from "../helpers/maos.mjs";
 import {
+  alternarMao,
   estancarSangramento,
   levantarSe,
   libertarSe,
@@ -17,6 +19,8 @@ import { reviver } from "../helpers/turno.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
+
+const MAXIMO_ARMAS = 2;
 
 export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
@@ -48,12 +52,19 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
       descansar: OdriteCharacterSheet.#descansar,
       fadigaViagem: OdriteCharacterSheet.#fadigaViagem,
       recarregarArma: OdriteCharacterSheet.#recarregarArma,
+      alternarMao: OdriteCharacterSheet.#alternarMao,
       usarConsumivel: OdriteCharacterSheet.#usarConsumivel
     }
   };
 
   static PARTS = {
-    form: { template: "systems/odrite/templates/actor/character-sheet.hbs" }
+    form: {
+      template: "systems/odrite/templates/actor/character-sheet.hbs",
+      // Cada aba rola por conta própria, e o Foundry só guarda o primeiro
+      // elemento que casa com cada seletor — por isso um por aba.
+      scrollable: ["principal", "magias", "habilidades", "mochila", "biografia"]
+        .map((aba) => `.aba-conteudo[data-tab="${aba}"]`)
+    }
   };
 
   _tabAtiva = "principal";
@@ -107,11 +118,11 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
       efeito: game.i18n.localize(`ODRITE.Macula.Efeito.${nivel}`)
     }));
 
-    context.armas = this.actor.items.filter((i) => i.type === "arma");
-    context.armaPrincipal = context.armas[0] ?? null;
-    context.armaSecundaria = context.armas[1] ?? null;
+    const comMaos = (item) => ({ id: item.id, name: item.name, system: item.system, maos: botoesDeMao(item) });
+    context.armas = this.actor.items.filter((i) => i.type === "arma").map(comMaos);
+    context.armasVazias = Array.fromRange(Math.max(0, MAXIMO_ARMAS - context.armas.length));
     context.armaduras = this.actor.items.filter((i) => i.type === "armadura");
-    context.escudos = this.actor.items.filter((i) => i.type === "escudo");
+    context.escudos = this.actor.items.filter((i) => i.type === "escudo").map(comMaos);
     context.magias = this.actor.items.filter((i) => i.type === "magia");
     context.habilidades = this.actor.items.filter((i) => i.type === "habilidade");
     // `consumivel` decide se a linha da mochila ganha o botão de usar. É uma
@@ -239,7 +250,7 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
     const type = target.dataset.type;
     const slot = target.dataset.slot;
 
-    if (type === "arma" && this.actor.items.filter((i) => i.type === "arma").length >= 2) {
+    if (type === "arma" && this.actor.items.filter((i) => i.type === "arma").length >= MAXIMO_ARMAS) {
       return ui.notifications.warn(game.i18n.localize("ODRITE.Aviso.MaximoArmas"));
     }
 
@@ -330,6 +341,11 @@ export default class OdriteCharacterSheet extends HandlebarsApplicationMixin(Act
   static #recarregarArma(event, target) {
     const item = this.actor.items.get(target.closest("[data-item-id]").dataset.itemId);
     if (item) return recarregarArma(this.actor, item);
+  }
+
+  static #alternarMao(event, target) {
+    const item = this.actor.items.get(target.closest("[data-item-id]").dataset.itemId);
+    if (item) return alternarMao(this.actor, item, target.dataset.mao);
   }
 
   static async #reviver(event, target) {
