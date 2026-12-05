@@ -8,3 +8,6 @@ graphify-out/
 # Arquivo de trava do LevelDB: recriado pelo Foundry a cada execução e
 # impede checkout/compilação enquanto o servidor está aberto
 packs/*/LOCK
+
+# Pacote montado para a release do GitHub
+dist/
